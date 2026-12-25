@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server SIT 工具箱</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='14' y='16' width='36' height='10' rx='3' fill='%2338bdf8'/%3E%3Crect x='14' y='30' width='36' height='10' rx='3' fill='%230284c7'/%3E%3Crect x='14' y='44' width='36' height='6' rx='2' fill='%23475569'/%3E%3Ccircle cx='42' cy='21' r='2' fill='%23fff'/%3E%3Ccircle cx='42' cy='35' r='2' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* 顶部导航 */
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .brand svg { width: 28px; height: 28px; }
+    .safe-badge {
+      font-size: 12px;
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    /* 标签栏 */
+    nav.tabs {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 14px 18px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    /* 主内容区 */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    /* 通用表单与按钮 */
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+
+    /* 日志分析器 */
+    .drop-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 14px;
+    }
+    .drop-area.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .drop-area p { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .stat-card {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .stat-card:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .stat-card .num { font-size: 22px; font-weight: 700; margin-top: 2px; }
+    .stat-card .lbl { font-size: 12px; color: var(--muted); }
+    .stat-card.err .num { color: var(--danger); }
+    .stat-card.warn .num { color: var(--warning); }
+    .log-output {
+      max-height: 440px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .log-line {
+      display: flex;
+      padding: 2px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .log-line.is-err { background: rgba(220, 38, 38, 0.22); color: #fecaca; }
+    .log-line.is-warn { background: rgba(217, 119, 6, 0.2); color: #fde68a; }
+    .log-ln {
+      width: 52px;
+      flex-shrink: 0;
+      color: #64748b;
+      user-select: none;
+      text-align: right;
+      padding-right: 10px;
+    }
+
+    /* 命令生成器 */
+    .cmd-box {
+      background: var(--code-bg);
+      color: #38bdf8;
+      padding: 16px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      word-break: break-all;
+      position: relative;
+      margin-top: 12px;
+    }
+    .cmd-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* CheckList 打卡 */
+    .progress-wrap { margin-bottom: 14px; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+    .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex; }
+    .prog-pass { background: var(--success); transition: width 0.3s; }
+    .prog-fail { background: var(--danger); transition: width 0.3s; }
+    .prog-block { background: var(--warning); transition: width 0.3s; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+    .status-select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .st-pending { background: #f1f5f9; color: #475569; }
+    .st-pass { background: var(--success-bg); color: var(--success); }
+    .st-fail { background: var(--danger-bg); color: var(--danger); }
+    .st-block { background: var(--warning-bg); color: var(--warning); }
+
+    /* Diff 对比 */
+    .diff-result {
+      max-height: 500px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      background: #fff;
+    }
+    .diff-line { display: flex; padding: 1px 10px; white-space: pre-wrap; word-break: break-all; }
+    .diff-same { color: #334155; }
+    .diff-add { background: #dcfce7; color: #166534; }
+    .diff-del { background: #fee2e2; color: #991b1b; }
+    .diff-tag { width: 22px; flex-shrink: 0; font-weight: 700; user-select: none; }
+    .diff-ln { width: 42px; flex-shrink: 0; color: #94a3b8; text-align: right; padding-right: 8px; user-select: none; }
+
+    /* Toast 提示 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#1e293b"/>
+        <rect x="14" y="16" width="36" height="10" rx="3" fill="#38bdf8"/>
+        <rect x="14" y="30" width="36" height="10" rx="3" fill="#0284c7"/>
+        <rect x="14" y="44" width="36" height="6" rx="2" fill="#475569"/>
+        <circle cx="42" cy="21" r="2" fill="#fff"/>
+        <circle cx="42" cy="35" r="2" fill="#fff"/>
+      </svg>
+      <span>Server SIT 工具箱</span>
+    </div>
+    <span class="safe-badge">🔒 纯本地运行 · 数据不上传</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="log">📋 日志分析器</button>
+    <button class="tab-btn" data-tab="cmd">⌨️ 命令生成器</button>
+    <button class="tab-btn" data-tab="checklist">✅ CheckList 打卡</button>
+    <button class="tab-btn" data-tab="diff">🔍 配置 Diff 对比</button>
+  </nav>
+
+  <main>
+    <!-- ==================== 1. 日志分析器 ==================== -->
+    <section class="panel active" id="panel-log">
+      <div class="card">
+        <div class="card-title">
+          <span>服务器日志分析（BMC / SEL / syslog / dmesg）</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="exportLogCSV()">导出筛选结果 CSV</button>
+            <button class="btn btn-danger btn-sm" onclick="clearLog()">清空</button>
+          </div>
+        </div>
+
+        <div class="drop-area" id="logDropArea" onclick="document.getElementById('logFileInput').click()">
+          <strong>点击选择或拖拽日志文件到这里</strong>
+          <p>支持 .log / .txt / .csv 等纯文本日志（完全在浏览器本地解析，最大支持展示前 1000 条匹配行）</p>
+          <input type="file" id="logFileInput" hidden accept=".log,.txt,.csv,.out,.err,text/*" onchange="handleLogFile(this.files[0])" />
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label">自定义关键词筛选（支持逗号分隔或正则）</label>
+            <input type="text" id="logKeyword" placeholder="如：MCE, timeout, PCIe, 0x01" oninput="renderLogAnalysis()" />
+          </div>
+          <div>
+            <label class="field-label">显示模式</label>
+            <select id="logMode" onchange="renderLogAnalysis()">
+              <option value="all">全部日志</option>
+              <option value="issues" selected>仅异常行 (Error / Warn / MCE / Fail 等)</option>
+              <option value="error">仅严重错误 (Error / Critical / Fatal / Panic / MCE)</option>
+              <option value="warn">仅警告 (Warn / Timeout / Retry)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">或者直接粘贴日志文本</label>
+            <button class="btn btn-outline" style="width:100%;" onclick="togglePasteBox()">展开 / 收起粘贴框</button>
+          </div>
+        </div>
+
+        <div id="logPasteWrap" style="display:none; margin-bottom:14px;">
+          <textarea id="logPasteInput" rows="5" placeholder="粘贴日志内容后点击下方「开始分析」..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="analyzePastedLog()">开始分析</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:14px;" id="logStats">
+          <div class="stat-card" onclick="setLogMode('all')">
+            <div class="lbl">总行数</div>
+            <div class="num" id="statTotal">0</div>
+          </div>
+          <div class="stat-card err" onclick="setLogMode('error')">
+            <div class="lbl">严重错误 (Error/Critical/MCE)</div>
+            <div class="num" id="statErr">0</div>
+          </div>
+          <div class="stat-card warn" onclick="setLogMode('warn')">
+            <div class="lbl">警告/超时 (Warn/Timeout)</div>
+            <div class="num" id="statWarn">0</div>
+          </div>
+          <div class="stat-card" onclick="setLogMode('issues')">
+            <div class="lbl">当前匹配行数</div>
+            <div class="num" id="statMatched">0</div>
+          </div>
+        </div>
+
+        <div class="log-output" id="logOutput">
+          <div class="log-line"><span class="log-ln">-</span><span>尚未加载日志，请上传文件或粘贴日志内容...</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 命令生成器 ==================== -->
+    <section class="panel" id="panel-cmd">
+      <div class="card">
+        <div class="card-title">
+          <span>SIT 常用命令生成器</span>
+          <button class="btn btn-primary btn-sm" onclick="copyCmd()">📋 复制命令</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label">选择工具 / 测试场景</label>
+            <select id="cmdTool" onchange="renderCmdForm()">
+              <option value="ipmi_sdr">ipmitool - 查看传感器 (SDR/Sensor)</option>
+              <option value="ipmi_sel">ipmitool - 查看/清空 SEL 日志</option>
+              <option value="ipmi_power">ipmitool - 远程开关机 / 重启</option>
+              <option value="ipmi_sol">ipmitool - 串口重定向 (SOL)</option>
+              <option value="ipmi_fan">ipmitool - 手动调节风扇转速 (Raw)</option>
+              <option value="fio_test">fio - 硬盘随机/顺序读写压测</option>
+              <option value="stress_ng">stress-ng - CPU / 内存压力测试</option>
+              <option value="smartctl">smartctl - 查看硬盘健康 / SMART 信息</option>
+              <option value="dmidecode">dmidecode / lspci - 硬件信息采集</option>
+              <option value="iperf3">iperf3 - 网络吞吐带宽测试</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="cmdParams" class="grid-3"></div>
+
+        <div class="cmd-box" id="cmdPreview"></div>
+        <div class="cmd-desc" id="cmdDesc"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CheckList 打卡 ==================== -->
+    <section class="panel" id="panel-checklist">
+      <div class="card">
+        <div class="card-title">
+          <span>服务器 SIT 测试 CheckList 打卡（本地自动保存）</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="addCheckItem()">+ 新增测试项</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCheckCSV()">导出 CSV 报告</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCheckJSON()">备份 JSON</button>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">导入 JSON</button>
+            <input type="file" id="importJsonInput" hidden accept=".json" onchange="importCheckJSON(this.files[0])" />
+            <button class="btn btn-danger btn-sm" onclick="resetCheckList()">重置模板</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="checkSummary">进度统计：计算中...</span>
+            <span id="checkRate">通过率：0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="prog-pass" id="progPass" style="width:0%"></div>
+            <div class="prog-fail" id="progFail" style="width:0%"></div>
+            <div class="prog-block" id="progBlock" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px;">模块</th>
+                <th>测试项</th>
+                <th style="width:105px;">状态</th>
+                <th style="width:120px;">Bug 编号</th>
+                <th style="width:200px;">备注</th>
+                <th style="width:60px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="checkTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 配置 Diff 对比 ==================== -->
+    <section class="panel" id="panel-diff">
+      <div class="card">
+        <div class="card-title">
+          <span>配置 / 硬件信息 Diff 对比（lspci / dmidecode / BIOS）</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; cursor:pointer;">
+              <input type="checkbox" id="diffOnlyChanged" onchange="runDiff()" /> 仅显示差异行
+            </label>
+            <button class="btn btn-primary btn-sm" onclick="runDiff()">开始对比</button>
+            <button class="btn btn-danger btn-sm" onclick="clearDiff()">清空</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label">升级前 / 基准配置 (Left)</label>
+            <textarea id="diffLeft" rows="8" placeholder="粘贴基准输出，例如升级前的 lspci / dmidecode -t memory / BIOS 配置..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">升级后 / 对比配置 (Right)</label>
+            <textarea id="diffRight" rows="8" placeholder="粘贴对比输出..."></textarea>
+          </div>
+        </div>
+
+        <div id="diffStats" style="font-size:13px; margin-bottom:8px; color:var(--muted);"></div>
+        <div class="diff-result" id="diffResult">
+          <div class="diff-line diff-same"><span class="diff-tag"> </span><span>在上方粘贴左右两侧文本后点击「开始对比」</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Server SIT 工具箱 · 纯前端本地执行，绝不上传任何公司日志或配置数据</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ====== 通用工具 ======
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function downloadText(filename, content, mime = 'text/csv;charset=utf-8;') {
+      const blob = new Blob(['\uFEFF' + content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Tab 切换
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ==================== 1. 日志分析器逻辑 ====================
+    let logLines = [];
+    let currentFilteredLogs = [];
+    const ERR_RE = /(error|critical|fatal|panic|mce|uncorrectable|machine check|fail(ed|ure)?|asserted|segfault|ecc)/i;
+    const WARN_RE = /(warn(ing)?|timeout|retry|degraded|correctable|drop(ped)?|reset)/i;
+
+    const logDrop = document.getElementById('logDropArea');
+    ['dragenter', 'dragover'].forEach(evt => {
+      logDrop.addEventListener(evt, e => { e.preventDefault(); logDrop.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      logDrop.addEventListener(evt, e => { e.preventDefault(); logDrop.classList.remove('dragover'); });
+    });
+    logDrop.addEventListener('drop', e => {
+      if (e.dataTransfer.files[0]) handleLogFile(e.dataTransfer.files[0]);
+    });
+
+    function handleLogFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        logLines = String(e.target.result || '').split(/\r?\n/);
+        renderLogAnalysis();
+        showToast(`已加载 ${file.name}（共 ${logLines.length} 行）`);
+      };
+      reader.readAsText(file);
+    }
+
+    function togglePasteBox() {
+      const box = document.getElementById('logPasteWrap');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function analyzePastedLog() {
+      const text = document.getElementById('logPasteInput').value;
+      if (!text.trim()) return showToast('请先粘贴日志内容');
+      logLines = text.split(/\r?\n/);
+      renderLogAnalysis();
+      showToast(`分析完成（共 ${logLines.length} 行）`);
+    }
+
+    function setLogMode(mode) {
+      document.getElementById('logMode').value = mode;
+      renderLogAnalysis();
+    }
+
+    function clearLog() {
+      logLines = [];
+      currentFilteredLogs = [];
+      document.getElementById('logFileInput').value = '';
+      document.getElementById('logPasteInput').value = '';
+      document.getElementById('statTotal').textContent = '0';
+      document.getElementById('statErr').textContent = '0';
+      document.getElementById('statWarn').textContent = '0';
+      document.getElementById('statMatched').textContent = '0';
+      document.getElementById('logOutput').innerHTML = '<div class="log-line"><span class="log-ln">-</span><span>已清空，请重新加载日志...</span></div>';
+    }
+
+    function renderLogAnalysis() {
+      const mode = document.getElementById('logMode').value;
+      const kwRaw = document.getElementById('logKeyword').value.trim();
+      const keywords = kwRaw ? kwRaw.split(',').map(k => k.trim()).filter(Boolean) : [];
+
+      let errCount = 0, warnCount = 0;
+      const matched = [];
+
+      logLines.forEach((line, idx) => {
+        const isErr = ERR_RE.test(line);
+        const isWarn = !isErr && WARN_RE.test(line);
+        if (isErr) errCount++;
+        if (isWarn) warnCount++;
+
+        let okMode = true;
+        if (mode === 'error') okMode = isErr;
+        else if (mode === 'warn') okMode = isWarn;
+        else if (mode === 'issues') okMode = isErr || isWarn;
+
+        let okKw = true;
+        if (keywords.length > 0) {
+          const lower = line.toLowerCase();
+          okKw = keywords.some(k => lower.includes(k.toLowerCase()));
+        }
+
+        if (okMode && okKw) {
+          matched.push({ ln: idx + 1, text: line, level: isErr ? 'err' : isWarn ? 'warn' : 'info' });
+        }
+      });
+
+      currentFilteredLogs = matched;
+      document.getElementById('statTotal').textContent = logLines.length;
+      document.getElementById('statErr').textContent = errCount;
+      document.getElementById('statWarn').textContent = warnCount;
+      document.getElementById('statMatched').textContent = matched.length;
+
+      const out = document.getElementById('logOutput');
+      if (matched.length === 0) {
+        out.innerHTML = '<div class="log-line"><span class="log-ln">-</span><span>未匹配到符合条件的日志行</span></div>';
+        return;
+      }
+
+      const limit = 1000;
+      const slice = matched.slice(0, limit);
+      out.innerHTML = slice.map(item => {
+        const cls = item.level === 'err' ? ' is-err' : item.level === 'warn' ? ' is-warn' : '';
+        return `<div class="log-line${cls}"><span class="log-ln">${item.ln}</span><span>${escapeHtml(item.text)}</span></div>`;
+      }).join('') + (matched.length > limit
+        ? `<div class="log-line"><span class="log-ln">...</span><span>仅展示前 ${limit} 条，导出 CSV 可获取全部 ${matched.length} 条</span></div>`
+        : '');
+    }
+
+    function exportLogCSV() {
+      if (!currentFilteredLogs.length) return showToast('没有可导出的匹配日志');
+      const rows = ['LineNumber,Level,Content'];
+      currentFilteredLogs.forEach(r => {
+        rows.push(`${r.ln},${r.level},"${r.text.replace(/"/g, '""')}"`);
+      });
+      downloadText('sit_log_analysis.csv', rows.join('\n'));
+      showToast('CSV 已导出');
+    }
+
+    // ==================== 2. 命令生成器逻辑 ====================
+    const CMD_TEMPLATES = {
+      ipmi_sdr: {
+        desc: '读取 BMC 温度、电压、风扇转速等所有传感器状态。留空 IP 则使用本地 in-band 通道。',
+        fields: [
+          { id: 'ip', label: 'BMC IP（留空则本地）', val: '192.168.1.100' },
+          { id: 'user', label: '用户名', val: 'admin' },
+          { id: 'pass', label: '密码', val: 'password' },
+          { id: 'sub', label: '子命令', type: 'select', options: ['sensor list', 'sdr list', 'sdr elist full'] }
+        ],
+        build: v => `${v.ip ? `ipmitool -I lanplus -H ${v.ip} -U ${v.user} -P '${v.pass}' ` : 'ipmitool '}${v.sub}`
+      },
+      ipmi_sel: {
+        desc: '查看或清空 BMC 系统事件日志 (SEL)，常用于压测前后核对硬件报错。',
+        fields: [
+          { id: 'ip', label: 'BMC IP（留空则本地）', val: '192.168.1.100' },
+          { id: 'user', label: '用户名', val: 'admin' },
+          { id: 'pass', label: '密码', val: 'password' },
+          { id: 'action', label: '操作', type: 'select', options: ['sel elist', 'sel list last 20', 'sel info', 'sel clear'] }
+        ],
+        build: v => `${v.ip ? `ipmitool -I lanplus -H ${v.ip} -U ${v.user} -P '${v.pass}' ` : 'ipmitool '}${v.action}`
+      },
+      ipmi_power: {
+        desc: '远程控制服务器电源状态（开关机、冷/热重启、查询状态）。',
+        fields: [
+          { id: 'ip', label: 'BMC IP', val: '192.168.1.100' },
+          { id: 'user', label: '用户名', val: 'admin' },
+          { id: 'pass', label: '密码', val: 'password' },
+          { id: 'op', label: '电源动作', type: 'select', options: ['status', 'on', 'off', 'cycle', 'reset', 'soft'] }
+        ],
+        build: v => `ipmitool -I lanplus -H ${v.ip} -U ${v.user} -P '${v.pass}' chassis power ${v.op}`
+      },
+      ipmi_sol: {
+        desc: '通过网络打开 BMC 串口重定向 (SOL)，按 `~.` 退出。',
+        fields: [
+          { id: 'ip', label: 'BMC IP', val: '192.168.1.100' },
+          { id: 'user', label: '用户名', val: 'admin' },
+          { id: 'pass', label: '密码', val: 'password' }
+        ],
+        build: v => `ipmitool -I lanplus -H ${v.ip} -U ${v.user} -P '${v.pass}' sol activate`
+      },
+      ipmi_fan: {
+        desc: '注意：不同厂商 BMC raw 指令略有差异，以下为常见的通用手动调速示例（先切手动，再设占空比）。',
+        fields: [
+          { id: 'ip', label: 'BMC IP（留空则本地）', val: '' },
+          { id: 'user', label: '用户名', val: 'admin' },
+          { id: 'pass', label: '密码', val: 'password' },
+          { id: 'pct', label: '风扇占空比 (%)', type: 'number', val: '50' }
+        ],
+        build: v => {
+          const hex = '0x' + Math.max(10, Math.min(100, Number(v.pct || 50))).toString(16).padStart(2, '0');
+          const prefix = v.ip ? `ipmitool -I lanplus -H ${v.ip} -U ${v.user} -P '${v.pass}' ` : 'ipmitool ';
+          return `${prefix}raw 0x30 0x30 0x01 0x00 && ${prefix}raw 0x30 0x30 0x02 0xff ${hex}`;
+        }
+      },
+      fio_test: {
+        desc: '⚠️ 注意：对裸盘 (/dev/nvme0n1 或 /dev/sdb) 进行写测试会破坏盘内数据，请确认是测试盘！',
+        fields: [
+          { id: 'dev', label: '测试盘或路径', val: '/dev/nvme0n1' },
+          { id: 'rw', label: '读写模式', type: 'select', options: ['randread', 'randwrite', 'randrw', 'read', 'write'] },
+          { id: 'bs', label: '块大小 (bs)', val: '4k' },
+          { id: 'iodepth', label: '队列深度 (iodepth)', type: 'number', val: '32' },
+          { id: 'numjobs', label: '并发数 (numjobs)', type: 'number', val: '4' },
+          { id: 'runtime', label: '运行时长 (秒)', type: 'number', val: '600' }
+        ],
+        build: v => `fio --name=sit_test --filename=${v.dev} --direct=1 --ioengine=libaio --rw=${v.rw} --bs=${v.bs} --iodepth=${v.iodepth} --numjobs=${v.numjobs} --runtime=${v.runtime} --time_based --group_reporting`
+      },
+      stress_ng: {
+        desc: '使用 stress-ng 对 CPU 和内存进行综合稳定性压测。',
+        fields: [
+          { id: 'cpu', label: 'CPU 线程数 (0=全部)', type: 'number', val: '0' },
+          { id: 'vm', label: '内存进程数', type: 'number', val: '2' },
+          { id: 'vmbytes', label: '内存占比 (如 80%)', val: '80%' },
+          { id: 'timeout', label: '时长 (如 2h / 30m)', val: '1h' }
+        ],
+        build: v => `stress-ng --cpu ${v.cpu} --vm ${v.vm} --vm-bytes ${v.vmbytes} --timeout ${v.timeout} --metrics-brief`
+      },
+      smartctl: {
+        desc: '检查 SATA/SAS/NVMe 硬盘的健康状态、温度、坏道与通电时间。',
+        fields: [
+          { id: 'dev', label: '设备路径', val: '/dev/nvme0n1' },
+          { id: 'opt', label: '查看选项', type: 'select', options: ['-a (全部信息)', '-H (健康状态)', '-x (扩展信息)'] }
+        ],
+        build: v => `smartctl ${v.opt.split(' ')[0]} ${v.dev}`
+      },
+      dmidecode: {
+        desc: '采集服务器基础硬件信息（BIOS、主板、内存槽位、PCIe 设备列表）。',
+        fields: [
+          { id: 'type', label: '采集类型', type: 'select', options: ['dmidecode -t bios', 'dmidecode -t system', 'dmidecode -t processor', 'dmidecode -t memory', 'lspci -tv', 'lspci -nn | grep -iE "eth|nvme|raid|vga"'] }
+        ],
+        build: v => v.type
+      },
+      iperf3: {
+        desc: '网络吞吐测试。先在对端执行服务端命令：iperf3 -s',
+        fields: [
+          { id: 'server', label: '服务端 IP', val: '10.0.0.10' },
+          { id: 'time', label: '测试时长 (秒)', type: 'number', val: '60' },
+          { id: 'parallel', label: '并发流数 (-P)', type: 'number', val: '4' },
+          { id: 'dir', label: '方向', type: 'select', options: ['正向发送', '反向接收 (-R)'] }
+        ],
+        build: v => `iperf3 -c ${v.server} -t ${v.time} -P ${v.parallel}${v.dir.includes('-R') ? ' -R' : ''}`
+      }
+    };
+
+    function renderCmdForm() {
+      const toolKey = document.getElementById('cmdTool').value;
+      const tpl = CMD_TEMPLATES[toolKey];
+      const container = document.getElementById('cmdParams');
+      container.innerHTML = tpl.fields.map(f => {
+        if (f.type === 'select') {
+          return `<div><label class="field-label">${f.label}</label><select id="cmdf_${f.id}" onchange="updateCmdOutput()">${f.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}</select></div>`;
+        }
+        return `<div><label class="field-label">${f.label}</label><input type="${f.type || 'text'}" id="cmdf_${f.id}" value="${escapeHtml(f.val || '')}" oninput="updateCmdOutput()" /></div>`;
+      }).join('');
+      document.getElementById('cmdDesc').textContent = tpl.desc;
+      updateCmdOutput();
+    }
+
+    function updateCmdOutput() {
+      const toolKey = document.getElementById('cmdTool').value;
+      const tpl = CMD_TEMPLATES[toolKey];
+      const values = {};
+      tpl.fields.forEach(f => {
+        values[f.id] = document.getElementById('cmdf_' + f.id).value;
+      });
+      document.getElementById('cmdPreview').textContent = tpl.build(values);
+    }
+
+    function copyCmd() {
+      const cmd = document.getElementById('cmdPreview').textContent;
+      navigator.clipboard.writeText(cmd).then(() => showToast('命令已复制到剪贴板'));
+    }
+
+    // ==================== 3. CheckList 打卡逻辑 ====================
+    const CHECK_STORAGE_KEY = 'server_sit_checklist_v1';
+    const DEFAULT_CHECKLIST = [
+      { id: 1, module: 'BIOS/BMC', title: '核对 BIOS / BMC / CPLD 固件版本与发布说明一致', status: 'pending', bug: '', note: '' },
+      { id: 2, module: 'BIOS/BMC', title: 'BMC Web / IPMI / Redfish / SOL 远程管理连接正常', status: 'pending', bug: '', note: '' },
+      { id: 3, module: 'CPU/内存', title: 'dmidecode 核对 CPU 型号核心数、内存容量与频率正确', status: 'pending', bug: '', note: '' },
+      { id: 4, module: 'CPU/内存', title: 'stress-ng 满载压测无宕机、无 MCE / ECC 报错', status: 'pending', bug: '', note: '' },
+      { id: 5, module: '存储', title: '所有硬盘/NVMe 在位识别正常，smartctl 无告警', status: 'pending', bug: '', note: '' },
+      { id: 6, module: '存储', title: 'fio 读写压测性能达标且无掉盘、无 I/O error', status: 'pending', bug: '', note: '' },
+      { id: 7, module: '网络', title: '网口 Link 速率协商正常，iperf3 吞吐达标无丢包', status: 'pending', bug: '', note: '' },
+      { id: 8, module: '电源/散热', title: '双电源冗余拔插测试及风扇调速策略正常', status: 'pending', bug: '', note: '' },
+      { id: 9, module: '稳定性', title: 'OS/BMC AC/DC 重启循环测试后无新增 SEL 异常', status: 'pending', bug: '', note: '' }
+    ];
+
+    let checklistData = [];
+    try {
+      const saved = localStorage.getItem(CHECK_STORAGE_KEY);
+      checklistData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+    } catch (_) {
+      checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+    }
+
+    function saveCheckList() {
+      localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checklistData));
+    }
+
+    function renderCheckList() {
+      const tbody = document.getElementById('checkTableBody');
+      const statusClass = { pending: 'st-pending', pass: 'st-pass', fail: 'st-fail', block: 'st-block' };
+
+      tbody.innerHTML = checklistData.map((item, idx) => `
+        <tr>
+          <td><strong>${escapeHtml(item.module)}</strong></td>
+          <td>${escapeHtml(item.title)}</td>
+          <td>
+            <select class="status-select ${statusClass[item.status] || 'st-pending'}" onchange="updateCheckField(${idx}, 'status', this.value)">
+              <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>待测</option>
+              <option value="pass" ${item.status === 'pass' ? 'selected' : ''}>Pass</option>
+              <option value="fail" ${item.status === 'fail' ? 'selected' : ''}>Fail</option>
+              <option value="block" ${item.status === 'block' ? 'selected' : ''}>Block</option>
+            </select>
+          </td>
+          <td><input type="text" value="${escapeHtml(item.bug)}" placeholder="如 BUG-102" onchange="updateCheckField(${idx}, 'bug', this.value)" /></td>
+          <td><input type="text" value="${escapeHtml(item.note)}" placeholder="备注..." onchange="updateCheckField(${idx}, 'note', this.value)" /></td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeCheckItem(${idx})">删</button></td>
+        </tr>
+      `).join('');
+
+      const total = checklistData.length || 1;
+      const pass = checklistData.filter(i => i.status === 'pass').length;
+      const fail = checklistData.filter(i => i.status === 'fail').length;
+      const block = checklistData.filter(i => i.status === 'block').length;
+      const done = pass + fail + block;
+
+      document.getElementById('progPass').style.width = (pass / total * 100) + '%';
+      document.getElementById('progFail').style.width = (fail / total * 100) + '%';
+      document.getElementById('progBlock').style.width = (block / total * 100) + '%';
+      document.getElementById('checkSummary').textContent = `总计 ${checklistData.length} 项 | 已完成 ${done} (Pass: ${pass}, Fail: ${fail}, Block: ${block})`;
+      document.getElementById('checkRate').textContent = `通过率：${(pass / total * 100).toFixed(1)}%`;
+    }
+
+    function updateCheckField(idx, field, val) {
+      checklistData[idx][field] = val;
+      saveCheckList();
+      renderCheckList();
+    }
+
+    function addCheckItem() {
+      const module = prompt('所属模块（如 BIOS、存储、网络）：', '常规');
+      if (!module) return;
+      const title = prompt('测试项描述：');
+      if (!title) return;
+      checklistData.push({ id: Date.now(), module: module.trim(), title: title.trim(), status: 'pending', bug: '', note: '' });
+      saveCheckList();
+      renderCheckList();
+    }
+
+    function removeCheckItem(idx) {
+      if (!confirm('确定删除该测试项吗？')) return;
+      checklistData.splice(idx, 1);
+      saveCheckList();
+      renderCheckList();
+    }
+
+    function resetCheckList() {
+      if (!confirm('确定重置为默认 SIT 模板吗？（当前记录会被覆盖）')) return;
+      checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+      saveCheckList();
+      renderCheckList();
+      showToast('已重置为默认模板');
+    }
+
+    function exportCheckCSV() {
+      const rows = ['模块,测试项,状态,Bug编号,备注'];
+      checklistData.forEach(i => {
+        rows.push(`"${i.module.replace(/"/g, '""')}","${i.title.replace(/"/g, '""')}",${i.status},"${i.bug.replace(/"/g, '""')}","${i.note.replace(/"/g, '""')}"`);
+      });
+      downloadText('sit_checklist_report.csv', rows.join('\n'));
+      showToast('报告已导出');
+    }
+
+    function exportCheckJSON() {
+      downloadText('sit_checklist_backup.json', JSON.stringify(checklistData, null, 2), 'application/json');
+      showToast('JSON 备份已下载');
+    }
+
+    function importCheckJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('格式不正确');
+          checklistData = parsed;
+          saveCheckList();
+          renderCheckList();
+          showToast('备份已导入');
+        } catch (err) {
+          alert('导入失败：' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== 4. 配置 Diff 对比逻辑 (LCS) ====================
+    function computeLineDiff(a, b) {
+      const n = a.length, m = b.length;
+      // 文本过大时退化为按行索引快速对比，避免页面卡顿
+      if (n * m > 400000) {
+        const res = [];
+        const maxLen = Math.max(n, m);
+        for (let i = 0; i < maxLen; i++) {
+          if (a[i] === b[i]) {
+            res.push({ type: 'same', text: a[i], lnA: i + 1, lnB: i + 1 });
+          } else {
+            if (i < n) res.push({ type: 'del', text: a[i], lnA: i + 1, lnB: '' });
+            if (i < m) res.push({ type: 'add', text: b[i], lnA: '', lnB: i + 1 });
+          }
+        }
+        return res;
+      }
+
+      const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+      for (let i = n - 1; i >= 0; i--) {
+        for (let j = m - 1; j >= 0; j--) {
+          if (a[i] === b[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+          else dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+        }
+      }
+
+      const res = [];
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (a[i] === b[j]) {
+          res.push({ type: 'same', text: a[i], lnA: i + 1, lnB: j + 1 });
+          i++; j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          res.push({ type: 'del', text: a[i], lnA: i + 1, lnB: '' });
+          i++;
+        } else {
+          res.push({ type: 'add', text: b[j], lnA: '', lnB: j + 1 });
+          j++;
+        }
+      }
+      while (i < n) { res.push({ type: 'del', text: a[i], lnA: i + 1, lnB: '' }); i++; }
+      while (j < m) { res.push({ type: 'add', text: b[j], lnA: '', lnB: j + 1 }); j++; }
+      return res;
+    }
+
+    function runDiff() {
+      const leftText = document.getElementById('diffLeft').value;
+      const rightText = document.getElementById('diffRight').value;
+      const onlyChanged = document.getElementById('diffOnlyChanged').checked;
+
+      if (!leftText && !rightText) {
+        document.getElementById('diffStats').textContent = '';
+        document.getElementById('diffResult').innerHTML = '<div class="diff-line diff-same"><span class="diff-tag"> </span><span>在上方粘贴左右两侧文本后点击「开始对比」</span></div>';
+        return;
+      }
+
+      const a = leftText.split(/\r?\n/);
+      const b = rightText.split(/\r?\n/);
+      const diff = computeLineDiff(a, b);
+
+      let added = 0, removed = 0;
+      diff.forEach(d => {
+        if (d.type === 'add') added++;
+        else if (d.type === 'del') removed++;
+      });
+
+      document.getElementById('diffStats').innerHTML = `对比完成：新增 <strong style="color:var(--success)">+${added}</strong> 行，删除/变更 <strong style="color:var(--danger)">-${removed}</strong> 行`;
+
+      const filtered = onlyChanged ? diff.filter(d => d.type !== 'same') : diff;
+      if (!filtered.length) {
+        document.getElementById('diffResult').innerHTML = '<div class="diff-line diff-same"><span class="diff-tag">✓</span><span>两侧内容完全一致，无差异！</span></div>';
+        return;
+      }
+
+      document.getElementById('diffResult').innerHTML = filtered.map(d => {
+        const tag = d.type === 'add' ? '+' : d.type === 'del' ? '-' : ' ';
+        const cls = d.type === 'add' ? 'diff-add' : d.type === 'del' ? 'diff-del' : 'diff-same';
+        const ln = d.type === 'add' ? d.lnB : d.lnA;
+        return `<div class="diff-line ${cls}"><span class="diff-ln">${ln}</span><span class="diff-tag">${tag}</span><span>${escapeHtml(d.text)}</span></div>`;
+      }).join('');
+    }
+
+    function clearDiff() {
+      document.getElementById('diffLeft').value = '';
+      document.getElementById('diffRight').value = '';
+      document.getElementById('diffStats').textContent = '';
+      document.getElementById('diffResult').innerHTML = '<div class="diff-line diff-same"><span class="diff-tag"> </span><span>已清空</span></div>';
+    }
+
+    // 初始化
+    renderCmdForm();
+    renderCheckList();
+  </script>
+</body>
+</html>
