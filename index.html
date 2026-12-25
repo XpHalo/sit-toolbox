@@ -31,7 +31,6 @@
       display: flex;
       flex-direction: column;
     }
-    /* 顶部导航 */
     header {
       background: #0f172a;
       color: #fff;
@@ -43,13 +42,7 @@
       gap: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 18px;
-      font-weight: 700;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
     .brand svg { width: 28px; height: 28px; }
     .safe-badge {
       font-size: 12px;
@@ -60,7 +53,6 @@
       border-radius: 999px;
       font-weight: 500;
     }
-    /* 标签栏 */
     nav.tabs {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -82,18 +74,8 @@
       transition: all 0.2s;
     }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-    /* 主内容区 */
-    main {
-      max-width: 1200px;
-      width: 100%;
-      margin: 20px auto;
-      padding: 0 16px;
-      flex: 1;
-    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    main { max-width: 1200px; width: 100%; margin: 20px auto; padding: 0 16px; flex: 1; }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
@@ -107,14 +89,23 @@
     .card-title {
       font-size: 16px;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    /* 通用表单与按钮 */
+    .helper-tip {
+      font-size: 12px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+      border-left: 3px solid var(--primary);
+    }
     .btn {
       padding: 8px 14px;
       border-radius: 8px;
@@ -133,8 +124,8 @@
     .btn-outline:hover { background: #f8fafc; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .btn-danger:hover { background: #fecaca; }
-    .btn-sm { padding: 4px 10px; font-size: 12px; }
-    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    input[type="text"], input[type="number"], select, textarea {
       width: 100%;
       padding: 8px 12px;
       border: 1px solid var(--border);
@@ -149,19 +140,9 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    textarea {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.5;
-      resize: vertical;
-    }
-    label.field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; line-height: 1.5; resize: vertical; }
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 
@@ -169,33 +150,31 @@
     .drop-area {
       border: 2px dashed #cbd5e1;
       border-radius: 10px;
-      padding: 24px;
+      padding: 20px;
       text-align: center;
       background: #f8fafc;
       cursor: pointer;
       transition: all 0.2s;
       margin-bottom: 14px;
     }
-    .drop-area.dragover {
-      border-color: var(--primary);
-      background: #eff6ff;
-    }
-    .drop-area p { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .drop-area.dragover { border-color: var(--primary); background: #eff6ff; }
+    .drop-area p { font-size: 12px; color: var(--muted); margin-top: 6px; }
     .stat-card {
       padding: 12px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #f8fafc;
       cursor: pointer;
-      transition: transform 0.15s;
+      transition: all 0.15s;
     }
     .stat-card:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .stat-card.active-stat { border-color: var(--primary); background: #eff6ff; }
     .stat-card .num { font-size: 22px; font-weight: 700; margin-top: 2px; }
     .stat-card .lbl { font-size: 12px; color: var(--muted); }
     .stat-card.err .num { color: var(--danger); }
     .stat-card.warn .num { color: var(--warning); }
     .log-output {
-      max-height: 440px;
+      max-height: 460px;
       overflow: auto;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -203,7 +182,7 @@
       color: #e2e8f0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .log-line {
       display: flex;
@@ -211,17 +190,16 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       white-space: pre-wrap;
       word-break: break-all;
+      cursor: pointer;
     }
-    .log-line.is-err { background: rgba(220, 38, 38, 0.22); color: #fecaca; }
-    .log-line.is-warn { background: rgba(217, 119, 6, 0.2); color: #fde68a; }
-    .log-ln {
-      width: 52px;
-      flex-shrink: 0;
-      color: #64748b;
-      user-select: none;
-      text-align: right;
-      padding-right: 10px;
-    }
+    .log-line:hover { filter: brightness(1.18); }
+    .log-line.is-err { background: rgba(220, 38, 38, 0.24); color: #fecaca; }
+    .log-line.is-warn { background: rgba(217, 119, 6, 0.22); color: #fde68a; }
+    .log-line.is-focus { background: rgba(37, 99, 235, 0.35); color: #fff; font-weight: 600; }
+    .log-ln { width: 52px; flex-shrink: 0; color: #64748b; user-select: none; text-align: right; padding-right: 10px; }
+    mark.hl-err { background: #dc2626; color: #fff; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+    mark.hl-warn { background: #d97706; color: #fff; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+    mark.hl-kw { background: #38bdf8; color: #0f172a; padding: 0 3px; border-radius: 3px; font-weight: 600; }
 
     /* 命令生成器 */
     .cmd-box {
@@ -233,12 +211,11 @@
       font-size: 14px;
       line-height: 1.6;
       word-break: break-all;
-      position: relative;
       margin-top: 12px;
     }
     .cmd-desc {
       font-size: 13px;
-      color: var(--muted);
+      color: #475569;
       margin-top: 8px;
       background: #f8fafc;
       padding: 10px 12px;
@@ -246,9 +223,9 @@
       border-left: 3px solid var(--primary);
     }
 
-    /* CheckList 打卡 */
+    /* CheckList */
     .progress-wrap { margin-bottom: 14px; }
-    .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; flex-wrap: wrap; gap: 6px; }
     .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex; }
     .prog-pass { background: var(--success); transition: width 0.3s; }
     .prog-fail { background: var(--danger); transition: width 0.3s; }
@@ -256,14 +233,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th { background: #f8fafc; color: var(--muted); font-weight: 600; }
-    .status-select {
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 12px;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
+    .status-select { padding: 5px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; border: 1px solid transparent; cursor: pointer; }
     .st-pending { background: #f1f5f9; color: #475569; }
     .st-pass { background: var(--success-bg); color: var(--success); }
     .st-fail { background: var(--danger-bg); color: var(--danger); }
@@ -287,7 +257,44 @@
     .diff-tag { width: 22px; flex-shrink: 0; font-weight: 700; user-select: none; }
     .diff-ln { width: 42px; flex-shrink: 0; color: #94a3b8; text-align: right; padding-right: 8px; user-select: none; }
 
-    /* Toast 提示 */
+    /* 上下文弹窗 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .modal-head {
+      padding: 12px 16px;
+      background: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .modal-close { background: transparent; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; line-height: 1; }
+    .modal-close:hover { color: #fff; }
+    .modal-body { overflow: auto; padding: 10px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; line-height: 1.65; }
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -304,13 +311,7 @@
       z-index: 9999;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    footer { text-align: center; padding: 16px; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -342,37 +343,18 @@
     <section class="panel active" id="panel-log">
       <div class="card">
         <div class="card-title">
-          <span>服务器日志分析（BMC / SEL / syslog / dmesg）</span>
+          <span>服务器日志分析（BMC / SEL / syslog / dmesg / Bootlog）</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" onclick="exportLogCSV()">导出筛选结果 CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="togglePasteBox()">粘贴日志文本</button>
+            <button class="btn btn-outline btn-sm" onclick="exportLogCSV()">导出筛选 CSV</button>
             <button class="btn btn-danger btn-sm" onclick="clearLog()">清空</button>
           </div>
         </div>
 
         <div class="drop-area" id="logDropArea" onclick="document.getElementById('logFileInput').click()">
           <strong>点击选择或拖拽日志文件到这里</strong>
-          <p>支持 .log / .txt / .csv 等纯文本日志（完全在浏览器本地解析，最大支持展示前 1000 条匹配行）</p>
+          <p>支持 .log / .txt / .csv 等纯文本日志 · 点击任意报错行可查看前后 5 行上下文</p>
           <input type="file" id="logFileInput" hidden accept=".log,.txt,.csv,.out,.err,text/*" onchange="handleLogFile(this.files[0])" />
-        </div>
-
-        <div class="grid-3" style="margin-bottom:14px;">
-          <div>
-            <label class="field-label">自定义关键词筛选（支持逗号分隔或正则）</label>
-            <input type="text" id="logKeyword" placeholder="如：MCE, timeout, PCIe, 0x01" oninput="renderLogAnalysis()" />
-          </div>
-          <div>
-            <label class="field-label">显示模式</label>
-            <select id="logMode" onchange="renderLogAnalysis()">
-              <option value="all">全部日志</option>
-              <option value="issues" selected>仅异常行 (Error / Warn / MCE / Fail 等)</option>
-              <option value="error">仅严重错误 (Error / Critical / Fatal / Panic / MCE)</option>
-              <option value="warn">仅警告 (Warn / Timeout / Retry)</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label">或者直接粘贴日志文本</label>
-            <button class="btn btn-outline" style="width:100%;" onclick="togglePasteBox()">展开 / 收起粘贴框</button>
-          </div>
         </div>
 
         <div id="logPasteWrap" style="display:none; margin-bottom:14px;">
@@ -380,20 +362,40 @@
           <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="analyzePastedLog()">开始分析</button>
         </div>
 
-        <div class="grid-4" style="margin-bottom:14px;" id="logStats">
-          <div class="stat-card" onclick="setLogMode('all')">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label">包含关键词（逗号分隔，仅显示匹配行）</label>
+            <input type="text" id="logKeyword" placeholder="如：rvu_pf, PCIe, mount" oninput="renderLogAnalysis()" />
+          </div>
+          <div>
+            <label class="field-label">排除关键词（逗号分隔，屏蔽已知噪音）</label>
+            <input type="text" id="logExclude" placeholder="如：8-bit ECC, harmless" oninput="renderLogAnalysis()" />
+          </div>
+          <div>
+            <label class="field-label">显示模式</label>
+            <select id="logMode" onchange="renderLogAnalysis()">
+              <option value="all">全部日志</option>
+              <option value="issues">仅异常行 (错误 + 警告)</option>
+              <option value="error" selected>仅严重错误 (Error / Critical / Fatal / Failed)</option>
+              <option value="warn">仅警告 (Warn / Timeout / Retry)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="stat-card" id="card-all" onclick="setLogMode('all')">
             <div class="lbl">总行数</div>
             <div class="num" id="statTotal">0</div>
           </div>
-          <div class="stat-card err" onclick="setLogMode('error')">
-            <div class="lbl">严重错误 (Error/Critical/MCE)</div>
+          <div class="stat-card err active-stat" id="card-error" onclick="setLogMode('error')">
+            <div class="lbl">严重错误 (精准匹配)</div>
             <div class="num" id="statErr">0</div>
           </div>
-          <div class="stat-card warn" onclick="setLogMode('warn')">
-            <div class="lbl">警告/超时 (Warn/Timeout)</div>
+          <div class="stat-card warn" id="card-warn" onclick="setLogMode('warn')">
+            <div class="lbl">警告 / 超时</div>
             <div class="num" id="statWarn">0</div>
           </div>
-          <div class="stat-card" onclick="setLogMode('issues')">
+          <div class="stat-card" id="card-issues" onclick="setLogMode('issues')">
             <div class="lbl">当前匹配行数</div>
             <div class="num" id="statMatched">0</div>
           </div>
@@ -432,7 +434,6 @@
         </div>
 
         <div id="cmdParams" class="grid-3"></div>
-
         <div class="cmd-box" id="cmdPreview"></div>
         <div class="cmd-desc" id="cmdDesc"></div>
       </div>
@@ -442,7 +443,7 @@
     <section class="panel" id="panel-checklist">
       <div class="card">
         <div class="card-title">
-          <span>服务器 SIT 测试 CheckList 打卡（本地自动保存）</span>
+          <span>服务器 SIT 测试 CheckList 打卡</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="addCheckItem()">+ 新增测试项</button>
             <button class="btn btn-outline btn-sm" onclick="exportCheckCSV()">导出 CSV 报告</button>
@@ -450,6 +451,25 @@
             <button class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">导入 JSON</button>
             <input type="file" id="importJsonInput" hidden accept=".json" onchange="importCheckJSON(this.files[0])" />
             <button class="btn btn-danger btn-sm" onclick="resetCheckList()">重置模板</button>
+          </div>
+        </div>
+
+        <div class="helper-tip">
+          💡 <strong>使用场景：</strong>用于新机型/新固件版本的 SIT 测试进度追踪（自动保存在当前浏览器）。测完逐项勾选 Pass/Fail 并填 Bug 号，完成后点「导出 CSV 报告」即可直接贴进测试邮件或交接文档；换电脑或交给同事时用「备份/导入 JSON」。
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label">机器 SN / 资产编号（导出报告时带上）</label>
+            <input type="text" id="metaSN" placeholder="如：SN20261225001" oninput="saveMeta()" />
+          </div>
+          <div>
+            <label class="field-label">固件版本 / 测试轮次</label>
+            <input type="text" id="metaVer" placeholder="如：BIOS v1.2 / BMC v2.1" oninput="saveMeta()" />
+          </div>
+          <div>
+            <label class="field-label">测试人</label>
+            <input type="text" id="metaTester" placeholder="姓名或工号" oninput="saveMeta()" />
           </div>
         </div>
 
@@ -469,9 +489,9 @@
           <table>
             <thead>
               <tr>
-                <th style="width:90px;">模块</th>
+                <th style="width:95px;">模块</th>
                 <th>测试项</th>
-                <th style="width:105px;">状态</th>
+                <th style="width:100px;">状态</th>
                 <th style="width:120px;">Bug 编号</th>
                 <th style="width:200px;">备注</th>
                 <th style="width:60px;">操作</th>
@@ -516,11 +536,21 @@
     </section>
   </main>
 
+  <!-- 上下文查看弹窗 -->
+  <div class="modal-overlay" id="ctxModal" onclick="if(event.target.id==='ctxModal') closeCtxModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="ctxTitle">日志上下文</span>
+        <button class="modal-close" onclick="closeCtxModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="ctxBody"></div>
+    </div>
+  </div>
+
   <footer>Server SIT 工具箱 · 纯前端本地执行，绝不上传任何公司日志或配置数据</footer>
   <div class="toast" id="toast"></div>
 
   <script>
-    // ====== 通用工具 ======
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -556,11 +586,13 @@
       });
     });
 
-    // ==================== 1. 日志分析器逻辑 ====================
+    // ==================== 1. 日志分析器（精准规则 + 高亮 + 排除 + 上下文） ====================
     let logLines = [];
     let currentFilteredLogs = [];
-    const ERR_RE = /(error|critical|fatal|panic|mce|uncorrectable|machine check|fail(ed|ure)?|asserted|segfault|ecc)/i;
-    const WARN_RE = /(warn(ing)?|timeout|retry|degraded|correctable|drop(ped)?|reset)/i;
+
+    // 精准正则：避免把 "8-bit ECC"、"reset reason"、"error count: 0" 这类正常日志误报
+    const ERR_RE = /(\berror\b(?!\s*[:=]\s*0\b)|\bcritical\b|\bfatal\b|\bpanic\b|\bmce\b|\buncorrectable\b|machine check|\bfailed\b|\bfailure\b|\basserted\b|\bsegfault\b|illegal value|ecc\s+(err(or)?|fail(ed|ure)?|fault|uncorrectable|correctable|threshold|exceed)|\bcall trace\b|\bkernel bug\b)/i;
+    const WARN_RE = /(\bwarn(ing)?\b|\btimeout\b|\btimed out\b|\bretry(ing)?\b|\bdegraded\b|\bcorrectable\b|\bdropped\b|device or resource busy|link down)/i;
 
     const logDrop = document.getElementById('logDropArea');
     ['dragenter', 'dragover'].forEach(evt => {
@@ -599,6 +631,9 @@
 
     function setLogMode(mode) {
       document.getElementById('logMode').value = mode;
+      document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('active-stat'));
+      const activeCard = document.getElementById('card-' + mode);
+      if (activeCard) activeCard.classList.add('active-stat');
       renderLogAnalysis();
     }
 
@@ -614,15 +649,38 @@
       document.getElementById('logOutput').innerHTML = '<div class="log-line"><span class="log-ln">-</span><span>已清空，请重新加载日志...</span></div>';
     }
 
+    function highlightText(raw, level, keywords) {
+      let safe = escapeHtml(raw);
+      if (keywords.length > 0) {
+        keywords.forEach(k => {
+          const escK = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          safe = safe.replace(new RegExp(`(${escK})`, 'ig'), '<mark class="hl-kw">$1</mark>');
+        });
+      }
+      if (level === 'err') {
+        safe = safe.replace(new RegExp(ERR_RE.source, 'ig'), '<mark class="hl-err">$&</mark>');
+      } else if (level === 'warn') {
+        safe = safe.replace(new RegExp(WARN_RE.source, 'ig'), '<mark class="hl-warn">$&</mark>');
+      }
+      return safe;
+    }
+
     function renderLogAnalysis() {
       const mode = document.getElementById('logMode').value;
       const kwRaw = document.getElementById('logKeyword').value.trim();
+      const exRaw = document.getElementById('logExclude').value.trim();
       const keywords = kwRaw ? kwRaw.split(',').map(k => k.trim()).filter(Boolean) : [];
+      const excludes = exRaw ? exRaw.split(',').map(k => k.trim()).filter(Boolean) : [];
 
       let errCount = 0, warnCount = 0;
       const matched = [];
 
       logLines.forEach((line, idx) => {
+        const lower = line.toLowerCase();
+        if (excludes.length > 0 && excludes.some(ex => lower.includes(ex.toLowerCase()))) {
+          return;
+        }
+
         const isErr = ERR_RE.test(line);
         const isWarn = !isErr && WARN_RE.test(line);
         if (isErr) errCount++;
@@ -635,7 +693,6 @@
 
         let okKw = true;
         if (keywords.length > 0) {
-          const lower = line.toLowerCase();
           okKw = keywords.some(k => lower.includes(k.toLowerCase()));
         }
 
@@ -660,11 +717,32 @@
       const slice = matched.slice(0, limit);
       out.innerHTML = slice.map(item => {
         const cls = item.level === 'err' ? ' is-err' : item.level === 'warn' ? ' is-warn' : '';
-        return `<div class="log-line${cls}"><span class="log-ln">${item.ln}</span><span>${escapeHtml(item.text)}</span></div>`;
+        return `<div class="log-line${cls}" onclick="showContext(${item.ln - 1})" title="点击查看前后 5 行上下文"><span class="log-ln">${item.ln}</span><span>${highlightText(item.text, item.level, keywords)}</span></div>`;
       }).join('') + (matched.length > limit
         ? `<div class="log-line"><span class="log-ln">...</span><span>仅展示前 ${limit} 条，导出 CSV 可获取全部 ${matched.length} 条</span></div>`
         : '');
     }
+
+    function showContext(lineIndex) {
+      const start = Math.max(0, lineIndex - 5);
+      const end = Math.min(logLines.length - 1, lineIndex + 5);
+      document.getElementById('ctxTitle').textContent = `日志上下文（第 ${lineIndex + 1} 行附近）`;
+      const html = [];
+      for (let i = start; i <= end; i++) {
+        const focus = i === lineIndex ? ' is-focus' : '';
+        html.push(`<div class="log-line${focus}"><span class="log-ln">${i + 1}</span><span>${escapeHtml(logLines[i])}</span></div>`);
+      }
+      document.getElementById('ctxBody').innerHTML = html.join('');
+      document.getElementById('ctxModal').classList.add('active');
+    }
+
+    function closeCtxModal() {
+      document.getElementById('ctxModal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeCtxModal();
+    });
 
     function exportLogCSV() {
       if (!currentFilteredLogs.length) return showToast('没有可导出的匹配日志');
@@ -676,10 +754,10 @@
       showToast('CSV 已导出');
     }
 
-    // ==================== 2. 命令生成器逻辑 ====================
+    // ==================== 2. 命令生成器 ====================
     const CMD_TEMPLATES = {
       ipmi_sdr: {
-        desc: '读取 BMC 温度、电压、风扇转速等所有传感器状态。留空 IP 则使用本地 in-band 通道。',
+        desc: '读取 BMC 温度、电压、风扇转速等传感器状态。留空 IP 则使用本地 in-band 通道。',
         fields: [
           { id: 'ip', label: 'BMC IP（留空则本地）', val: '192.168.1.100' },
           { id: 'user', label: '用户名', val: 'admin' },
@@ -709,7 +787,7 @@
         build: v => `ipmitool -I lanplus -H ${v.ip} -U ${v.user} -P '${v.pass}' chassis power ${v.op}`
       },
       ipmi_sol: {
-        desc: '通过网络打开 BMC 串口重定向 (SOL)，按 `~.` 退出。',
+        desc: '通过网络打开 BMC 串口重定向 (SOL)，按 ~. 退出。',
         fields: [
           { id: 'ip', label: 'BMC IP', val: '192.168.1.100' },
           { id: 'user', label: '用户名', val: 'admin' },
@@ -718,7 +796,7 @@
         build: v => `ipmitool -I lanplus -H ${v.ip} -U ${v.user} -P '${v.pass}' sol activate`
       },
       ipmi_fan: {
-        desc: '注意：不同厂商 BMC raw 指令略有差异，以下为常见的通用手动调速示例（先切手动，再设占空比）。',
+        desc: '注意：不同厂商 BMC raw 指令略有差异，以下为常见手动调速示例。',
         fields: [
           { id: 'ip', label: 'BMC IP（留空则本地）', val: '' },
           { id: 'user', label: '用户名', val: 'admin' },
@@ -732,13 +810,13 @@
         }
       },
       fio_test: {
-        desc: '⚠️ 注意：对裸盘 (/dev/nvme0n1 或 /dev/sdb) 进行写测试会破坏盘内数据，请确认是测试盘！',
+        desc: '⚠️ 注意：对裸盘进行写测试会破坏盘内数据，请确认是测试盘！',
         fields: [
           { id: 'dev', label: '测试盘或路径', val: '/dev/nvme0n1' },
           { id: 'rw', label: '读写模式', type: 'select', options: ['randread', 'randwrite', 'randrw', 'read', 'write'] },
           { id: 'bs', label: '块大小 (bs)', val: '4k' },
-          { id: 'iodepth', label: '队列深度 (iodepth)', type: 'number', val: '32' },
-          { id: 'numjobs', label: '并发数 (numjobs)', type: 'number', val: '4' },
+          { id: 'iodepth', label: '队列深度', type: 'number', val: '32' },
+          { id: 'numjobs', label: '并发数', type: 'number', val: '4' },
           { id: 'runtime', label: '运行时长 (秒)', type: 'number', val: '600' }
         ],
         build: v => `fio --name=sit_test --filename=${v.dev} --direct=1 --ioengine=libaio --rw=${v.rw} --bs=${v.bs} --iodepth=${v.iodepth} --numjobs=${v.numjobs} --runtime=${v.runtime} --time_based --group_reporting`
@@ -781,10 +859,8 @@
     };
 
     function renderCmdForm() {
-      const toolKey = document.getElementById('cmdTool').value;
-      const tpl = CMD_TEMPLATES[toolKey];
-      const container = document.getElementById('cmdParams');
-      container.innerHTML = tpl.fields.map(f => {
+      const tpl = CMD_TEMPLATES[document.getElementById('cmdTool').value];
+      document.getElementById('cmdParams').innerHTML = tpl.fields.map(f => {
         if (f.type === 'select') {
           return `<div><label class="field-label">${f.label}</label><select id="cmdf_${f.id}" onchange="updateCmdOutput()">${f.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}</select></div>`;
         }
@@ -795,22 +871,20 @@
     }
 
     function updateCmdOutput() {
-      const toolKey = document.getElementById('cmdTool').value;
-      const tpl = CMD_TEMPLATES[toolKey];
+      const tpl = CMD_TEMPLATES[document.getElementById('cmdTool').value];
       const values = {};
-      tpl.fields.forEach(f => {
-        values[f.id] = document.getElementById('cmdf_' + f.id).value;
-      });
+      tpl.fields.forEach(f => { values[f.id] = document.getElementById('cmdf_' + f.id).value; });
       document.getElementById('cmdPreview').textContent = tpl.build(values);
     }
 
     function copyCmd() {
-      const cmd = document.getElementById('cmdPreview').textContent;
-      navigator.clipboard.writeText(cmd).then(() => showToast('命令已复制到剪贴板'));
+      navigator.clipboard.writeText(document.getElementById('cmdPreview').textContent)
+        .then(() => showToast('命令已复制到剪贴板'));
     }
 
-    // ==================== 3. CheckList 打卡逻辑 ====================
-    const CHECK_STORAGE_KEY = 'server_sit_checklist_v1';
+    // ==================== 3. CheckList 打卡 ====================
+    const CHECK_STORAGE_KEY = 'server_sit_checklist_v2';
+    const META_STORAGE_KEY = 'server_sit_meta_v1';
     const DEFAULT_CHECKLIST = [
       { id: 1, module: 'BIOS/BMC', title: '核对 BIOS / BMC / CPLD 固件版本与发布说明一致', status: 'pending', bug: '', note: '' },
       { id: 2, module: 'BIOS/BMC', title: 'BMC Web / IPMI / Redfish / SOL 远程管理连接正常', status: 'pending', bug: '', note: '' },
@@ -829,6 +903,24 @@
       checklistData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
     } catch (_) {
       checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+    }
+
+    function loadMeta() {
+      try {
+        const m = JSON.parse(localStorage.getItem(META_STORAGE_KEY) || '{}');
+        document.getElementById('metaSN').value = m.sn || '';
+        document.getElementById('metaVer').value = m.ver || '';
+        document.getElementById('metaTester').value = m.tester || '';
+      } catch (_) {}
+    }
+
+    function saveMeta() {
+      const m = {
+        sn: document.getElementById('metaSN').value.trim(),
+        ver: document.getElementById('metaVer').value.trim(),
+        tester: document.getElementById('metaTester').value.trim()
+      };
+      localStorage.setItem(META_STORAGE_KEY, JSON.stringify(m));
     }
 
     function saveCheckList() {
@@ -902,16 +994,31 @@
     }
 
     function exportCheckCSV() {
-      const rows = ['模块,测试项,状态,Bug编号,备注'];
+      const sn = document.getElementById('metaSN').value.trim() || '-';
+      const ver = document.getElementById('metaVer').value.trim() || '-';
+      const tester = document.getElementById('metaTester').value.trim() || '-';
+      const rows = [
+        `机器SN,"${sn.replace(/"/g, '""')}",固件版本,"${ver.replace(/"/g, '""')}",测试人,"${tester.replace(/"/g, '""')}"`,
+        '',
+        '模块,测试项,状态,Bug编号,备注'
+      ];
       checklistData.forEach(i => {
         rows.push(`"${i.module.replace(/"/g, '""')}","${i.title.replace(/"/g, '""')}",${i.status},"${i.bug.replace(/"/g, '""')}","${i.note.replace(/"/g, '""')}"`);
       });
-      downloadText('sit_checklist_report.csv', rows.join('\n'));
-      showToast('报告已导出');
+      downloadText(`sit_report_${sn === '-' ? 'export' : sn}.csv`, rows.join('\n'));
+      showToast('CSV 报告已导出');
     }
 
     function exportCheckJSON() {
-      downloadText('sit_checklist_backup.json', JSON.stringify(checklistData, null, 2), 'application/json');
+      const payload = {
+        meta: {
+          sn: document.getElementById('metaSN').value.trim(),
+          ver: document.getElementById('metaVer').value.trim(),
+          tester: document.getElementById('metaTester').value.trim()
+        },
+        items: checklistData
+      };
+      downloadText('sit_checklist_backup.json', JSON.stringify(payload, null, 2), 'application/json');
       showToast('JSON 备份已下载');
     }
 
@@ -921,8 +1028,19 @@
       reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed)) throw new Error('格式不正确');
-          checklistData = parsed;
+          if (Array.isArray(parsed)) {
+            checklistData = parsed;
+          } else if (parsed && Array.isArray(parsed.items)) {
+            checklistData = parsed.items;
+            if (parsed.meta) {
+              document.getElementById('metaSN').value = parsed.meta.sn || '';
+              document.getElementById('metaVer').value = parsed.meta.ver || '';
+              document.getElementById('metaTester').value = parsed.meta.tester || '';
+              saveMeta();
+            }
+          } else {
+            throw new Error('格式不正确');
+          }
           saveCheckList();
           renderCheckList();
           showToast('备份已导入');
@@ -933,24 +1051,21 @@
       reader.readAsText(file);
     }
 
-    // ==================== 4. 配置 Diff 对比逻辑 (LCS) ====================
+    // ==================== 4. 配置 Diff 对比 ====================
     function computeLineDiff(a, b) {
       const n = a.length, m = b.length;
-      // 文本过大时退化为按行索引快速对比，避免页面卡顿
       if (n * m > 400000) {
         const res = [];
         const maxLen = Math.max(n, m);
         for (let i = 0; i < maxLen; i++) {
-          if (a[i] === b[i]) {
-            res.push({ type: 'same', text: a[i], lnA: i + 1, lnB: i + 1 });
-          } else {
+          if (a[i] === b[i]) res.push({ type: 'same', text: a[i], lnA: i + 1, lnB: i + 1 });
+          else {
             if (i < n) res.push({ type: 'del', text: a[i], lnA: i + 1, lnB: '' });
             if (i < m) res.push({ type: 'add', text: b[i], lnA: '', lnB: i + 1 });
           }
         }
         return res;
       }
-
       const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
       for (let i = n - 1; i >= 0; i--) {
         for (let j = m - 1; j >= 0; j--) {
@@ -958,20 +1073,12 @@
           else dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
         }
       }
-
       const res = [];
       let i = 0, j = 0;
       while (i < n && j < m) {
-        if (a[i] === b[j]) {
-          res.push({ type: 'same', text: a[i], lnA: i + 1, lnB: j + 1 });
-          i++; j++;
-        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-          res.push({ type: 'del', text: a[i], lnA: i + 1, lnB: '' });
-          i++;
-        } else {
-          res.push({ type: 'add', text: b[j], lnA: '', lnB: j + 1 });
-          j++;
-        }
+        if (a[i] === b[j]) { res.push({ type: 'same', text: a[i], lnA: i + 1, lnB: j + 1 }); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { res.push({ type: 'del', text: a[i], lnA: i + 1, lnB: '' }); i++; }
+        else { res.push({ type: 'add', text: b[j], lnA: '', lnB: j + 1 }); j++; }
       }
       while (i < n) { res.push({ type: 'del', text: a[i], lnA: i + 1, lnB: '' }); i++; }
       while (j < m) { res.push({ type: 'add', text: b[j], lnA: '', lnB: j + 1 }); j++; }
@@ -989,18 +1096,11 @@
         return;
       }
 
-      const a = leftText.split(/\r?\n/);
-      const b = rightText.split(/\r?\n/);
-      const diff = computeLineDiff(a, b);
-
+      const diff = computeLineDiff(leftText.split(/\r?\n/), rightText.split(/\r?\n/));
       let added = 0, removed = 0;
-      diff.forEach(d => {
-        if (d.type === 'add') added++;
-        else if (d.type === 'del') removed++;
-      });
+      diff.forEach(d => { if (d.type === 'add') added++; else if (d.type === 'del') removed++; });
 
       document.getElementById('diffStats').innerHTML = `对比完成：新增 <strong style="color:var(--success)">+${added}</strong> 行，删除/变更 <strong style="color:var(--danger)">-${removed}</strong> 行`;
-
       const filtered = onlyChanged ? diff.filter(d => d.type !== 'same') : diff;
       if (!filtered.length) {
         document.getElementById('diffResult').innerHTML = '<div class="diff-line diff-same"><span class="diff-tag">✓</span><span>两侧内容完全一致，无差异！</span></div>';
@@ -1024,6 +1124,7 @@
 
     // 初始化
     renderCmdForm();
+    loadMeta();
     renderCheckList();
   </script>
 </body>
