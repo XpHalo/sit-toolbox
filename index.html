@@ -130,10 +130,10 @@
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .btn-danger:hover:not(:disabled) { background: #fecaca; }
     .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
-    .btn-xs { padding: 2px 7px; font-size: 11px; border-radius: 5px; }
+    .btn-xs { padding: 2px 8px; font-size: 11px; border-radius: 5px; }
     input[type="text"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 13px;
@@ -148,8 +148,8 @@
     }
     textarea { line-height: 1.5; resize: vertical; }
     textarea.mono-ta { font-family: var(--mono); }
-    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 
@@ -230,7 +230,7 @@
       border-left: 3px solid var(--primary);
     }
 
-    /* ==================== CheckList 分类文件夹样式 ==================== */
+    /* ==================== CheckList 极简折叠列表样式 ==================== */
     .progress-wrap { margin-bottom: 14px; }
     .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; flex-wrap: wrap; gap: 6px; }
     .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex; }
@@ -251,18 +251,16 @@
       border-radius: 10px;
     }
     .check-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px; }
-    .check-filters input[type="text"] { max-width: 260px; padding: 6px 10px; font-size: 12px; }
+    .check-filters input[type="text"] { max-width: 280px; padding: 6px 10px; font-size: 12px; }
     .check-filters select { width: auto; padding: 6px 10px; font-size: 12px; }
 
     .folder-card {
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       overflow: hidden;
       background: #fff;
-      transition: box-shadow 0.15s;
     }
-    .folder-card:hover { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
     .folder-header {
       display: flex;
       justify-content: space-between;
@@ -288,89 +286,151 @@
     }
     .folder-card.collapsed .folder-chevron { transform: rotate(-90deg); }
     .folder-name { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .f-pill {
-      font-size: 11px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
+    .f-pill { font-size: 11px; padding: 1px 7px; border-radius: 999px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .f-pill-total { background: #e2e8f0; color: #334155; }
     .f-pill-pass { background: var(--success-bg); color: var(--success); }
     .f-pill-fail { background: var(--danger-bg); color: var(--danger); }
     .f-pill-block { background: var(--warning-bg); color: var(--warning); }
     .f-pill-pending { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
     .folder-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .folder-body { overflow-x: auto; }
     .folder-card.collapsed .folder-body { display: none; }
 
-    table.check-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
-    table.check-table th, table.check-table td {
-      padding: 10px 10px;
-      border-bottom: 1px solid #f1f5f9;
-      text-align: left;
-      vertical-align: top;
+    /* 单行用例 + 点击展开详情 */
+    .case-item { border-bottom: 1px solid #f1f5f9; }
+    .case-item:last-child { border-bottom: none; }
+    .case-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px 10px 24px;
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
     }
-    table.check-table tr:last-child td { border-bottom: none; }
-    table.check-table th { background: #fcfdff; color: var(--muted); font-weight: 600; font-size: 12px; }
-    .case-title { font-weight: 600; color: #0f172a; margin-bottom: 4px; line-height: 1.45; }
-    .case-steps {
-      font-size: 12px;
-      color: #475569;
-      white-space: pre-wrap;
-      word-break: break-word;
-      line-height: 1.5;
-      background: #f8fafc;
-      padding: 5px 8px;
-      border-radius: 6px;
-      border-left: 2px solid #cbd5e1;
+    .case-row:hover { background: #f8fafc; }
+    .case-item.expanded .case-row { background: #eff6ff; border-bottom: 1px solid #dbeafe; }
+    .case-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
     }
-    .case-expected {
-      font-size: 12px;
-      color: #1e3a5f;
-      white-space: pre-wrap;
-      word-break: break-word;
-      line-height: 1.5;
-      background: #f0fdf4;
-      padding: 5px 8px;
-      border-radius: 6px;
-      border-left: 2px solid #86efac;
+    .case-chevron {
+      display: inline-block;
+      width: 14px;
+      font-size: 11px;
+      color: #64748b;
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+      text-align: center;
     }
-    .case-empty-hint { font-size: 12px; color: #94a3b8; font-style: italic; }
-    .inline-ta {
-      width: 100%;
-      padding: 5px 8px;
-      font-size: 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      min-height: 44px;
-      resize: vertical;
-      line-height: 1.45;
+    .case-item.expanded .case-chevron { transform: rotate(90deg); color: var(--primary); }
+    .case-title-line {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .inline-bug {
-      width: 100%;
-      padding: 5px 8px;
-      font-size: 12px;
-      margin-bottom: 5px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+    .case-item.expanded .case-title-line { font-weight: 600; color: #1e3a8a; white-space: normal; }
+    .case-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
-    .status-select {
-      width: 100%;
-      padding: 5px 8px;
+    .bug-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-pill {
+      width: auto;
+      padding: 3px 8px;
       border-radius: 6px;
       font-weight: 600;
       font-size: 12px;
       border: 1px solid transparent;
       cursor: pointer;
     }
-    .st-pending { background: #f1f5f9; color: #475569; }
-    .st-pass { background: var(--success-bg); color: var(--success); }
-    .st-fail { background: var(--danger-bg); color: var(--danger); }
-    .st-block { background: var(--warning-bg); color: var(--warning); }
-    .folder-empty-tip { padding: 18px; text-align: center; font-size: 12px; color: #94a3b8; }
+    .st-pending { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+    .st-pass { background: var(--success-bg); color: var(--success); border-color: #bbf7d0; }
+    .st-fail { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .st-block { background: var(--warning-bg); color: var(--warning); border-color: #fde68a; }
 
-    /* ==================== 全新 Diff 对比样式 ==================== */
+    /* 展开后的详情抽屉 */
+    .case-detail {
+      display: none;
+      padding: 14px 18px 14px 44px;
+      background: #fcfdff;
+    }
+    .case-item.expanded .case-detail { display: block; }
+    .detail-block-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .detail-box {
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 8px 10px;
+      border-radius: 8px;
+      min-height: 44px;
+    }
+    .detail-steps {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #94a3b8;
+    }
+    .detail-expected {
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #dcfce7;
+      border-left: 3px solid #22c55e;
+    }
+    .detail-empty { color: #94a3b8; font-style: italic; }
+    .detail-edit-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    @media (max-width: 640px) {
+      .detail-edit-grid { grid-template-columns: 1fr; }
+      .case-detail { padding: 12px 14px; }
+      .case-row { padding-left: 12px; }
+    }
+    .detail-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .folder-empty-tip { padding: 16px; text-align: center; font-size: 12px; color: #94a3b8; }
+
+    /* ==================== Diff 对比样式 ==================== */
     .diff-input-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
     .diff-input-title { font-size: 12px; font-weight: 600; color: #334155; display: flex; align-items: center; gap: 6px; }
     .line-count-pill { font-size: 11px; color: #64748b; background: #f1f5f9; padding: 1px 7px; border-radius: 999px; font-weight: 500; }
@@ -432,7 +492,7 @@
     tr.hunk-focused td { box-shadow: inset 0 2px 0 #2563eb, inset 0 -2px 0 #2563eb; }
     .diff-empty-state { padding: 48px 20px; text-align: center; color: #64748b; font-family: sans-serif; font-size: 13px; }
 
-    /* 通用弹窗（日志上下文 & 用例编辑弹窗） */
+    /* 通用弹窗 */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -460,11 +520,11 @@
     .modal-box.light {
       background: #fff;
       color: var(--text);
-      max-width: 680px;
+      max-width: 640px;
       max-height: 92vh;
     }
     .modal-head {
-      padding: 14px 18px;
+      padding: 12px 18px;
       background: #1e293b;
       display: flex;
       justify-content: space-between;
@@ -472,23 +532,14 @@
       font-size: 14px;
       font-weight: 600;
     }
-    .modal-box.light .modal-head {
-      background: #f8fafc;
-      color: var(--text);
-      border-bottom: 1px solid var(--border);
-    }
+    .modal-box.light .modal-head { background: #f8fafc; color: var(--text); border-bottom: 1px solid var(--border); }
     .modal-close { background: transparent; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; line-height: 1; padding: 0 4px; }
     .modal-close:hover { color: #ef4444; }
     .modal-body { overflow: auto; padding: 10px 0; font-family: var(--mono); font-size: 12px; line-height: 1.65; }
-    .modal-box.light .modal-body {
-      padding: 18px;
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .form-row { margin-bottom: 12px; }
+    .modal-box.light .modal-body { padding: 16px 18px; font-family: inherit; font-size: 13px; line-height: 1.5; }
+    .form-row { margin-bottom: 10px; }
     .modal-foot {
-      padding: 12px 18px;
+      padding: 10px 18px;
       background: #f8fafc;
       border-top: 1px solid var(--border);
       display: flex;
@@ -622,11 +673,11 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 升级版 CheckList 分类用例管理 ==================== -->
+    <!-- ==================== 3. CheckList 极简分类用例管理 ==================== -->
     <section class="panel" id="panel-checklist">
       <div class="card">
         <div class="card-title">
-          <span>服务器 SIT 测试用例管理 & 打卡（按分类文件夹折叠）</span>
+          <span>服务器 SIT 测试用例管理 & 打卡</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-outline btn-sm" onclick="createFolder()">📁 + 新建分类</button>
             <button class="btn btn-primary btn-sm" onclick="openCaseModal(null, '')">+ 新增测试用例</button>
@@ -639,7 +690,7 @@
         </div>
 
         <div class="helper-tip">
-          💡 <strong>使用说明：</strong>点击分类标题栏可<strong>展开 / 折叠</strong>（如 BIOS、BMC 各自成组）。新增或编辑用例支持在「测试步骤」和「预期结果」中直接按 <strong>Enter 回车换行</strong>，方便编写多步用例；所有数据自动保存在当前浏览器，换电脑或交接请用「备份 / 导入 JSON」。
+          💡 <strong>使用提示：</strong>每个文件夹里默认只展示<strong>用例名称</strong>与状态；<strong>点击任意用例名称</strong>即可展开查看测试步骤、预期结果，并填写 Bug 编号与多行备注。数据自动保存在当前浏览器。
         </div>
 
         <div class="grid-3" style="margin-bottom:14px;">
@@ -669,10 +720,9 @@
           </div>
         </div>
 
-        <!-- 筛选与折叠控制栏 -->
         <div class="check-toolbar">
           <div class="check-filters">
-            <input type="text" id="checkSearch" placeholder="🔍 搜索标题 / 步骤 / 预期结果 / Bug..." oninput="renderCheckList()" />
+            <input type="text" id="checkSearch" placeholder="🔍 搜索用例名称 / 步骤 / 预期 / Bug..." oninput="renderCheckList()" />
             <select id="checkStatusFilter" onchange="renderCheckList()">
               <option value="all">全部状态</option>
               <option value="pending">仅待测</option>
@@ -681,13 +731,13 @@
               <option value="block">仅 Block</option>
             </select>
           </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-outline btn-sm" onclick="expandAllFolders()">全部展开</button>
-            <button class="btn btn-outline btn-sm" onclick="collapseAllFolders()">全部折叠</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="expandAllFolders()">展开分类</button>
+            <button class="btn btn-outline btn-sm" onclick="collapseAllFolders()">折叠分类</button>
+            <button class="btn btn-outline btn-sm" onclick="collapseAllCases()">收起全部详情</button>
           </div>
         </div>
 
-        <!-- 分类文件夹容器 -->
         <div id="checkFolderContainer"></div>
       </div>
     </section>
@@ -760,7 +810,7 @@
     </section>
   </main>
 
-  <!-- 新增 / 编辑测试用例弹窗（支持多行回车） -->
+  <!-- 新增 / 编辑测试用例弹窗（标准下拉选分类，不再遮挡标题） -->
   <div class="modal-overlay" id="caseModal" onclick="if(event.target.id==='caseModal') closeCaseModal()">
     <div class="modal-box light">
       <div class="modal-head">
@@ -770,9 +820,11 @@
       <div class="modal-body">
         <div class="grid-2 form-row">
           <div>
-            <label class="field-label">所属分类文件夹（可下拉选或直接输入新建）</label>
-            <input type="text" id="caseModule" list="folderDatalist" placeholder="如：BIOS / BMC / 存储 / 网络" />
-            <datalist id="folderDatalist"></datalist>
+            <label class="field-label">所属分类文件夹</label>
+            <select id="caseModuleSelect" onchange="handleModuleSelectChange()"></select>
+            <div id="caseModuleNewWrap" style="display:none; margin-top:6px;">
+              <input type="text" id="caseModuleNew" placeholder="输入新分类名称（如：PCIe、GPU）" />
+            </div>
           </div>
           <div>
             <label class="field-label">当前测试状态</label>
@@ -786,13 +838,13 @@
         </div>
 
         <div class="form-row">
-          <label class="field-label">测试用例标题（必填）</label>
+          <label class="field-label">测试用例名称（必填，列表默认只显示此标题）</label>
           <input type="text" id="caseTitle" placeholder="如：核对 BIOS 版本与 CPU 参数" />
         </div>
 
         <div class="form-row">
           <label class="field-label">测试步骤 / 描述（按 Enter 正常换行）</label>
-          <textarea id="caseSteps" rows="4" placeholder="1. dmidecode -t bios 查看 BIOS 版本&#10;2. dmidecode -t processor 对比 CPU 参数&#10;3. 确认与 Release Note 一致"></textarea>
+          <textarea id="caseSteps" rows="3" placeholder="1. dmidecode -t bios 查看 BIOS 版本&#10;2. dmidecode -t processor 对比 CPU 参数&#10;3. 确认与 Release Note 一致"></textarea>
         </div>
 
         <div class="form-row">
@@ -812,7 +864,7 @@
         </div>
       </div>
       <div class="modal-foot">
-        <span class="modal-hint">文本框内 Enter 换行 · Ctrl+Enter 快速保存 · Esc 取消</span>
+        <span class="modal-hint">多行框内 Enter 换行 · Ctrl+Enter 保存 · Esc 取消</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-outline btn-sm" onclick="closeCaseModal()">取消</button>
           <button class="btn btn-success btn-sm" id="saveAndNextBtn" onclick="saveCaseFromModal(true)">保存并继续添加</button>
@@ -1147,7 +1199,7 @@
         .then(() => showToast('命令已复制到剪贴板'));
     }
 
-    // ==================== 3. CheckList 分类用例管理 ====================
+    // ==================== 3. CheckList 极简分类用例管理 ====================
     const CHECK_STORAGE_KEY_V3 = 'server_sit_checklist_v3';
     const CHECK_OLD_KEY_V2 = 'server_sit_checklist_v2';
     const CHECK_FOLDERS_KEY = 'server_sit_folders_v3';
@@ -1238,16 +1290,15 @@
     let checklistData = [];
     let customFolders = [];
     let collapsedFolders = new Set();
+    let expandedCases = new Set(); // 默认全部收起为简洁单行，点击名称才展开
     let editingCaseId = null;
 
     function initCheckData() {
-      // 读取折叠状态
       try {
         const cf = JSON.parse(localStorage.getItem(CHECK_COLLAPSE_KEY) || '[]');
         if (Array.isArray(cf)) collapsedFolders = new Set(cf);
       } catch (_) {}
 
-      // 读取 v3，若无则自动迁移 v2 保护用户已有测试记录
       try {
         const v3 = localStorage.getItem(CHECK_STORAGE_KEY_V3);
         if (v3) {
@@ -1279,7 +1330,6 @@
         checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
       }
 
-      // 读取文件夹列表
       try {
         const fSaved = localStorage.getItem(CHECK_FOLDERS_KEY);
         if (fSaved) {
@@ -1353,9 +1403,6 @@
       const stFilter = document.getElementById('checkStatusFilter').value;
       const isFiltering = kw.length > 0 || stFilter !== 'all';
 
-      // 同步弹窗里的分类下拉提示
-      document.getElementById('folderDatalist').innerHTML = folders.map(f => `<option value="${escapeHtml(f)}"></option>`).join('');
-
       updateGlobalProgress();
 
       const statusClass = { pending: 'st-pending', pass: 'st-pass', fail: 'st-fail', block: 'st-block' };
@@ -1378,7 +1425,6 @@
           return true;
         });
 
-        // 筛选模式下隐藏没有匹配项的目录
         if (isFiltering && filteredInFolder.length === 0) return;
 
         const pCount = allInFolder.filter(i => i.status === 'pass').length;
@@ -1387,50 +1433,60 @@
         const wCount = allInFolder.length - pCount - fCount - bCount;
         const isCollapsed = !isFiltering && collapsedFolders.has(folder);
 
-        const rowsHtml = filteredInFolder.length === 0
+        const bodyHtml = filteredInFolder.length === 0
           ? `<div class="folder-empty-tip">该分类下暂无测试用例，点击右上角「+ 加用例」添加</div>`
-          : `<table class="check-table">
-              <thead>
-                <tr>
-                  <th style="width:31%;">测试用例 / 测试步骤</th>
-                  <th style="width:24%;">预期结果</th>
-                  <th style="width:94px;">状态</th>
-                  <th style="width:23%;">Bug 编号 & 备注（回车换行）</th>
-                  <th style="width:92px;">操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${filteredInFolder.map(item => `
-                  <tr>
-                    <td>
-                      <div class="case-title">${escapeHtml(item.title)}</div>
-                      ${item.steps ? `<div class="case-steps">${escapeHtml(item.steps)}</div>` : `<div class="case-empty-hint">（未填写步骤，点右侧「编辑」补充）</div>`}
-                    </td>
-                    <td>
-                      ${item.expected ? `<div class="case-expected">${escapeHtml(item.expected)}</div>` : `<div class="case-empty-hint">（未填写预期结果）</div>`}
-                    </td>
-                    <td>
-                      <select class="status-select ${statusClass[item.status] || 'st-pending'}" onchange="updateCheckStatus(${item.id}, this.value)">
+          : filteredInFolder.map(item => {
+              const isExp = expandedCases.has(item.id);
+              const bugTrim = (item.bug || '').trim();
+              return `
+                <div class="case-item${isExp ? ' expanded' : ''}" data-case-id="${item.id}">
+                  <div class="case-row" onclick="toggleCaseDetail(${item.id}, event)">
+                    <div class="case-row-left">
+                      <span class="case-chevron">▸</span>
+                      <span class="case-title-line" title="点击展开/收起详情">${escapeHtml(item.title)}</span>
+                    </div>
+                    <div class="case-row-right">
+                      <span class="bug-pill" id="bug-pill-${item.id}" style="display:${bugTrim ? 'inline-flex' : 'none'};" title="${escapeHtml(bugTrim)}">${bugTrim ? '🐞 ' + escapeHtml(bugTrim) : ''}</span>
+                      <select class="status-pill ${statusClass[item.status] || 'st-pending'}" onclick="event.stopPropagation()" onchange="updateCheckStatus(${item.id}, this.value)">
                         <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>待测</option>
                         <option value="pass" ${item.status === 'pass' ? 'selected' : ''}>Pass</option>
                         <option value="fail" ${item.status === 'fail' ? 'selected' : ''}>Fail</option>
                         <option value="block" ${item.status === 'block' ? 'selected' : ''}>Block</option>
                       </select>
-                    </td>
-                    <td>
-                      <input type="text" class="inline-bug" value="${escapeHtml(item.bug)}" placeholder="Bug 编号（如 bug-001）" oninput="updateCheckTextSilent(${item.id}, 'bug', this.value)" />
-                      <textarea class="inline-ta" placeholder="实测备注（支持回车换行）..." oninput="updateCheckTextSilent(${item.id}, 'note', this.value)">${escapeHtml(item.note)}</textarea>
-                    </td>
-                    <td>
-                      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                        <button class="btn btn-outline btn-xs" onclick="openCaseModal(${item.id}, '')">编辑</button>
-                        <button class="btn btn-danger btn-xs" onclick="deleteCaseById(${item.id})">删</button>
+                    </div>
+                  </div>
+                  <div class="case-detail">
+                    <div class="grid-2">
+                      <div>
+                        <div class="detail-block-title">测试步骤 / 描述</div>
+                        <div class="detail-box detail-steps${item.steps ? '' : ' detail-empty'}">${item.steps ? escapeHtml(item.steps) : '暂未填写步骤，可点击下方「编辑」补充'}</div>
                       </div>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>`;
+                      <div>
+                        <div class="detail-block-title">预期结果</div>
+                        <div class="detail-box detail-expected${item.expected ? '' : ' detail-empty'}">${item.expected ? escapeHtml(item.expected) : '暂未填写预期结果，可点击下方「编辑」补充'}</div>
+                      </div>
+                    </div>
+                    <div class="detail-edit-grid">
+                      <div>
+                        <label class="field-label">Bug 编号</label>
+                        <input type="text" value="${escapeHtml(item.bug)}" placeholder="如 bug-001" oninput="updateBugLive(${item.id}, this.value)" />
+                      </div>
+                      <div>
+                        <label class="field-label">实测备注（按 Enter 换行）</label>
+                        <textarea rows="2" placeholder="记录实测现象、日志特征或复现步骤..." oninput="updateCheckTextSilent(${item.id}, 'note', this.value)">${escapeHtml(item.note)}</textarea>
+                      </div>
+                    </div>
+                    <div class="detail-footer">
+                      <button class="btn btn-outline btn-xs" onclick="toggleCaseDetail(${item.id}, null)">▲ 收起详情</button>
+                      <div style="display:flex; gap:6px;">
+                        <button class="btn btn-outline btn-xs" onclick="openCaseModal(${item.id}, '')">编辑标题 / 步骤 / 预期</button>
+                        <button class="btn btn-danger btn-xs" onclick="deleteCaseById(${item.id})">删除用例</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
 
         cardsHtml.push(`
           <div class="folder-card${isCollapsed ? ' collapsed' : ''}" data-folder-idx="${fIdx}">
@@ -1450,7 +1506,7 @@
                 <button class="btn btn-danger btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); deleteFolder(this.dataset.folder)">删目录</button>
               </div>
             </div>
-            <div class="folder-body">${rowsHtml}</div>
+            <div class="folder-body">${bodyHtml}</div>
           </div>
         `);
       });
@@ -1468,26 +1524,24 @@
       renderCheckList();
     }
 
-    function expandAllFolders() {
-      collapsedFolders.clear();
-      saveCheckData();
-      renderCheckList();
+    function toggleCaseDetail(id, event) {
+      if (event && event.target.closest('select, input, textarea, button')) return;
+      if (expandedCases.has(id)) expandedCases.delete(id);
+      else expandedCases.add(id);
+      const el = document.querySelector(`.case-item[data-case-id="${id}"]`);
+      if (el) el.classList.toggle('expanded', expandedCases.has(id));
     }
 
-    function collapseAllFolders() {
-      getAllFolders().forEach(f => collapsedFolders.add(f));
-      saveCheckData();
-      renderCheckList();
-    }
+    function expandAllFolders() { collapsedFolders.clear(); saveCheckData(); renderCheckList(); }
+    function collapseAllFolders() { getAllFolders().forEach(f => collapsedFolders.add(f)); saveCheckData(); renderCheckList(); }
+    function collapseAllCases() { expandedCases.clear(); renderCheckList(); }
 
     function createFolder() {
       const name = prompt('请输入新分类文件夹名称（如：BIOS、BMC、PCIe、NVMe）：');
       if (!name) return;
       const trimmed = name.trim();
       if (!trimmed) return;
-      if (!getAllFolders().includes(trimmed)) {
-        customFolders.push(trimmed);
-      }
+      if (!getAllFolders().includes(trimmed)) customFolders.push(trimmed);
       collapsedFolders.delete(trimmed);
       saveCheckData();
       renderCheckList();
@@ -1502,10 +1556,7 @@
       customFolders = customFolders.map(f => f === oldName ? trimmed : f);
       if (!customFolders.includes(trimmed)) customFolders.push(trimmed);
       checklistData.forEach(i => { if ((i.module || '未分类') === oldName) i.module = trimmed; });
-      if (collapsedFolders.has(oldName)) {
-        collapsedFolders.delete(oldName);
-        collapsedFolders.add(trimmed);
-      }
+      if (collapsedFolders.has(oldName)) { collapsedFolders.delete(oldName); collapsedFolders.add(trimmed); }
       saveCheckData();
       renderCheckList();
       showToast(`已重命名为：${trimmed}`);
@@ -1518,6 +1569,7 @@
         : `确定删除空分类「${folderName}」吗？`;
       if (!confirm(msg)) return;
       customFolders = customFolders.filter(f => f !== folderName);
+      checklistData.filter(i => (i.module || '未分类') === folderName).forEach(i => expandedCases.delete(i.id));
       checklistData = checklistData.filter(i => (i.module || '未分类') !== folderName);
       collapsedFolders.delete(folderName);
       saveCheckData();
@@ -1525,16 +1577,39 @@
       showToast(`已删除分类：${folderName}`);
     }
 
-    // 用例新增 / 编辑弹窗
+    // 填充分类标准下拉框（无 datalist 气泡遮挡）
+    function populateModuleSelect(selectedName) {
+      const folders = getAllFolders();
+      if (selectedName && !folders.includes(selectedName)) folders.push(selectedName);
+      const sel = document.getElementById('caseModuleSelect');
+      sel.innerHTML = folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('')
+        + `<option value="__NEW__">➕ 新建分类...</option>`;
+      sel.value = selectedName || folders[0] || '__NEW__';
+      handleModuleSelectChange();
+    }
+
+    function handleModuleSelectChange() {
+      const sel = document.getElementById('caseModuleSelect');
+      const wrap = document.getElementById('caseModuleNewWrap');
+      if (sel.value === '__NEW__') {
+        wrap.style.display = 'block';
+        document.getElementById('caseModuleNew').focus();
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
     function openCaseModal(caseId, defaultFolder) {
       const modal = document.getElementById('caseModal');
       const saveNextBtn = document.getElementById('saveAndNextBtn');
+      document.getElementById('caseModuleNew').value = '';
+
       if (caseId !== null) {
         const item = checklistData.find(i => i.id === caseId);
         if (!item) return;
         editingCaseId = caseId;
         document.getElementById('caseModalTitle').textContent = '编辑测试用例';
-        document.getElementById('caseModule').value = item.module || '未分类';
+        populateModuleSelect(item.module || '未分类');
         document.getElementById('caseTitle').value = item.title || '';
         document.getElementById('caseSteps').value = item.steps || '';
         document.getElementById('caseExpected').value = item.expected || '';
@@ -1545,8 +1620,7 @@
       } else {
         editingCaseId = null;
         document.getElementById('caseModalTitle').textContent = defaultFolder ? `新增测试用例 → ${defaultFolder}` : '新增测试用例';
-        const fallbackFolder = defaultFolder || getAllFolders()[0] || 'BIOS';
-        document.getElementById('caseModule').value = fallbackFolder;
+        populateModuleSelect(defaultFolder || getAllFolders()[0] || 'BIOS');
         document.getElementById('caseTitle').value = '';
         document.getElementById('caseSteps').value = '';
         document.getElementById('caseExpected').value = '';
@@ -1556,7 +1630,7 @@
         saveNextBtn.style.display = 'inline-flex';
       }
       modal.classList.add('active');
-      setTimeout(() => document.getElementById('caseTitle').focus(), 50);
+      setTimeout(() => document.getElementById('caseTitle').focus(), 60);
     }
 
     function closeCaseModal() {
@@ -1565,13 +1639,25 @@
     }
 
     function saveCaseFromModal(keepOpen) {
-      const moduleName = (document.getElementById('caseModule').value || '').trim() || '未分类';
+      const selVal = document.getElementById('caseModuleSelect').value;
+      let moduleName = selVal;
+      if (selVal === '__NEW__') {
+        moduleName = (document.getElementById('caseModuleNew').value || '').trim();
+        if (!moduleName) {
+          showToast('请输入新分类名称');
+          document.getElementById('caseModuleNew').focus();
+          return;
+        }
+      }
+      moduleName = (moduleName || '').trim() || '未分类';
+
       const title = (document.getElementById('caseTitle').value || '').trim();
       if (!title) {
-        showToast('请填写测试用例标题');
+        showToast('请填写测试用例名称');
         document.getElementById('caseTitle').focus();
         return;
       }
+
       const payload = {
         module: moduleName,
         title,
@@ -1583,7 +1669,7 @@
       };
 
       if (!customFolders.includes(moduleName)) customFolders.push(moduleName);
-      collapsedFolders.delete(moduleName); // 新增/修改后自动展开所在目录
+      collapsedFolders.delete(moduleName);
 
       if (editingCaseId !== null) {
         const idx = checklistData.findIndex(i => i.id === editingCaseId);
@@ -1599,6 +1685,8 @@
 
       if (keepOpen) {
         editingCaseId = null;
+        populateModuleSelect(moduleName);
+        document.getElementById('caseModuleNew').value = '';
         document.getElementById('caseTitle').value = '';
         document.getElementById('caseSteps').value = '';
         document.getElementById('caseExpected').value = '';
@@ -1611,7 +1699,6 @@
       }
     }
 
-    // 弹窗内支持 Ctrl+Enter / Cmd+Enter 快速保存（普通 Enter 保持正常换行）
     document.getElementById('caseModal').addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         e.preventDefault();
@@ -1627,7 +1714,25 @@
       renderCheckList();
     }
 
-    // 行内文本实时保存不重绘 DOM，避免输入失焦
+    function updateBugLive(id, val) {
+      const item = checklistData.find(i => i.id === id);
+      if (!item) return;
+      item.bug = val;
+      saveCheckData();
+      const pill = document.getElementById('bug-pill-' + id);
+      if (pill) {
+        const trimmed = val.trim();
+        if (trimmed) {
+          pill.textContent = '🐞 ' + trimmed;
+          pill.title = trimmed;
+          pill.style.display = 'inline-flex';
+        } else {
+          pill.textContent = '';
+          pill.style.display = 'none';
+        }
+      }
+    }
+
     function updateCheckTextSilent(id, field, val) {
       const item = checklistData.find(i => i.id === id);
       if (!item) return;
@@ -1637,6 +1742,7 @@
 
     function deleteCaseById(id) {
       if (!confirm('确定删除这条测试用例吗？')) return;
+      expandedCases.delete(id);
       checklistData = checklistData.filter(i => i.id !== id);
       saveCheckData();
       renderCheckList();
@@ -1648,14 +1754,13 @@
       checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
       customFolders = [...DEFAULT_FOLDERS];
       collapsedFolders.clear();
+      expandedCases.clear();
       saveCheckData();
       renderCheckList();
       showToast('已重置为默认模板');
     }
 
-    function csvCell(v) {
-      return `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-    }
+    function csvCell(v) { return `"${String(v == null ? '' : v).replace(/"/g, '""')}"`; }
 
     function exportCheckCSV() {
       const sn = document.getElementById('metaSN').value.trim() || '-';
@@ -1713,11 +1818,9 @@
             bug: it.bug || '',
             note: it.note || ''
           }));
-          if (parsed && Array.isArray(parsed.folders)) {
-            customFolders = parsed.folders;
-          } else {
-            customFolders = Array.from(new Set(checklistData.map(i => i.module)));
-          }
+          customFolders = (parsed && Array.isArray(parsed.folders))
+            ? parsed.folders
+            : Array.from(new Set(checklistData.map(i => i.module)));
           if (parsed && parsed.meta) {
             document.getElementById('metaSN').value = parsed.meta.sn || '';
             document.getElementById('metaVer').value = parsed.meta.ver || '';
@@ -1725,6 +1828,7 @@
             saveMeta();
           }
           collapsedFolders.clear();
+          expandedCases.clear();
           saveCheckData();
           renderCheckList();
           showToast('备份已导入');
@@ -1733,12 +1837,8 @@
       reader.readAsText(file);
     }
 
-    // 全局 Esc 关闭弹窗
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        closeCtxModal();
-        closeCaseModal();
-      }
+      if (e.key === 'Escape') { closeCtxModal(); closeCaseModal(); }
     });
 
     // ==================== 4. 配置 Diff 对比引擎 ====================
@@ -1765,9 +1865,7 @@
       ['dragleave', 'drop'].forEach(evt => {
         el.addEventListener(evt, e => { e.preventDefault(); el.classList.remove('dragover'); });
       });
-      el.addEventListener('drop', e => {
-        if (e.dataTransfer.files[0]) loadDiffFile(side, e.dataTransfer.files[0]);
-      });
+      el.addEventListener('drop', e => { if (e.dataTransfer.files[0]) loadDiffFile(side, e.dataTransfer.files[0]); });
     }
     bindDiffDrop('diffLeft', 'left');
     bindDiffDrop('diffRight', 'right');
