@@ -230,6 +230,129 @@
       border-left: 3px solid var(--primary);
     }
 
+    /* ==================== 项目 & 多机切换面板 ==================== */
+    .workspace-bar {
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ws-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ws-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e3a8a;
+      white-space: nowrap;
+      min-width: 96px;
+    }
+    .ws-project-select {
+      width: auto;
+      min-width: 190px;
+      max-width: 300px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border-color: #93c5fd;
+      background: #fff;
+    }
+    .ws-meta-pill {
+      font-size: 11px;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .machine-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+    .machine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      max-width: 240px;
+    }
+    .machine-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .machine-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+    }
+    .mp-sn {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 140px;
+    }
+    .mp-stat {
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .machine-pill.active .mp-stat {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .mp-fail-dot {
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .machine-pill.active .mp-fail-dot {
+      background: #fca5a5;
+      color: #7f1d1d;
+    }
+    .machine-meta-box {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfdff;
+      margin-bottom: 14px;
+    }
+    .machine-meta-tag {
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .machine-meta-tag strong { color: var(--primary); }
+
     /* ==================== CheckList 极简折叠列表样式 ==================== */
     .progress-wrap { margin-bottom: 14px; }
     .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; flex-wrap: wrap; gap: 6px; }
@@ -310,13 +433,7 @@
     }
     .case-row:hover { background: #f8fafc; }
     .case-item.expanded .case-row { background: #eff6ff; border-bottom: 1px solid #dbeafe; }
-    .case-row-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-    }
+    .case-row-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
     .case-chevron {
       display: inline-block;
       width: 14px;
@@ -336,12 +453,7 @@
       text-overflow: ellipsis;
     }
     .case-item.expanded .case-title-line { font-weight: 600; color: #1e3a8a; white-space: normal; }
-    .case-row-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .case-row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .bug-pill {
       display: inline-flex;
       align-items: center;
@@ -373,18 +485,9 @@
     .st-block { background: var(--warning-bg); color: var(--warning); border-color: #fde68a; }
 
     /* 展开后的详情抽屉 */
-    .case-detail {
-      display: none;
-      padding: 14px 18px 14px 44px;
-      background: #fcfdff;
-    }
+    .case-detail { display: none; padding: 14px 18px 14px 44px; background: #fcfdff; }
     .case-item.expanded .case-detail { display: block; }
-    .detail-block-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #475569;
-      margin-bottom: 5px;
-    }
+    .detail-block-title { font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 5px; }
     .detail-box {
       font-size: 12.5px;
       line-height: 1.55;
@@ -394,19 +497,31 @@
       border-radius: 8px;
       min-height: 44px;
     }
-    .detail-steps {
-      background: #f8fafc;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-      border-left: 3px solid #94a3b8;
-    }
-    .detail-expected {
-      background: #f0fdf4;
-      color: #14532d;
-      border: 1px solid #dcfce7;
-      border-left: 3px solid #22c55e;
-    }
+    .detail-steps { background: #f8fafc; color: #334155; border: 1px solid #e2e8f0; border-left: 3px solid #94a3b8; }
+    .detail-expected { background: #f0fdf4; color: #14532d; border: 1px solid #dcfce7; border-left: 3px solid #22c55e; }
     .detail-empty { color: #94a3b8; font-style: italic; }
+    .other-machines-strip {
+      margin-top: 10px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      font-size: 11.5px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .om-chip {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .om-chip:hover { filter: brightness(0.95); }
     .detail-edit-grid {
       display: grid;
       grid-template-columns: 200px 1fr;
@@ -419,6 +534,7 @@
       .detail-edit-grid { grid-template-columns: 1fr; }
       .case-detail { padding: 12px 14px; }
       .case-row { padding-left: 12px; }
+      .ws-label { min-width: auto; }
     }
     .detail-footer {
       display: flex;
@@ -517,12 +633,8 @@
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .modal-box.light {
-      background: #fff;
-      color: var(--text);
-      max-width: 640px;
-      max-height: 92vh;
-    }
+    .modal-box.light { background: #fff; color: var(--text); max-width: 640px; max-height: 92vh; }
+    .modal-box.light-sm { background: #fff; color: var(--text); max-width: 480px; max-height: 90vh; }
     .modal-head {
       padding: 12px 18px;
       background: #1e293b;
@@ -532,11 +644,20 @@
       font-size: 14px;
       font-weight: 600;
     }
-    .modal-box.light .modal-head { background: #f8fafc; color: var(--text); border-bottom: 1px solid var(--border); }
+    .modal-box.light .modal-head, .modal-box.light-sm .modal-head {
+      background: #f8fafc;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
     .modal-close { background: transparent; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; line-height: 1; padding: 0 4px; }
     .modal-close:hover { color: #ef4444; }
     .modal-body { overflow: auto; padding: 10px 0; font-family: var(--mono); font-size: 12px; line-height: 1.65; }
-    .modal-box.light .modal-body { padding: 16px 18px; font-family: inherit; font-size: 13px; line-height: 1.5; }
+    .modal-box.light .modal-body, .modal-box.light-sm .modal-body {
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+    }
     .form-row { margin-bottom: 10px; }
     .modal-foot {
       padding: 10px 18px;
@@ -673,38 +794,65 @@
       </div>
     </section>
 
-    <!-- ==================== 3. CheckList 极简分类用例管理 ==================== -->
+    <!-- ==================== 3. CheckList 多项目 & 多机用例管理 ==================== -->
     <section class="panel" id="panel-checklist">
       <div class="card">
         <div class="card-title">
           <span>服务器 SIT 测试用例管理 & 打卡</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-outline btn-sm" onclick="createFolder()">📁 + 新建分类</button>
-            <button class="btn btn-primary btn-sm" onclick="openCaseModal(null, '')">+ 新增测试用例</button>
-            <button class="btn btn-outline btn-sm" onclick="exportCheckCSV()">导出 CSV 报告</button>
+            <button class="btn btn-primary btn-sm" onclick="openCaseModal('', '')">+ 新增测试用例</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCurrentMachineCSV()">导出当前机 CSV</button>
+            <button class="btn btn-success btn-sm" onclick="exportProjectMatrixCSV()">📊 导出项目矩阵 CSV</button>
             <button class="btn btn-outline btn-sm" onclick="exportCheckJSON()">备份 JSON</button>
             <button class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">导入 JSON</button>
             <input type="file" id="importJsonInput" hidden accept=".json" onchange="importCheckJSON(this.files[0])" />
-            <button class="btn btn-danger btn-sm" onclick="resetCheckList()">重置模板</button>
+            <button class="btn btn-danger btn-sm" onclick="resetCurrentProjectTemplate()">重置当前项目模板</button>
           </div>
         </div>
 
         <div class="helper-tip">
-          💡 <strong>使用提示：</strong>每个文件夹里默认只展示<strong>用例名称</strong>与状态；<strong>点击任意用例名称</strong>即可展开查看测试步骤、预期结果，并填写 Bug 编号与多行备注。数据自动保存在当前浏览器。
+          💡 <strong>多项目多机说明：</strong>同一个<strong>项目</strong>下的多台机器<strong>共用同一套分类和测试用例</strong>，但每台机器的 <strong>Pass/Fail 状态、Bug 编号、备注</strong>各自独立记录。点机器标签即可秒切，点「导出项目矩阵 CSV」可一键生成多机汇总报告。
         </div>
 
-        <div class="grid-3" style="margin-bottom:14px;">
-          <div>
-            <label class="field-label">机器 SN / 资产编号（导出报告时带上）</label>
-            <input type="text" id="metaSN" placeholder="如：SN20261228001" oninput="saveMeta()" />
+        <!-- 项目与多台机器切换栏 -->
+        <div class="workspace-bar">
+          <div class="ws-row">
+            <span class="ws-label">📦 当前项目</span>
+            <select id="projectSelect" class="ws-project-select" onchange="selectProject(this.value)"></select>
+            <span class="ws-meta-pill" id="projectMetaPill">1 台机器 · 0 条用例</span>
+            <button class="btn btn-primary btn-xs" onclick="openProjectModal('create')">+ 新建项目</button>
+            <button class="btn btn-outline btn-xs" onclick="openProjectModal('rename')">改名</button>
+            <button class="btn btn-danger btn-xs" onclick="deleteCurrentProject()">删项目</button>
           </div>
-          <div>
-            <label class="field-label">固件版本 / 测试轮次</label>
-            <input type="text" id="metaVer" placeholder="如：BIOS v1.1 / BMC v3.2 / CPLD v4.4" oninput="saveMeta()" />
+          <div class="ws-row" style="align-items:flex-start;">
+            <span class="ws-label" style="padding-top:5px;">🖥️ 测试机器 (SN)</span>
+            <div class="machine-pills" id="machinePills"></div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button class="btn btn-outline btn-xs" onclick="openMachineModal()">+ 添加机器</button>
+              <button class="btn btn-danger btn-xs" onclick="deleteCurrentMachine()">删除当前机</button>
+            </div>
           </div>
-          <div>
-            <label class="field-label">测试人</label>
-            <input type="text" id="metaTester" placeholder="姓名或工号" oninput="saveMeta()" />
+        </div>
+
+        <!-- 当前选中机器信息 -->
+        <div class="machine-meta-box">
+          <div class="machine-meta-tag">
+            <span>当前正在编辑机器：<strong id="activeMachineBadge">-</strong>（以下 3 项仅绑定当前选中的机器，修改后自动保存）</span>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="field-label">当前机器 SN / 资产编号</label>
+              <input type="text" id="metaSN" placeholder="如：SN20261228001" oninput="updateActiveMachineMeta('sn', this.value)" />
+            </div>
+            <div>
+              <label class="field-label">固件版本 / 测试轮次</label>
+              <input type="text" id="metaVer" placeholder="如：BIOS v1.1 / BMC v3.2 / CPLD v4.4" oninput="updateActiveMachineMeta('ver', this.value)" />
+            </div>
+            <div>
+              <label class="field-label">测试人</label>
+              <input type="text" id="metaTester" placeholder="姓名或工号" oninput="updateActiveMachineMeta('tester', this.value)" />
+            </div>
           </div>
         </div>
 
@@ -810,7 +958,77 @@
     </section>
   </main>
 
-  <!-- 新增 / 编辑测试用例弹窗（标准下拉选分类，不再遮挡标题） -->
+  <!-- 弹窗 1：新建 / 改名项目 -->
+  <div class="modal-overlay" id="projectModal" onclick="if(event.target.id==='projectModal') closeProjectModal()">
+    <div class="modal-box light-sm">
+      <div class="modal-head">
+        <span id="projectModalTitle">新建项目</span>
+        <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label class="field-label">项目名称（必填，如机型 / 客户 / 阶段）</label>
+          <input type="text" id="projNameInput" placeholder="如：R750-2U-EVT 或 客户A-SIT" />
+        </div>
+        <div id="projCreateExtra">
+          <div class="form-row">
+            <label class="field-label">初始化测试用例方式</label>
+            <select id="projInitMode">
+              <option value="default">载入默认 SIT 模板（BIOS / BMC / CPU 等 11 条）</option>
+              <option value="copy">复制当前项目的分类和测试用例（不复制结果）</option>
+              <option value="empty">空白项目（自行新建分类与用例）</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="field-label">首台机器 SN（选填，留空可稍后添加）</label>
+            <input type="text" id="projFirstSN" placeholder="如：SN20261228001" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="modal-hint">Esc 取消 · 回车或点确定保存</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="closeProjectModal()">取消</button>
+          <button class="btn btn-primary btn-sm" onclick="saveProjectFromModal()">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：添加 / 批量添加机器 SN -->
+  <div class="modal-overlay" id="machineModal" onclick="if(event.target.id==='machineModal') closeMachineModal()">
+    <div class="modal-box light-sm">
+      <div class="modal-head">
+        <span>添加测试机器（支持批量）</span>
+        <button class="modal-close" onclick="closeMachineModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label class="field-label">机器 SN / 资产编号（每行输入一个，可一次添加多台）</label>
+          <textarea id="machSnBatch" rows="4" placeholder="SN20261228002&#10;SN20261228003&#10;SN20261228004"></textarea>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label">默认固件版本 / 轮次（可留空）</label>
+            <input type="text" id="machVerInput" placeholder="如：BIOS v1.1 / BMC v3.2" />
+          </div>
+          <div>
+            <label class="field-label">默认测试人（可留空）</label>
+            <input type="text" id="machTesterInput" placeholder="姓名或工号" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="modal-hint">Enter 换行输入多台 · Ctrl+Enter 快速添加</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="closeMachineModal()">取消</button>
+          <button class="btn btn-primary btn-sm" onclick="saveMachinesFromModal()">确认添加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：新增 / 编辑测试用例 -->
   <div class="modal-overlay" id="caseModal" onclick="if(event.target.id==='caseModal') closeCaseModal()">
     <div class="modal-box light">
       <div class="modal-head">
@@ -818,6 +1036,7 @@
         <button class="modal-close" onclick="closeCaseModal()">&times;</button>
       </div>
       <div class="modal-body">
+        <div style="font-size:12px; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; border-radius:7px; padding:6px 10px; margin-bottom:10px;" id="caseModalScopeHint"></div>
         <div class="grid-2 form-row">
           <div>
             <label class="field-label">所属分类文件夹</label>
@@ -827,7 +1046,7 @@
             </div>
           </div>
           <div>
-            <label class="field-label">当前测试状态</label>
+            <label class="field-label">当前机器测试状态</label>
             <select id="caseStatus">
               <option value="pending">待测</option>
               <option value="pass">Pass（通过）</option>
@@ -854,11 +1073,11 @@
 
         <div class="grid-2">
           <div>
-            <label class="field-label">Bug 编号（选填）</label>
+            <label class="field-label">当前机器 Bug 编号（选填）</label>
             <input type="text" id="caseBug" placeholder="如：bug-001" />
           </div>
           <div>
-            <label class="field-label">备注（选填，按 Enter 换行）</label>
+            <label class="field-label">当前机器备注（选填，按 Enter 换行）</label>
             <textarea id="caseNote" rows="2" placeholder="实测现象、环境说明或复现条件..."></textarea>
           </div>
         </div>
@@ -874,7 +1093,7 @@
     </div>
   </div>
 
-  <!-- 日志上下文弹窗 -->
+  <!-- 弹窗 4：日志上下文 -->
   <div class="modal-overlay" id="ctxModal" onclick="if(event.target.id==='ctxModal') closeCtxModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -889,6 +1108,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    function genId(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -900,6 +1123,10 @@
       return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function sanitizeFilename(str) {
+      return String(str || 'export').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60) || 'export';
     }
 
     function downloadText(filename, content, mime = 'text/csv;charset=utf-8;') {
@@ -1199,227 +1426,355 @@
         .then(() => showToast('命令已复制到剪贴板'));
     }
 
-    // ==================== 3. CheckList 极简分类用例管理 ====================
-    const CHECK_STORAGE_KEY_V3 = 'server_sit_checklist_v3';
-    const CHECK_OLD_KEY_V2 = 'server_sit_checklist_v2';
-    const CHECK_FOLDERS_KEY = 'server_sit_folders_v3';
-    const CHECK_COLLAPSE_KEY = 'server_sit_collapsed_v3';
-    const META_STORAGE_KEY = 'server_sit_meta_v1';
+    // ==================== 3. CheckList 多项目 & 多机管理 (v4) ====================
+    const WORKSPACE_KEY_V4 = 'server_sit_workspace_v4';
+    const LEGACY_V3_CASES = 'server_sit_checklist_v3';
+    const LEGACY_V2_CASES = 'server_sit_checklist_v2';
+    const LEGACY_V3_FOLDERS = 'server_sit_folders_v3';
+    const LEGACY_V3_COLLAPSE = 'server_sit_collapsed_v3';
+    const LEGACY_META_V1 = 'server_sit_meta_v1';
 
     const DEFAULT_FOLDERS = ['BIOS', 'BMC', 'CPU/内存', '存储', '网络', '电源/散热', '稳定性'];
-    const DEFAULT_CHECKLIST = [
+    const DEFAULT_CASES = [
       {
-        id: 1, module: 'BIOS',
+        id: 'c_1', module: 'BIOS',
         title: '核对 BIOS 版本与基础固件信息',
         steps: '1. 进入 OS 执行 dmidecode -t bios\n2. 对比 Release Note 中的 BIOS 版本号及编译日期',
-        expected: 'BIOS Vendor、Version、Release Date 与发布说明完全一致，无乱码或缺失',
-        status: 'pending', bug: '', note: ''
+        expected: 'BIOS Vendor、Version、Release Date 与发布说明完全一致，无乱码或缺失'
       },
       {
-        id: 2, module: 'BIOS',
+        id: 'c_2', module: 'BIOS',
         title: 'BIOS Setup 关键选项与启动顺序验证',
         steps: '1. 重启按热键进入 BIOS Setup\n2. 检查 Boot Mode、VT-x/SVM、SR-IOV、超线程等默认策略\n3. 修改配置保存重启并确认生效',
-        expected: '菜单显示正常，参数可正常保存并生效，重启后不恢复异常值',
-        status: 'pending', bug: '', note: ''
+        expected: '菜单显示正常，参数可正常保存并生效，重启后不恢复异常值'
       },
       {
-        id: 3, module: 'BMC',
+        id: 'c_3', module: 'BMC',
         title: 'BMC / CPLD 固件版本核对',
         steps: '1. 登录 BMC Web 或执行 ipmitool mc info\n2. 核对 BMC、CPLD、VR 等固件版本',
-        expected: '各项固件版本号与发布包一致，无异常告警状态',
-        status: 'pending', bug: '', note: ''
+        expected: '各项固件版本号与发布包一致，无异常告警状态'
       },
       {
-        id: 4, module: 'BMC',
+        id: 'c_4', module: 'BMC',
         title: 'BMC Web / IPMI / Redfish / SOL 远程管理',
         steps: '1. 浏览器登录 BMC Web 管理界面\n2. 测试 ipmitool lanplus 传感器读取与开关机指令\n3. 执行 sol activate 测试串口重定向',
-        expected: 'Web、IPMI、Redfish 接口响应正常，SOL 可稳定进入 OS 控制台并正常 ~. 退出',
-        status: 'pending', bug: '', note: ''
+        expected: 'Web、IPMI、Redfish 接口响应正常，SOL 可稳定进入 OS 控制台并正常 ~. 退出'
       },
       {
-        id: 5, module: 'CPU/内存',
+        id: 'c_5', module: 'CPU/内存',
         title: 'dmidecode 核对 CPU 与内存规格',
         steps: '1. 执行 dmidecode -t processor 查看型号、核心与线程数\n2. 执行 dmidecode -t memory 与 free -h 查看容量、条数与频率',
-        expected: 'CPU 型号/核心数、内存总容量、插槽分布与标称配置完全一致',
-        status: 'pending', bug: '', note: ''
+        expected: 'CPU 型号/核心数、内存总容量、插槽分布与标称配置完全一致'
       },
       {
-        id: 6, module: 'CPU/内存',
+        id: 'c_6', module: 'CPU/内存',
         title: 'stress-ng 满载压测稳定性检查',
         steps: '1. 运行 stress-ng 对 CPU 与内存持续满载压测\n2. 监控系统温度、dmesg 及 BMC SEL 日志',
-        expected: '压测期间无宕机、重启或 hang 死，无新增 MCE / uncorrectable ECC 报错',
-        status: 'pending', bug: '', note: ''
+        expected: '压测期间无宕机、重启或 hang 死，无新增 MCE / uncorrectable ECC 报错'
       },
       {
-        id: 7, module: '存储',
+        id: 'c_7', module: '存储',
         title: '硬盘/NVMe 在位识别与 SMART 健康检查',
         steps: '1. 执行 lsblk 与 nvme list 核对盘符及容量\n2. 执行 smartctl -a 检查每块盘健康状态',
-        expected: '所有测试盘均正常识别，SMART 状态为 PASSED，无介质错误或高温告警',
-        status: 'pending', bug: '', note: ''
+        expected: '所有测试盘均正常识别，SMART 状态为 PASSED，无介质错误或高温告警'
       },
       {
-        id: 8, module: '存储',
+        id: 'c_8', module: '存储',
         title: 'fio 读写压测性能与稳定性',
         steps: '1. 确认目标为测试盘后运行 fio 随机/顺序读写测试\n2. 观察 IOPS/带宽并检查 dmesg',
-        expected: '性能达到规格基线，过程中无掉盘、无 I/O error 或超时重置',
-        status: 'pending', bug: '', note: ''
+        expected: '性能达到规格基线，过程中无掉盘、无 I/O error 或超时重置'
       },
       {
-        id: 9, module: '网络',
+        id: 'c_9', module: '网络',
         title: '网口 Link 速率与 iperf3 吞吐测试',
         steps: '1. ethtool 查看各网口 Link Status 与协商速率\n2. 对端启 iperf3 -s，本端跑并发压测',
-        expected: 'Link 速率符合网卡规格，吞吐稳定无明显丢包或误码增长',
-        status: 'pending', bug: '', note: ''
+        expected: 'Link 速率符合网卡规格，吞吐稳定无明显丢包或误码增长'
       },
       {
-        id: 10, module: '电源/散热',
+        id: 'c_10', module: '电源/散热',
         title: '双电源冗余拔插与风扇调速策略',
         steps: '1. 满载/空闲下观察风扇转速与关键传感器温度\n2. 单路拔插 PSU 验证冗余切换及告警上报',
-        expected: '单电源供电整机不宕机，BMC 正确记录电源告警与恢复事件，温度在安全范围内',
-        status: 'pending', bug: '', note: ''
+        expected: '单电源供电整机不宕机，BMC 正确记录电源告警与恢复事件，温度在安全范围内'
       },
       {
-        id: 11, module: '稳定性',
+        id: 'c_11', module: '稳定性',
         title: 'AC / DC 重启循环测试',
         steps: '1. 配置多轮 OS Reboot / IPMI Power Cycle / AC 上下电循环\n2. 完成后检查开机时间、设备列表与 SEL 日志',
-        expected: '每轮均可正常进系统，无掉卡/掉盘/丢网口，无新增异常 Critical SEL',
-        status: 'pending', bug: '', note: ''
+        expected: '每轮均可正常进系统，无掉卡/掉盘/丢网口，无新增异常 Critical SEL'
       }
     ];
 
-    let checklistData = [];
-    let customFolders = [];
-    let collapsedFolders = new Set();
-    let expandedCases = new Set(); // 默认全部收起为简洁单行，点击名称才展开
+    let workspace = null;
+    let collapsedFolderKeys = new Set();
+    let expandedCases = new Set();
     let editingCaseId = null;
+    let projectModalMode = 'create';
 
-    function initCheckData() {
+    function makeDefaultProject(name = '默认项目', firstSN = '') {
+      const mId = genId('mach');
+      return {
+        id: genId('proj'),
+        name,
+        folders: [...DEFAULT_FOLDERS],
+        cases: DEFAULT_CASES.map(c => ({ ...c, id: genId('case') })),
+        machines: [{ id: mId, sn: firstSN || 'SN-001', ver: '', tester: '', results: {} }]
+      };
+    }
+
+    function initWorkspace() {
       try {
-        const cf = JSON.parse(localStorage.getItem(CHECK_COLLAPSE_KEY) || '[]');
-        if (Array.isArray(cf)) collapsedFolders = new Set(cf);
+        const rawV4 = localStorage.getItem(WORKSPACE_KEY_V4);
+        if (rawV4) {
+          const parsed = JSON.parse(rawV4);
+          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+            workspace = parsed;
+            if (Array.isArray(parsed.collapsedKeys)) {
+              collapsedFolderKeys = new Set(parsed.collapsedKeys);
+            }
+            ensureActiveRefs();
+            return;
+          }
+        }
       } catch (_) {}
 
+      // 自动迁移旧版 v3 / v2 数据，不丢失用户已填写的 SN 与用例结果
       try {
-        const v3 = localStorage.getItem(CHECK_STORAGE_KEY_V3);
-        if (v3) {
-          checklistData = JSON.parse(v3);
-        } else {
-          const v2 = localStorage.getItem(CHECK_OLD_KEY_V2);
-          if (v2) {
-            const oldArr = JSON.parse(v2);
-            if (Array.isArray(oldArr) && oldArr.length > 0) {
-              checklistData = oldArr.map((it, idx) => ({
-                id: it.id || (Date.now() + idx),
-                module: it.module || '未分类',
-                title: it.title || '',
-                steps: it.steps || '',
-                expected: it.expected || '',
+        const rawV3 = localStorage.getItem(LEGACY_V3_CASES) || localStorage.getItem(LEGACY_V2_CASES);
+        const rawMeta = localStorage.getItem(LEGACY_META_V1);
+        const rawFolders = localStorage.getItem(LEGACY_V3_FOLDERS);
+        const rawCollapsed = localStorage.getItem(LEGACY_V3_COLLAPSE);
+
+        if (rawV3 || rawMeta) {
+          const oldCases = rawV3 ? JSON.parse(rawV3) : DEFAULT_CASES;
+          const oldMeta = rawMeta ? JSON.parse(rawMeta) : {};
+          const oldFolders = rawFolders ? JSON.parse(rawFolders) : [...DEFAULT_FOLDERS];
+          const pId = genId('proj');
+          const mId = genId('mach');
+          const results = {};
+          const cleanCases = (Array.isArray(oldCases) ? oldCases : DEFAULT_CASES).map((it, idx) => {
+            const cId = String(it.id != null ? it.id : ('c_' + (idx + 1)));
+            if ((it.status && it.status !== 'pending') || it.bug || it.note) {
+              results[cId] = {
                 status: it.status || 'pending',
                 bug: it.bug || '',
                 note: it.note || ''
-              }));
-              localStorage.setItem(CHECK_STORAGE_KEY_V3, JSON.stringify(checklistData));
-            } else {
-              checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+              };
             }
-          } else {
-            checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+            return {
+              id: cId,
+              module: it.module || '未分类',
+              title: it.title || '',
+              steps: it.steps || '',
+              expected: it.expected || ''
+            };
+          });
+          const fSet = new Set(Array.isArray(oldFolders) ? oldFolders : DEFAULT_FOLDERS);
+          cleanCases.forEach(c => { if (c.module) fSet.add(c.module); });
+
+          workspace = {
+            version: 4,
+            activeProjectId: pId,
+            activeMachineId: mId,
+            collapsedKeys: [],
+            projects: [{
+              id: pId,
+              name: '默认项目',
+              folders: Array.from(fSet),
+              cases: cleanCases,
+              machines: [{
+                id: mId,
+                sn: oldMeta.sn || 'SN-001',
+                ver: oldMeta.ver || '',
+                tester: oldMeta.tester || '',
+                results
+              }]
+            }]
+          };
+          if (rawCollapsed) {
+            try {
+              const cfArr = JSON.parse(rawCollapsed);
+              if (Array.isArray(cfArr)) cfArr.forEach(fn => collapsedFolderKeys.add(pId + '::' + fn));
+            } catch (_) {}
           }
+          saveWorkspace();
+          return;
         }
-      } catch (_) {
-        checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
-      }
+      } catch (_) {}
 
-      try {
-        const fSaved = localStorage.getItem(CHECK_FOLDERS_KEY);
-        if (fSaved) {
-          customFolders = JSON.parse(fSaved);
-        } else {
-          const set = new Set([...DEFAULT_FOLDERS]);
-          checklistData.forEach(i => { if (i.module) set.add(i.module); });
-          customFolders = Array.from(set);
-          localStorage.setItem(CHECK_FOLDERS_KEY, JSON.stringify(customFolders));
-        }
-      } catch (_) {
-        customFolders = [...DEFAULT_FOLDERS];
-      }
+      const defProj = makeDefaultProject('默认项目', 'SN-001');
+      workspace = {
+        version: 4,
+        activeProjectId: defProj.id,
+        activeMachineId: defProj.machines[0].id,
+        collapsedKeys: [],
+        projects: [defProj]
+      };
+      saveWorkspace();
     }
 
-    function saveCheckData() {
-      localStorage.setItem(CHECK_STORAGE_KEY_V3, JSON.stringify(checklistData));
-      localStorage.setItem(CHECK_FOLDERS_KEY, JSON.stringify(customFolders));
-      localStorage.setItem(CHECK_COLLAPSE_KEY, JSON.stringify(Array.from(collapsedFolders)));
+    function ensureActiveRefs() {
+      if (!workspace.projects.length) {
+        const dp = makeDefaultProject('默认项目', 'SN-001');
+        workspace.projects.push(dp);
+      }
+      let proj = workspace.projects.find(p => p.id === workspace.activeProjectId);
+      if (!proj) {
+        proj = workspace.projects[0];
+        workspace.activeProjectId = proj.id;
+      }
+      if (!Array.isArray(proj.machines) || !proj.machines.length) {
+        proj.machines = [{ id: genId('mach'), sn: 'SN-001', ver: '', tester: '', results: {} }];
+      }
+      let mach = proj.machines.find(m => m.id === workspace.activeMachineId);
+      if (!mach) {
+        mach = proj.machines[0];
+        workspace.activeMachineId = mach.id;
+      }
+      if (!mach.results) mach.results = {};
+      if (!Array.isArray(proj.folders)) proj.folders = [...DEFAULT_FOLDERS];
+      if (!Array.isArray(proj.cases)) proj.cases = [];
     }
 
-    function getAllFolders() {
+    function getActiveProject() {
+      ensureActiveRefs();
+      return workspace.projects.find(p => p.id === workspace.activeProjectId);
+    }
+
+    function getActiveMachine() {
+      const proj = getActiveProject();
+      return proj.machines.find(m => m.id === workspace.activeMachineId);
+    }
+
+    function getCaseResult(mach, caseId) {
+      if (!mach || !mach.results) return { status: 'pending', bug: '', note: '' };
+      const r = mach.results[String(caseId)];
+      return r ? { status: r.status || 'pending', bug: r.bug || '', note: r.note || '' } : { status: 'pending', bug: '', note: '' };
+    }
+
+    function setCaseResultField(mach, caseId, field, value) {
+      if (!mach.results) mach.results = {};
+      const key = String(caseId);
+      const cur = getCaseResult(mach, key);
+      cur[field] = value;
+      if (cur.status === 'pending' && !cur.bug && !cur.note) delete mach.results[key];
+      else mach.results[key] = cur;
+    }
+
+    function saveWorkspace() {
+      workspace.collapsedKeys = Array.from(collapsedFolderKeys);
+      localStorage.setItem(WORKSPACE_KEY_V4, JSON.stringify(workspace));
+    }
+
+    function getProjectFolders(proj) {
       const seen = new Set();
       const result = [];
-      customFolders.forEach(f => {
+      (proj.folders || []).forEach(f => {
         const name = String(f || '').trim();
         if (name && !seen.has(name)) { seen.add(name); result.push(name); }
       });
-      checklistData.forEach(i => {
-        const name = String(i.module || '未分类').trim() || '未分类';
+      (proj.cases || []).forEach(c => {
+        const name = String(c.module || '未分类').trim() || '未分类';
         if (!seen.has(name)) { seen.add(name); result.push(name); }
       });
       return result;
     }
 
-    function loadMeta() {
-      try {
-        const m = JSON.parse(localStorage.getItem(META_STORAGE_KEY) || '{}');
-        document.getElementById('metaSN').value = m.sn || '';
-        document.getElementById('metaVer').value = m.ver || '';
-        document.getElementById('metaTester').value = m.tester || '';
-      } catch (_) {}
+    function folderKey(projId, folderName) {
+      return projId + '::' + folderName;
     }
 
-    function saveMeta() {
-      localStorage.setItem(META_STORAGE_KEY, JSON.stringify({
-        sn: document.getElementById('metaSN').value.trim(),
-        ver: document.getElementById('metaVer').value.trim(),
-        tester: document.getElementById('metaTester').value.trim()
-      }));
+    // 渲染项目切换栏 & 机器标签栏 & 当前机器信息
+    function renderWorkspaceBar() {
+      const proj = getActiveProject();
+      const mach = getActiveMachine();
+
+      // 项目下拉
+      const pSel = document.getElementById('projectSelect');
+      pSel.innerHTML = workspace.projects.map(p =>
+        `<option value="${escapeHtml(p.id)}" ${p.id === proj.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
+      ).join('');
+      document.getElementById('projectMetaPill').textContent = `${proj.machines.length} 台机器 · ${proj.cases.length} 条用例`;
+
+      // 机器标签
+      const totalCases = proj.cases.length;
+      document.getElementById('machinePills').innerHTML = proj.machines.map(m => {
+        let done = 0, fail = 0;
+        proj.cases.forEach(c => {
+          const st = getCaseResult(m, c.id).status;
+          if (st !== 'pending') done++;
+          if (st === 'fail') fail++;
+        });
+        const displaySN = (m.sn || '').trim() || '未填SN';
+        const isActive = m.id === mach.id;
+        return `
+          <button type="button" class="machine-pill${isActive ? ' active' : ''}" data-mid="${escapeHtml(m.id)}" onclick="selectMachine(this.dataset.mid)" title="${escapeHtml(displaySN)}">
+            <span class="mp-sn">${escapeHtml(displaySN)}</span>
+            <span class="mp-stat">${done}/${totalCases}</span>
+            ${fail > 0 ? `<span class="mp-fail-dot">F:${fail}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // 当前机器输入栏（仅在不聚焦时覆盖避免打断中文输入法）
+      const activeBadge = document.getElementById('activeMachineBadge');
+      activeBadge.textContent = (mach.sn || '').trim() || '未填SN';
+
+      const snInput = document.getElementById('metaSN');
+      const verInput = document.getElementById('metaVer');
+      const testerInput = document.getElementById('metaTester');
+      if (document.activeElement !== snInput) snInput.value = mach.sn || '';
+      if (document.activeElement !== verInput) verInput.value = mach.ver || '';
+      if (document.activeElement !== testerInput) testerInput.value = mach.tester || '';
     }
 
     function updateGlobalProgress() {
-      const total = checklistData.length;
+      const proj = getActiveProject();
+      const mach = getActiveMachine();
+      const total = proj.cases.length;
       const denom = total || 1;
-      const pass = checklistData.filter(i => i.status === 'pass').length;
-      const fail = checklistData.filter(i => i.status === 'fail').length;
-      const block = checklistData.filter(i => i.status === 'block').length;
+      let pass = 0, fail = 0, block = 0;
+      proj.cases.forEach(c => {
+        const st = getCaseResult(mach, c.id).status;
+        if (st === 'pass') pass++;
+        else if (st === 'fail') fail++;
+        else if (st === 'block') block++;
+      });
       const done = pass + fail + block;
-
       document.getElementById('progPass').style.width = (pass / denom * 100) + '%';
       document.getElementById('progFail').style.width = (fail / denom * 100) + '%';
       document.getElementById('progBlock').style.width = (block / denom * 100) + '%';
-      document.getElementById('checkSummary').textContent = `总计 ${total} 项 | 已完成 ${done} (Pass: ${pass}, Fail: ${fail}, Block: ${block})`;
+      document.getElementById('checkSummary').textContent = `当前机进度：总计 ${total} 项 | 已完成 ${done} (Pass: ${pass}, Fail: ${fail}, Block: ${block})`;
       document.getElementById('checkRate').textContent = `通过率：${total ? (pass / total * 100).toFixed(1) : '0.0'}%`;
     }
 
     function renderCheckList() {
-      const folders = getAllFolders();
+      const proj = getActiveProject();
+      const mach = getActiveMachine();
+      renderWorkspaceBar();
+      updateGlobalProgress();
+
+      const folders = getProjectFolders(proj);
       const kw = (document.getElementById('checkSearch').value || '').trim().toLowerCase();
       const stFilter = document.getElementById('checkStatusFilter').value;
       const isFiltering = kw.length > 0 || stFilter !== 'all';
 
-      updateGlobalProgress();
-
       const statusClass = { pending: 'st-pending', pass: 'st-pass', fail: 'st-fail', block: 'st-block' };
+      const statusText = { pending: '待测', pass: 'Pass', fail: 'Fail', block: 'Block' };
       const container = document.getElementById('checkFolderContainer');
 
       if (!folders.length) {
-        container.innerHTML = '<div class="folder-empty-tip" style="border:1px dashed var(--border);border-radius:10px;">暂无分类文件夹，点击上方「📁 + 新建分类」开始</div>';
+        container.innerHTML = '<div class="folder-empty-tip" style="border:1px dashed var(--border);border-radius:10px;">当前项目暂无分类文件夹，点击上方「📁 + 新建分类」开始</div>';
         return;
       }
 
       const cardsHtml = [];
       folders.forEach((folder, fIdx) => {
-        const allInFolder = checklistData.filter(i => (String(i.module || '未分类').trim() || '未分类') === folder);
+        const allInFolder = proj.cases.filter(c => (String(c.module || '未分类').trim() || '未分类') === folder);
         const filteredInFolder = allInFolder.filter(item => {
-          if (stFilter !== 'all' && item.status !== stFilter) return false;
+          const res = getCaseResult(mach, item.id);
+          if (stFilter !== 'all' && res.status !== stFilter) return false;
           if (kw) {
-            const hay = `${item.module}\n${item.title}\n${item.steps || ''}\n${item.expected || ''}\n${item.bug || ''}\n${item.note || ''}`.toLowerCase();
+            const hay = `${item.module}\n${item.title}\n${item.steps || ''}\n${item.expected || ''}\n${res.bug}\n${res.note}`.toLowerCase();
             return hay.includes(kw);
           }
           return true;
@@ -1427,60 +1782,81 @@
 
         if (isFiltering && filteredInFolder.length === 0) return;
 
-        const pCount = allInFolder.filter(i => i.status === 'pass').length;
-        const fCount = allInFolder.filter(i => i.status === 'fail').length;
-        const bCount = allInFolder.filter(i => i.status === 'block').length;
+        let pCount = 0, fCount = 0, bCount = 0;
+        allInFolder.forEach(c => {
+          const st = getCaseResult(mach, c.id).status;
+          if (st === 'pass') pCount++;
+          else if (st === 'fail') fCount++;
+          else if (st === 'block') bCount++;
+        });
         const wCount = allInFolder.length - pCount - fCount - bCount;
-        const isCollapsed = !isFiltering && collapsedFolders.has(folder);
+        const isCollapsed = !isFiltering && collapsedFolderKeys.has(folderKey(proj.id, folder));
 
         const bodyHtml = filteredInFolder.length === 0
           ? `<div class="folder-empty-tip">该分类下暂无测试用例，点击右上角「+ 加用例」添加</div>`
           : filteredInFolder.map(item => {
-              const isExp = expandedCases.has(item.id);
-              const bugTrim = (item.bug || '').trim();
+              const res = getCaseResult(mach, item.id);
+              const cidStr = String(item.id);
+              const isExp = expandedCases.has(cidStr);
+              const bugTrim = (res.bug || '').trim();
+
+              // 同项目其他机器的状态汇总
+              let otherMachinesHtml = '';
+              if (proj.machines.length > 1) {
+                const chips = proj.machines
+                  .filter(om => om.id !== mach.id)
+                  .map(om => {
+                    const oRes = getCaseResult(om, item.id);
+                    const oLabel = (om.sn || '').trim() || '未填SN';
+                    return `<span class="om-chip ${statusClass[oRes.status] || 'st-pending'}" data-mid="${escapeHtml(om.id)}" onclick="selectMachine(this.dataset.mid)" title="点击切换到该机器">${escapeHtml(oLabel)}: ${statusText[oRes.status] || '待测'}</span>`;
+                  }).join('');
+                otherMachinesHtml = `<div class="other-machines-strip"><span>同项目其他机器：</span>${chips}</div>`;
+              }
+
               return `
-                <div class="case-item${isExp ? ' expanded' : ''}" data-case-id="${item.id}">
-                  <div class="case-row" onclick="toggleCaseDetail(${item.id}, event)">
+                <div class="case-item${isExp ? ' expanded' : ''}" data-cid="${escapeHtml(cidStr)}">
+                  <div class="case-row" data-cid="${escapeHtml(cidStr)}" onclick="toggleCaseDetail(this.dataset.cid, event)">
                     <div class="case-row-left">
                       <span class="case-chevron">▸</span>
                       <span class="case-title-line" title="点击展开/收起详情">${escapeHtml(item.title)}</span>
                     </div>
                     <div class="case-row-right">
-                      <span class="bug-pill" id="bug-pill-${item.id}" style="display:${bugTrim ? 'inline-flex' : 'none'};" title="${escapeHtml(bugTrim)}">${bugTrim ? '🐞 ' + escapeHtml(bugTrim) : ''}</span>
-                      <select class="status-pill ${statusClass[item.status] || 'st-pending'}" onclick="event.stopPropagation()" onchange="updateCheckStatus(${item.id}, this.value)">
-                        <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>待测</option>
-                        <option value="pass" ${item.status === 'pass' ? 'selected' : ''}>Pass</option>
-                        <option value="fail" ${item.status === 'fail' ? 'selected' : ''}>Fail</option>
-                        <option value="block" ${item.status === 'block' ? 'selected' : ''}>Block</option>
+                      <span class="bug-pill" id="bug-pill-${escapeHtml(cidStr)}" style="display:${bugTrim ? 'inline-flex' : 'none'};" title="${escapeHtml(bugTrim)}">${bugTrim ? '🐞 ' + escapeHtml(bugTrim) : ''}</span>
+                      <select class="status-pill ${statusClass[res.status] || 'st-pending'}" data-cid="${escapeHtml(cidStr)}" onclick="event.stopPropagation()" onchange="updateCheckStatus(this.dataset.cid, this.value)">
+                        <option value="pending" ${res.status === 'pending' ? 'selected' : ''}>待测</option>
+                        <option value="pass" ${res.status === 'pass' ? 'selected' : ''}>Pass</option>
+                        <option value="fail" ${res.status === 'fail' ? 'selected' : ''}>Fail</option>
+                        <option value="block" ${res.status === 'block' ? 'selected' : ''}>Block</option>
                       </select>
                     </div>
                   </div>
                   <div class="case-detail">
                     <div class="grid-2">
                       <div>
-                        <div class="detail-block-title">测试步骤 / 描述</div>
+                        <div class="detail-block-title">测试步骤 / 描述（项目共用）</div>
                         <div class="detail-box detail-steps${item.steps ? '' : ' detail-empty'}">${item.steps ? escapeHtml(item.steps) : '暂未填写步骤，可点击下方「编辑」补充'}</div>
                       </div>
                       <div>
-                        <div class="detail-block-title">预期结果</div>
+                        <div class="detail-block-title">预期结果（项目共用）</div>
                         <div class="detail-box detail-expected${item.expected ? '' : ' detail-empty'}">${item.expected ? escapeHtml(item.expected) : '暂未填写预期结果，可点击下方「编辑」补充'}</div>
                       </div>
                     </div>
+                    ${otherMachinesHtml}
                     <div class="detail-edit-grid">
                       <div>
-                        <label class="field-label">Bug 编号</label>
-                        <input type="text" value="${escapeHtml(item.bug)}" placeholder="如 bug-001" oninput="updateBugLive(${item.id}, this.value)" />
+                        <label class="field-label">当前机器 Bug 编号</label>
+                        <input type="text" data-cid="${escapeHtml(cidStr)}" value="${escapeHtml(res.bug)}" placeholder="如 bug-001" oninput="updateBugLive(this.dataset.cid, this.value)" />
                       </div>
                       <div>
-                        <label class="field-label">实测备注（按 Enter 换行）</label>
-                        <textarea rows="2" placeholder="记录实测现象、日志特征或复现步骤..." oninput="updateCheckTextSilent(${item.id}, 'note', this.value)">${escapeHtml(item.note)}</textarea>
+                        <label class="field-label">当前机器实测备注（按 Enter 换行）</label>
+                        <textarea rows="2" data-cid="${escapeHtml(cidStr)}" placeholder="记录本台机器的实测现象或复现步骤..." oninput="updateCheckNoteSilent(this.dataset.cid, this.value)">${escapeHtml(res.note)}</textarea>
                       </div>
                     </div>
                     <div class="detail-footer">
-                      <button class="btn btn-outline btn-xs" onclick="toggleCaseDetail(${item.id}, null)">▲ 收起详情</button>
+                      <button class="btn btn-outline btn-xs" data-cid="${escapeHtml(cidStr)}" onclick="toggleCaseDetail(this.dataset.cid, null)">▲ 收起详情</button>
                       <div style="display:flex; gap:6px;">
-                        <button class="btn btn-outline btn-xs" onclick="openCaseModal(${item.id}, '')">编辑标题 / 步骤 / 预期</button>
-                        <button class="btn btn-danger btn-xs" onclick="deleteCaseById(${item.id})">删除用例</button>
+                        <button class="btn btn-outline btn-xs" data-cid="${escapeHtml(cidStr)}" onclick="openCaseModal(this.dataset.cid, '')">编辑标题 / 步骤 / 预期</button>
+                        <button class="btn btn-danger btn-xs" data-cid="${escapeHtml(cidStr)}" onclick="deleteCaseById(this.dataset.cid)">删除用例</button>
                       </div>
                     </div>
                   </div>
@@ -1501,7 +1877,7 @@
                 ${wCount ? `<span class="f-pill f-pill-pending">待测 ${wCount}</span>` : ''}
               </div>
               <div class="folder-actions">
-                <button class="btn btn-outline btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); openCaseModal(null, this.dataset.folder)">+ 加用例</button>
+                <button class="btn btn-outline btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); openCaseModal('', this.dataset.folder)">+ 加用例</button>
                 <button class="btn btn-outline btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); renameFolder(this.dataset.folder)">改名</button>
                 <button class="btn btn-danger btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); deleteFolder(this.dataset.folder)">删目录</button>
               </div>
@@ -1516,34 +1892,254 @@
         : '<div class="folder-empty-tip" style="border:1px dashed var(--border);border-radius:10px;">没有匹配当前筛选条件的测试用例</div>';
     }
 
-    function toggleFolder(folderName, event) {
-      if (event && event.target.closest('button')) return;
-      if (collapsedFolders.has(folderName)) collapsedFolders.delete(folderName);
-      else collapsedFolders.add(folderName);
-      saveCheckData();
+    // ---- 项目操作 ----
+    function selectProject(projId) {
+      if (projId === workspace.activeProjectId) return;
+      const proj = workspace.projects.find(p => p.id === projId);
+      if (!proj) return;
+      workspace.activeProjectId = proj.id;
+      workspace.activeMachineId = proj.machines[0] ? proj.machines[0].id : '';
+      expandedCases.clear();
+      saveWorkspace();
+      renderCheckList();
+      showToast(`已切换项目：${proj.name}`);
+    }
+
+    function openProjectModal(mode) {
+      projectModalMode = mode;
+      const modal = document.getElementById('projectModal');
+      const titleEl = document.getElementById('projectModalTitle');
+      const nameInput = document.getElementById('projNameInput');
+      const extra = document.getElementById('projCreateExtra');
+
+      if (mode === 'rename') {
+        const proj = getActiveProject();
+        titleEl.textContent = '重命名当前项目';
+        nameInput.value = proj.name;
+        extra.style.display = 'none';
+      } else {
+        titleEl.textContent = '新建项目';
+        nameInput.value = '';
+        document.getElementById('projFirstSN').value = '';
+        document.getElementById('projInitMode').value = 'default';
+        extra.style.display = 'block';
+      }
+      modal.classList.add('active');
+      setTimeout(() => nameInput.focus(), 50);
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('active');
+    }
+
+    function saveProjectFromModal() {
+      const name = (document.getElementById('projNameInput').value || '').trim();
+      if (!name) {
+        showToast('请输入项目名称');
+        document.getElementById('projNameInput').focus();
+        return;
+      }
+
+      if (projectModalMode === 'rename') {
+        getActiveProject().name = name;
+        saveWorkspace();
+        renderCheckList();
+        closeProjectModal();
+        showToast(`项目已重命名为：${name}`);
+        return;
+      }
+
+      const initMode = document.getElementById('projInitMode').value;
+      const firstSN = (document.getElementById('projFirstSN').value || '').trim() || 'SN-001';
+      const curProj = getActiveProject();
+      let folders = [];
+      let cases = [];
+
+      if (initMode === 'default') {
+        folders = [...DEFAULT_FOLDERS];
+        cases = DEFAULT_CASES.map(c => ({ ...c, id: genId('case') }));
+      } else if (initMode === 'copy') {
+        folders = [...getProjectFolders(curProj)];
+        cases = curProj.cases.map(c => ({
+          id: genId('case'),
+          module: c.module,
+          title: c.title,
+          steps: c.steps,
+          expected: c.expected
+        }));
+      }
+
+      const newProj = {
+        id: genId('proj'),
+        name,
+        folders,
+        cases,
+        machines: [{ id: genId('mach'), sn: firstSN, ver: '', tester: '', results: {} }]
+      };
+      workspace.projects.push(newProj);
+      workspace.activeProjectId = newProj.id;
+      workspace.activeMachineId = newProj.machines[0].id;
+      expandedCases.clear();
+      saveWorkspace();
+      renderCheckList();
+      closeProjectModal();
+      showToast(`已创建项目：${name}`);
+    }
+
+    document.getElementById('projectModal').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+        e.preventDefault();
+        saveProjectFromModal();
+      }
+    });
+
+    function deleteCurrentProject() {
+      if (workspace.projects.length <= 1) {
+        showToast('至少保留一个项目，可直接点「改名」修改');
+        return;
+      }
+      const proj = getActiveProject();
+      if (!confirm(`确定删除项目「${proj.name}」（含 ${proj.machines.length} 台机器及全部测试记录）吗？建议先备份 JSON！`)) return;
+      workspace.projects = workspace.projects.filter(p => p.id !== proj.id);
+      workspace.activeProjectId = workspace.projects[0].id;
+      workspace.activeMachineId = workspace.projects[0].machines[0].id;
+      expandedCases.clear();
+      saveWorkspace();
+      renderCheckList();
+      showToast(`已删除项目：${proj.name}`);
+    }
+
+    // ---- 机器 (SN) 操作 ----
+    function selectMachine(machId) {
+      const proj = getActiveProject();
+      const target = proj.machines.find(m => m.id === machId);
+      if (!target || target.id === workspace.activeMachineId) return;
+      workspace.activeMachineId = target.id;
+      saveWorkspace();
       renderCheckList();
     }
 
-    function toggleCaseDetail(id, event) {
-      if (event && event.target.closest('select, input, textarea, button')) return;
-      if (expandedCases.has(id)) expandedCases.delete(id);
-      else expandedCases.add(id);
-      const el = document.querySelector(`.case-item[data-case-id="${id}"]`);
-      if (el) el.classList.toggle('expanded', expandedCases.has(id));
+    function openMachineModal() {
+      const curMach = getActiveMachine();
+      document.getElementById('machSnBatch').value = '';
+      document.getElementById('machVerInput').value = curMach.ver || '';
+      document.getElementById('machTesterInput').value = curMach.tester || '';
+      document.getElementById('machineModal').classList.add('active');
+      setTimeout(() => document.getElementById('machSnBatch').focus(), 50);
     }
 
-    function expandAllFolders() { collapsedFolders.clear(); saveCheckData(); renderCheckList(); }
-    function collapseAllFolders() { getAllFolders().forEach(f => collapsedFolders.add(f)); saveCheckData(); renderCheckList(); }
-    function collapseAllCases() { expandedCases.clear(); renderCheckList(); }
+    function closeMachineModal() {
+      document.getElementById('machineModal').classList.remove('active');
+    }
+
+    function saveMachinesFromModal() {
+      const proj = getActiveProject();
+      const raw = document.getElementById('machSnBatch').value;
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!lines.length) {
+        showToast('请至少输入一个机器 SN');
+        document.getElementById('machSnBatch').focus();
+        return;
+      }
+      const ver = document.getElementById('machVerInput').value.trim();
+      const tester = document.getElementById('machTesterInput').value.trim();
+
+      let lastId = '';
+      lines.forEach(sn => {
+        const mId = genId('mach');
+        proj.machines.push({ id: mId, sn, ver, tester, results: {} });
+        lastId = mId;
+      });
+      workspace.activeMachineId = lastId;
+      saveWorkspace();
+      renderCheckList();
+      closeMachineModal();
+      showToast(`已添加 ${lines.length} 台机器`);
+    }
+
+    document.getElementById('machineModal').addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        saveMachinesFromModal();
+      }
+    });
+
+    function deleteCurrentMachine() {
+      const proj = getActiveProject();
+      if (proj.machines.length <= 1) {
+        showToast('至少保留一台机器，可直接修改下方 SN 号');
+        return;
+      }
+      const mach = getActiveMachine();
+      const label = (mach.sn || '').trim() || '未填SN';
+      if (!confirm(`确定删除机器「${label}」及其全部测试结果吗？（不影响项目用例模板）`)) return;
+      proj.machines = proj.machines.filter(m => m.id !== mach.id);
+      workspace.activeMachineId = proj.machines[0].id;
+      saveWorkspace();
+      renderCheckList();
+      showToast(`已删除机器：${label}`);
+    }
+
+    function updateActiveMachineMeta(field, val) {
+      const mach = getActiveMachine();
+      mach[field] = val;
+      saveWorkspace();
+      if (field === 'sn') {
+        const displaySN = val.trim() || '未填SN';
+        document.getElementById('activeMachineBadge').textContent = displaySN;
+        const activeBtn = document.querySelector(`.machine-pill.active .mp-sn`);
+        if (activeBtn) activeBtn.textContent = displaySN;
+      }
+    }
+
+    // ---- 文件夹操作 ----
+    function toggleFolder(folderName, event) {
+      if (event && event.target.closest('button')) return;
+      const proj = getActiveProject();
+      const fk = folderKey(proj.id, folderName);
+      if (collapsedFolderKeys.has(fk)) collapsedFolderKeys.delete(fk);
+      else collapsedFolderKeys.add(fk);
+      saveWorkspace();
+      renderCheckList();
+    }
+
+    function toggleCaseDetail(cid, event) {
+      if (event && event.target.closest('select, input, textarea, button')) return;
+      const key = String(cid);
+      if (expandedCases.has(key)) expandedCases.delete(key);
+      else expandedCases.add(key);
+      const el = document.querySelector(`.case-item[data-cid="${CSS.escape ? CSS.escape(key) : key}"]`);
+      if (el) el.classList.toggle('expanded', expandedCases.has(key));
+    }
+
+    function expandAllFolders() {
+      const proj = getActiveProject();
+      getProjectFolders(proj).forEach(f => collapsedFolderKeys.delete(folderKey(proj.id, f)));
+      saveWorkspace();
+      renderCheckList();
+    }
+
+    function collapseAllFolders() {
+      const proj = getActiveProject();
+      getProjectFolders(proj).forEach(f => collapsedFolderKeys.add(folderKey(proj.id, f)));
+      saveWorkspace();
+      renderCheckList();
+    }
+
+    function collapseAllCases() {
+      expandedCases.clear();
+      renderCheckList();
+    }
 
     function createFolder() {
       const name = prompt('请输入新分类文件夹名称（如：BIOS、BMC、PCIe、NVMe）：');
       if (!name) return;
       const trimmed = name.trim();
       if (!trimmed) return;
-      if (!getAllFolders().includes(trimmed)) customFolders.push(trimmed);
-      collapsedFolders.delete(trimmed);
-      saveCheckData();
+      const proj = getActiveProject();
+      if (!getProjectFolders(proj).includes(trimmed)) proj.folders.push(trimmed);
+      collapsedFolderKeys.delete(folderKey(proj.id, trimmed));
+      saveWorkspace();
       renderCheckList();
       showToast(`已创建分类：${trimmed}`);
     }
@@ -1553,33 +2149,44 @@
       if (!newName) return;
       const trimmed = newName.trim();
       if (!trimmed || trimmed === oldName) return;
-      customFolders = customFolders.map(f => f === oldName ? trimmed : f);
-      if (!customFolders.includes(trimmed)) customFolders.push(trimmed);
-      checklistData.forEach(i => { if ((i.module || '未分类') === oldName) i.module = trimmed; });
-      if (collapsedFolders.has(oldName)) { collapsedFolders.delete(oldName); collapsedFolders.add(trimmed); }
-      saveCheckData();
+      const proj = getActiveProject();
+      proj.folders = proj.folders.map(f => f === oldName ? trimmed : f);
+      if (!proj.folders.includes(trimmed)) proj.folders.push(trimmed);
+      proj.cases.forEach(c => { if ((c.module || '未分类') === oldName) c.module = trimmed; });
+      const oldKey = folderKey(proj.id, oldName);
+      if (collapsedFolderKeys.has(oldKey)) {
+        collapsedFolderKeys.delete(oldKey);
+        collapsedFolderKeys.add(folderKey(proj.id, trimmed));
+      }
+      saveWorkspace();
       renderCheckList();
       showToast(`已重命名为：${trimmed}`);
     }
 
     function deleteFolder(folderName) {
-      const count = checklistData.filter(i => (i.module || '未分类') === folderName).length;
-      const msg = count > 0
-        ? `分类「${folderName}」内有 ${count} 条用例，确定连同用例一起删除吗？`
+      const proj = getActiveProject();
+      const targetCases = proj.cases.filter(c => (c.module || '未分类') === folderName);
+      const msg = targetCases.length > 0
+        ? `分类「${folderName}」内有 ${targetCases.length} 条用例，删除将影响当前项目所有机器，确定删除吗？`
         : `确定删除空分类「${folderName}」吗？`;
       if (!confirm(msg)) return;
-      customFolders = customFolders.filter(f => f !== folderName);
-      checklistData.filter(i => (i.module || '未分类') === folderName).forEach(i => expandedCases.delete(i.id));
-      checklistData = checklistData.filter(i => (i.module || '未分类') !== folderName);
-      collapsedFolders.delete(folderName);
-      saveCheckData();
+      proj.folders = proj.folders.filter(f => f !== folderName);
+      const delIds = new Set(targetCases.map(c => String(c.id)));
+      delIds.forEach(id => expandedCases.delete(id));
+      proj.cases = proj.cases.filter(c => !delIds.has(String(c.id)));
+      proj.machines.forEach(m => {
+        if (m.results) delIds.forEach(id => delete m.results[id]);
+      });
+      collapsedFolderKeys.delete(folderKey(proj.id, folderName));
+      saveWorkspace();
       renderCheckList();
       showToast(`已删除分类：${folderName}`);
     }
 
-    // 填充分类标准下拉框（无 datalist 气泡遮挡）
+    // ---- 用例弹窗 ----
     function populateModuleSelect(selectedName) {
-      const folders = getAllFolders();
+      const proj = getActiveProject();
+      const folders = getProjectFolders(proj);
       if (selectedName && !folders.includes(selectedName)) folders.push(selectedName);
       const sel = document.getElementById('caseModuleSelect');
       sel.innerHTML = folders.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('')
@@ -1600,27 +2207,31 @@
     }
 
     function openCaseModal(caseId, defaultFolder) {
+      const proj = getActiveProject();
+      const mach = getActiveMachine();
       const modal = document.getElementById('caseModal');
       const saveNextBtn = document.getElementById('saveAndNextBtn');
       document.getElementById('caseModuleNew').value = '';
+      document.getElementById('caseModalScopeHint').textContent = `项目「${proj.name}」：标题/步骤/预期对本项目所有机器共用；状态/Bug/备注仅写入当前机器「${(mach.sn || '').trim() || '未填SN'}」。`;
 
-      if (caseId !== null) {
-        const item = checklistData.find(i => i.id === caseId);
+      if (caseId) {
+        const item = proj.cases.find(c => String(c.id) === String(caseId));
         if (!item) return;
-        editingCaseId = caseId;
+        const res = getCaseResult(mach, item.id);
+        editingCaseId = String(item.id);
         document.getElementById('caseModalTitle').textContent = '编辑测试用例';
         populateModuleSelect(item.module || '未分类');
         document.getElementById('caseTitle').value = item.title || '';
         document.getElementById('caseSteps').value = item.steps || '';
         document.getElementById('caseExpected').value = item.expected || '';
-        document.getElementById('caseStatus').value = item.status || 'pending';
-        document.getElementById('caseBug').value = item.bug || '';
-        document.getElementById('caseNote').value = item.note || '';
+        document.getElementById('caseStatus').value = res.status;
+        document.getElementById('caseBug').value = res.bug;
+        document.getElementById('caseNote').value = res.note;
         saveNextBtn.style.display = 'none';
       } else {
         editingCaseId = null;
         document.getElementById('caseModalTitle').textContent = defaultFolder ? `新增测试用例 → ${defaultFolder}` : '新增测试用例';
-        populateModuleSelect(defaultFolder || getAllFolders()[0] || 'BIOS');
+        populateModuleSelect(defaultFolder || getProjectFolders(proj)[0] || 'BIOS');
         document.getElementById('caseTitle').value = '';
         document.getElementById('caseSteps').value = '';
         document.getElementById('caseExpected').value = '';
@@ -1639,6 +2250,8 @@
     }
 
     function saveCaseFromModal(keepOpen) {
+      const proj = getActiveProject();
+      const mach = getActiveMachine();
       const selVal = document.getElementById('caseModuleSelect').value;
       let moduleName = selVal;
       if (selVal === '__NEW__') {
@@ -1658,29 +2271,37 @@
         return;
       }
 
-      const payload = {
-        module: moduleName,
-        title,
-        steps: document.getElementById('caseSteps').value,
-        expected: document.getElementById('caseExpected').value,
-        status: document.getElementById('caseStatus').value,
-        bug: document.getElementById('caseBug').value.trim(),
-        note: document.getElementById('caseNote').value
-      };
+      const steps = document.getElementById('caseSteps').value;
+      const expected = document.getElementById('caseExpected').value;
+      const status = document.getElementById('caseStatus').value;
+      const bug = document.getElementById('caseBug').value.trim();
+      const note = document.getElementById('caseNote').value;
 
-      if (!customFolders.includes(moduleName)) customFolders.push(moduleName);
-      collapsedFolders.delete(moduleName);
+      if (!proj.folders.includes(moduleName)) proj.folders.push(moduleName);
+      collapsedFolderKeys.delete(folderKey(proj.id, moduleName));
 
-      if (editingCaseId !== null) {
-        const idx = checklistData.findIndex(i => i.id === editingCaseId);
-        if (idx !== -1) checklistData[idx] = { ...checklistData[idx], ...payload };
+      if (editingCaseId) {
+        const item = proj.cases.find(c => String(c.id) === editingCaseId);
+        if (item) {
+          item.module = moduleName;
+          item.title = title;
+          item.steps = steps;
+          item.expected = expected;
+          setCaseResultField(mach, item.id, 'status', status);
+          setCaseResultField(mach, item.id, 'bug', bug);
+          setCaseResultField(mach, item.id, 'note', note);
+        }
         showToast('用例已更新');
       } else {
-        checklistData.push({ id: Date.now() + Math.floor(Math.random() * 1000), ...payload });
+        const newId = genId('case');
+        proj.cases.push({ id: newId, module: moduleName, title, steps, expected });
+        setCaseResultField(mach, newId, 'status', status);
+        setCaseResultField(mach, newId, 'bug', bug);
+        setCaseResultField(mach, newId, 'note', note);
         showToast(`已添加到「${moduleName}」`);
       }
 
-      saveCheckData();
+      saveWorkspace();
       renderCheckList();
 
       if (keepOpen) {
@@ -1706,20 +2327,16 @@
       }
     });
 
-    function updateCheckStatus(id, val) {
-      const item = checklistData.find(i => i.id === id);
-      if (!item) return;
-      item.status = val;
-      saveCheckData();
+    function updateCheckStatus(caseId, val) {
+      setCaseResultField(getActiveMachine(), caseId, 'status', val);
+      saveWorkspace();
       renderCheckList();
     }
 
-    function updateBugLive(id, val) {
-      const item = checklistData.find(i => i.id === id);
-      if (!item) return;
-      item.bug = val;
-      saveCheckData();
-      const pill = document.getElementById('bug-pill-' + id);
+    function updateBugLive(caseId, val) {
+      setCaseResultField(getActiveMachine(), caseId, 'bug', val);
+      saveWorkspace();
+      const pill = document.getElementById('bug-pill-' + String(caseId));
       if (pill) {
         const trimmed = val.trim();
         if (trimmed) {
@@ -1733,71 +2350,92 @@
       }
     }
 
-    function updateCheckTextSilent(id, field, val) {
-      const item = checklistData.find(i => i.id === id);
-      if (!item) return;
-      item[field] = val;
-      saveCheckData();
+    function updateCheckNoteSilent(caseId, val) {
+      setCaseResultField(getActiveMachine(), caseId, 'note', val);
+      saveWorkspace();
     }
 
-    function deleteCaseById(id) {
-      if (!confirm('确定删除这条测试用例吗？')) return;
-      expandedCases.delete(id);
-      checklistData = checklistData.filter(i => i.id !== id);
-      saveCheckData();
+    function deleteCaseById(caseId) {
+      const proj = getActiveProject();
+      if (!confirm('确定删除这条测试用例吗？（当前项目下所有机器中该用例的记录也会一并移除）')) return;
+      const cid = String(caseId);
+      expandedCases.delete(cid);
+      proj.cases = proj.cases.filter(c => String(c.id) !== cid);
+      proj.machines.forEach(m => { if (m.results) delete m.results[cid]; });
+      saveWorkspace();
       renderCheckList();
       showToast('已删除');
     }
 
-    function resetCheckList() {
-      if (!confirm('确定重置为默认 SIT 分类模板（BIOS / BMC / CPU 等）吗？当前记录会被覆盖，建议先备份 JSON。')) return;
-      checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
-      customFolders = [...DEFAULT_FOLDERS];
-      collapsedFolders.clear();
+    function resetCurrentProjectTemplate() {
+      const proj = getActiveProject();
+      if (!confirm(`确定将项目「${proj.name}」重置为默认 SIT 分类模板吗？（会覆盖本项目用例及所有机器的测试记录，其他项目不受影响）`)) return;
+      proj.folders = [...DEFAULT_FOLDERS];
+      proj.cases = DEFAULT_CASES.map(c => ({ ...c, id: genId('case') }));
+      proj.machines.forEach(m => { m.results = {}; });
       expandedCases.clear();
-      saveCheckData();
+      saveWorkspace();
       renderCheckList();
-      showToast('已重置为默认模板');
+      showToast('当前项目已重置为默认模板');
     }
 
+    // ---- 导出 / 导入 ----
     function csvCell(v) { return `"${String(v == null ? '' : v).replace(/"/g, '""')}"`; }
 
-    function exportCheckCSV() {
-      const sn = document.getElementById('metaSN').value.trim() || '-';
-      const ver = document.getElementById('metaVer').value.trim() || '-';
-      const tester = document.getElementById('metaTester').value.trim() || '-';
+    function exportCurrentMachineCSV() {
+      const proj = getActiveProject();
+      const mach = getActiveMachine();
+      const sn = (mach.sn || '').trim() || '-';
       const rows = [
-        `机器SN,${csvCell(sn)},固件版本,${csvCell(ver)},测试人,${csvCell(tester)}`,
+        `项目名称,${csvCell(proj.name)},机器SN,${csvCell(sn)},固件版本,${csvCell(mach.ver || '-')},测试人,${csvCell(mach.tester || '-')}`,
         '',
         '分类文件夹,测试用例,测试步骤,预期结果,状态,Bug编号,备注'
       ];
-      checklistData.forEach(i => {
+      proj.cases.forEach(c => {
+        const res = getCaseResult(mach, c.id);
         rows.push([
-          csvCell(i.module || '未分类'),
-          csvCell(i.title),
-          csvCell(i.steps),
-          csvCell(i.expected),
-          i.status,
-          csvCell(i.bug),
-          csvCell(i.note)
+          csvCell(c.module || '未分类'),
+          csvCell(c.title),
+          csvCell(c.steps),
+          csvCell(c.expected),
+          res.status,
+          csvCell(res.bug),
+          csvCell(res.note)
         ].join(','));
       });
-      downloadText(`sit_report_${sn === '-' ? 'export' : sn}.csv`, rows.join('\n'));
-      showToast('CSV 报告已导出');
+      downloadText(`sit_${sanitizeFilename(proj.name)}_${sanitizeFilename(sn)}.csv`, rows.join('\n'));
+      showToast('当前机器 CSV 报告已导出');
+    }
+
+    function exportProjectMatrixCSV() {
+      const proj = getActiveProject();
+      const metaRow = ['', '', '', '各机器固件/测试人 →'];
+      const headerRow = ['分类文件夹', '测试用例', '测试步骤', '预期结果'];
+      proj.machines.forEach(m => {
+        const label = (m.sn || '').trim() || '未填SN';
+        metaRow.push(`${csvCell((m.ver || '-') + ' / ' + (m.tester || '-'))}`, '""', '""');
+        headerRow.push(csvCell(label + ' - 状态'), csvCell(label + ' - Bug'), csvCell(label + ' - 备注'));
+      });
+      const rows = [
+        `项目名称,${csvCell(proj.name)},导出时间,${csvCell(new Date().toLocaleString())},机器数量,${proj.machines.length}`,
+        metaRow.join(','),
+        headerRow.join(',')
+      ];
+      proj.cases.forEach(c => {
+        const line = [csvCell(c.module || '未分类'), csvCell(c.title), csvCell(c.steps), csvCell(c.expected)];
+        proj.machines.forEach(m => {
+          const res = getCaseResult(m, c.id);
+          line.push(csvCell(res.status), csvCell(res.bug), csvCell(res.note));
+        });
+        rows.push(line.join(','));
+      });
+      downloadText(`sit_matrix_${sanitizeFilename(proj.name)}.csv`, rows.join('\n'));
+      showToast('项目多机汇总矩阵 CSV 已导出');
     }
 
     function exportCheckJSON() {
-      downloadText('sit_checklist_backup.json', JSON.stringify({
-        version: 3,
-        meta: {
-          sn: document.getElementById('metaSN').value.trim(),
-          ver: document.getElementById('metaVer').value.trim(),
-          tester: document.getElementById('metaTester').value.trim()
-        },
-        folders: getAllFolders(),
-        items: checklistData
-      }, null, 2), 'application/json');
-      showToast('JSON 备份已下载');
+      downloadText('sit_workspace_backup.json', JSON.stringify(workspace, null, 2), 'application/json');
+      showToast('全部项目 JSON 备份已下载');
     }
 
     function importCheckJSON(file) {
@@ -1806,39 +2444,66 @@
       reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          const rawItems = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
-          if (!rawItems) throw new Error('JSON 格式不正确');
-          checklistData = rawItems.map((it, idx) => ({
-            id: it.id || (Date.now() + idx),
-            module: it.module || '未分类',
-            title: it.title || '',
-            steps: it.steps || '',
-            expected: it.expected || '',
-            status: it.status || 'pending',
-            bug: it.bug || '',
-            note: it.note || ''
-          }));
-          customFolders = (parsed && Array.isArray(parsed.folders))
-            ? parsed.folders
-            : Array.from(new Set(checklistData.map(i => i.module)));
-          if (parsed && parsed.meta) {
-            document.getElementById('metaSN').value = parsed.meta.sn || '';
-            document.getElementById('metaVer').value = parsed.meta.ver || '';
-            document.getElementById('metaTester').value = parsed.meta.tester || '';
-            saveMeta();
+          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+            if (!confirm('检测到完整工作区备份（包含多个项目）。导入将覆盖当前浏览器中的全部项目与机器记录，是否继续？')) return;
+            workspace = parsed;
+            collapsedFolderKeys = new Set(Array.isArray(parsed.collapsedKeys) ? parsed.collapsedKeys : []);
+            expandedCases.clear();
+            ensureActiveRefs();
+            saveWorkspace();
+            renderCheckList();
+            showToast('完整工作区备份已导入');
+          } else {
+            // 兼容旧版 v2/v3 单机备份：作为新项目导入，不覆盖其他项目
+            const rawItems = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+            if (!rawItems) throw new Error('JSON 格式不正确');
+            const pId = genId('proj');
+            const mId = genId('mach');
+            const results = {};
+            const cases = rawItems.map((it, idx) => {
+              const cid = String(it.id != null ? it.id : genId('case'));
+              if ((it.status && it.status !== 'pending') || it.bug || it.note) {
+                results[cid] = { status: it.status || 'pending', bug: it.bug || '', note: it.note || '' };
+              }
+              return { id: cid, module: it.module || '未分类', title: it.title || '', steps: it.steps || '', expected: it.expected || '' };
+            });
+            const fSet = new Set(parsed && Array.isArray(parsed.folders) ? parsed.folders : DEFAULT_FOLDERS);
+            cases.forEach(c => fSet.add(c.module));
+            const sn = (parsed && parsed.meta && parsed.meta.sn) ? parsed.meta.sn : 'SN-001';
+            workspace.projects.push({
+              id: pId,
+              name: '导入项目_' + (file.name.replace(/\.json$/i, '') || sn),
+              folders: Array.from(fSet),
+              cases,
+              machines: [{
+                id: mId,
+                sn,
+                ver: (parsed && parsed.meta && parsed.meta.ver) || '',
+                tester: (parsed && parsed.meta && parsed.meta.tester) || '',
+                results
+              }]
+            });
+            workspace.activeProjectId = pId;
+            workspace.activeMachineId = mId;
+            expandedCases.clear();
+            saveWorkspace();
+            renderCheckList();
+            showToast('旧版备份已作为新项目导入');
           }
-          collapsedFolders.clear();
-          expandedCases.clear();
-          saveCheckData();
-          renderCheckList();
-          showToast('备份已导入');
-        } catch (err) { alert('导入失败：' + err.message); }
+        } catch (err) {
+          alert('导入失败：' + err.message);
+        }
       };
       reader.readAsText(file);
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeCtxModal(); closeCaseModal(); }
+      if (e.key === 'Escape') {
+        closeCtxModal();
+        closeCaseModal();
+        closeProjectModal();
+        closeMachineModal();
+      }
     });
 
     // ==================== 4. 配置 Diff 对比引擎 ====================
@@ -2305,8 +2970,7 @@
 
     // 初始化
     renderCmdForm();
-    loadMeta();
-    initCheckData();
+    initWorkspace();
     renderCheckList();
     updateDiffLineCounts();
   </script>
