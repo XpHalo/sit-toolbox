@@ -123,11 +123,14 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
     .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
     .btn-outline:hover:not(:disabled) { background: #f8fafc; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .btn-danger:hover:not(:disabled) { background: #fecaca; }
     .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-xs { padding: 2px 7px; font-size: 11px; border-radius: 5px; }
     input[type="text"], input[type="number"], select, textarea {
       width: 100%;
       padding: 8px 12px;
@@ -143,7 +146,8 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    textarea { font-family: var(--mono); line-height: 1.5; resize: vertical; }
+    textarea { line-height: 1.5; resize: vertical; }
+    textarea.mono-ta { font-family: var(--mono); }
     label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
@@ -226,58 +230,40 @@
       border-left: 3px solid var(--primary);
     }
 
-    /* CheckList */
+    /* ==================== CheckList 分类文件夹样式 ==================== */
     .progress-wrap { margin-bottom: 14px; }
     .progress-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; font-weight: 500; flex-wrap: wrap; gap: 6px; }
     .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex; }
     .prog-pass { background: var(--success); transition: width 0.3s; }
     .prog-fail { background: var(--danger); transition: width 0.3s; }
     .prog-block { background: var(--warning); transition: width 0.3s; }
-    table.check-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.check-table th, table.check-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    table.check-table th { background: #f8fafc; color: var(--muted); font-weight: 600; }
-    .status-select { padding: 5px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; border: 1px solid transparent; cursor: pointer; }
-    .st-pending { background: #f1f5f9; color: #475569; }
-    .st-pass { background: var(--success-bg); color: var(--success); }
-    .st-fail { background: var(--danger-bg); color: var(--danger); }
-    .st-block { background: var(--warning-bg); color: var(--warning); }
 
-    /* ==================== 全新 Diff 对比样式 ==================== */
-    .diff-input-head {
+    .check-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
-    .diff-input-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .check-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px; }
+    .check-filters input[type="text"] { max-width: 260px; padding: 6px 10px; font-size: 12px; }
+    .check-filters select { width: auto; padding: 6px 10px; font-size: 12px; }
+
+    .folder-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+      transition: box-shadow 0.15s;
     }
-    .line-count-pill {
-      font-size: 11px;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-weight: 500;
-    }
-    textarea.diff-textarea {
-      font-size: 12px;
-      background: #fcfdff;
-      border-color: #cbd5e1;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    textarea.diff-textarea.dragover {
-      border: 2px dashed var(--primary);
-      background: #eff6ff;
-    }
-    .diff-toolbar {
+    .folder-card:hover { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    .folder-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -285,197 +271,178 @@
       gap: 10px;
       padding: 10px 14px;
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-bottom: none;
-      border-radius: 10px 10px 0 0;
-    }
-    .diff-options {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-      color: #475569;
-    }
-    .diff-options label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
       user-select: none;
     }
-    .seg-group {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      overflow: hidden;
-      background: #fff;
-    }
-    .seg-btn {
-      padding: 4px 10px;
+    .folder-card.collapsed .folder-header { border-bottom: none; }
+    .folder-header:hover { background: #eff6ff; }
+    .folder-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .folder-chevron {
+      display: inline-block;
+      width: 14px;
       font-size: 12px;
-      font-weight: 500;
-      border: none;
-      background: transparent;
-      color: #475569;
-      cursor: pointer;
+      color: #64748b;
+      transition: transform 0.2s;
+      text-align: center;
     }
-    .seg-btn.active {
-      background: #0f172a;
-      color: #fff;
-    }
-    .diff-stats-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 8px 14px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-bottom: none;
-      font-size: 12px;
-    }
-    .stat-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .dbadge {
-      padding: 2px 8px;
+    .folder-card.collapsed .folder-chevron { transform: rotate(-90deg); }
+    .folder-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .f-pill {
+      font-size: 11px;
+      padding: 1px 7px;
       border-radius: 999px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
+    .f-pill-total { background: #e2e8f0; color: #334155; }
+    .f-pill-pass { background: var(--success-bg); color: var(--success); }
+    .f-pill-fail { background: var(--danger-bg); color: var(--danger); }
+    .f-pill-block { background: var(--warning-bg); color: var(--warning); }
+    .f-pill-pending { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+    .folder-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .folder-body { overflow-x: auto; }
+    .folder-card.collapsed .folder-body { display: none; }
+
+    table.check-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
+    table.check-table th, table.check-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.check-table tr:last-child td { border-bottom: none; }
+    table.check-table th { background: #fcfdff; color: var(--muted); font-weight: 600; font-size: 12px; }
+    .case-title { font-weight: 600; color: #0f172a; margin-bottom: 4px; line-height: 1.45; }
+    .case-steps {
+      font-size: 12px;
+      color: #475569;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+      background: #f8fafc;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border-left: 2px solid #cbd5e1;
+    }
+    .case-expected {
+      font-size: 12px;
+      color: #1e3a5f;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+      background: #f0fdf4;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border-left: 2px solid #86efac;
+    }
+    .case-empty-hint { font-size: 12px; color: #94a3b8; font-style: italic; }
+    .inline-ta {
+      width: 100%;
+      padding: 5px 8px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 44px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .inline-bug {
+      width: 100%;
+      padding: 5px 8px;
+      font-size: 12px;
+      margin-bottom: 5px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .status-select {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .st-pending { background: #f1f5f9; color: #475569; }
+    .st-pass { background: var(--success-bg); color: var(--success); }
+    .st-fail { background: var(--danger-bg); color: var(--danger); }
+    .st-block { background: var(--warning-bg); color: var(--warning); }
+    .folder-empty-tip { padding: 18px; text-align: center; font-size: 12px; color: #94a3b8; }
+
+    /* ==================== 全新 Diff 对比样式 ==================== */
+    .diff-input-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .diff-input-title { font-size: 12px; font-weight: 600; color: #334155; display: flex; align-items: center; gap: 6px; }
+    .line-count-pill { font-size: 11px; color: #64748b; background: #f1f5f9; padding: 1px 7px; border-radius: 999px; font-weight: 500; }
+    textarea.diff-textarea { font-size: 12px; font-family: var(--mono); background: #fcfdff; border-color: #cbd5e1; }
+    textarea.diff-textarea.dragover { border: 2px dashed var(--primary); background: #eff6ff; }
+    .diff-toolbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border); border-bottom: none; border-radius: 10px 10px 0 0;
+    }
+    .diff-options { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #475569; }
+    .diff-options label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+    .seg-group { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; background: #fff; }
+    .seg-btn { padding: 4px 10px; font-size: 12px; font-weight: 500; border: none; background: transparent; color: #475569; cursor: pointer; }
+    .seg-btn.active { background: #0f172a; color: #fff; }
+    .diff-stats-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 8px 14px; background: #fff; border: 1px solid var(--border); border-bottom: none; font-size: 12px;
+    }
+    .stat-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .dbadge { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .dbadge-hunk { background: #e0f2fe; color: #0369a1; }
     .dbadge-mod { background: #fef3c7; color: #b45309; }
     .dbadge-add { background: #dcfce7; color: #15803d; }
     .dbadge-del { background: #fee2e2; color: #b91c1c; }
     .hunk-nav { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; color: #475569; }
     .diff-viewport {
-      max-height: 580px;
-      overflow: auto;
-      border: 1px solid var(--border);
-      border-radius: 0 0 10px 10px;
-      background: #fff;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.65;
+      max-height: 580px; overflow: auto; border: 1px solid var(--border); border-radius: 0 0 10px 10px;
+      background: #fff; font-family: var(--mono); font-size: 12px; line-height: 1.65;
     }
-    table.diff-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-    table.diff-table td {
-      padding: 1px 8px;
-      vertical-align: top;
-      border: none;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
+    table.diff-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    table.diff-table td { padding: 1px 8px; vertical-align: top; border: none; white-space: pre-wrap; word-break: break-all; }
     table.diff-table col.col-ln { width: 48px; }
     table.diff-table col.col-tag { width: 22px; }
     table.diff-table col.col-code { width: calc(50% - 48px); }
     table.diff-table col.col-ucode { width: auto; }
-    .d-ln {
-      color: #64748b;
-      text-align: right;
-      user-select: none;
-      background: #f8fafc;
-      border-right: 1px solid #e2e8f0 !important;
-      padding-right: 8px !important;
-      font-variant-numeric: tabular-nums;
-    }
+    .d-ln { color: #64748b; text-align: right; user-select: none; background: #f8fafc; border-right: 1px solid #e2e8f0 !important; padding-right: 8px !important; font-variant-numeric: tabular-nums; }
     .d-ln-sep { border-left: 1px solid #cbd5e1 !important; }
-    .d-ln-del { background: #ffd7d5 !important; color: #82071e; }
-    .d-ln-add { background: #ccffd8 !important; color: #116329; }
-    .d-ln-mod-l { background: #ffd7d5 !important; color: #82071e; }
-    .d-ln-mod-r { background: #ccffd8 !important; color: #116329; }
+    .d-ln-del, .d-ln-mod-l { background: #ffd7d5 !important; color: #82071e; }
+    .d-ln-add, .d-ln-mod-r { background: #ccffd8 !important; color: #116329; }
     .d-code-same { background: #fff; color: #1e293b; }
     .d-code-del { background: #ffebe9; color: #5c161d; }
     .d-code-add { background: #e6ffec; color: #114b22; }
-    .d-code-empty {
-      background: repeating-linear-gradient(
-        -45deg,
-        #f8fafc,
-        #f8fafc 5px,
-        #f1f5f9 5px,
-        #f1f5f9 10px
-      );
-    }
+    .d-code-empty { background: repeating-linear-gradient(-45deg, #f8fafc, #f8fafc 5px, #f1f5f9 5px, #f1f5f9 10px); }
     .d-tag { text-align: center; user-select: none; font-weight: 700; padding: 1px 0 !important; }
     .d-tag-del { background: #ffebe9; color: #cf222e; }
     .d-tag-add { background: #e6ffec; color: #1a7f37; }
     .d-tag-same { background: #fff; color: #94a3b8; }
-    /* 行内字符级高亮 */
-    .cd-del {
-      background: #ff818266;
-      border-radius: 3px;
-      padding: 0 1px;
-      font-weight: 600;
-      box-shadow: inset 0 0 0 1px rgba(207, 34, 46, 0.25);
-    }
-    .cd-add {
-      background: #4ac26b66;
-      border-radius: 3px;
-      padding: 0 1px;
-      font-weight: 600;
-      box-shadow: inset 0 0 0 1px rgba(26, 127, 55, 0.28);
-    }
-    /* Hunk 分隔与区块名 */
+    .cd-del { background: #ff818266; border-radius: 3px; padding: 0 1px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(207, 34, 46, 0.25); }
+    .cd-add { background: #4ac26b66; border-radius: 3px; padding: 0 1px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(26, 127, 55, 0.28); }
     tr.d-hunk-row td {
-      background: #ddf4ff !important;
-      color: #0969da;
+      background: #ddf4ff !important; color: #0969da;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
-      font-size: 12px;
-      padding: 5px 12px !important;
-      border-top: 1px solid #b6e3ff !important;
-      border-bottom: 1px solid #b6e3ff !important;
+      font-size: 12px; padding: 5px 12px !important; border-top: 1px solid #b6e3ff !important; border-bottom: 1px solid #b6e3ff !important;
     }
-    .hunk-row-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .hunk-section-pill {
-      background: #fff;
-      color: #0550ae;
-      border: 1px solid #80ccff;
-      border-radius: 6px;
-      padding: 1px 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .expand-gap-btn {
-      background: #fff;
-      color: #0969da;
-      border: 1px solid #80ccff;
-      border-radius: 6px;
-      padding: 2px 9px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .hunk-row-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .hunk-section-pill { background: #fff; color: #0550ae; border: 1px solid #80ccff; border-radius: 6px; padding: 1px 8px; font-family: var(--mono); font-size: 11px; font-weight: 600; }
+    .expand-gap-btn { background: #fff; color: #0969da; border: 1px solid #80ccff; border-radius: 6px; padding: 2px 9px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .expand-gap-btn:hover { background: #0969da; color: #fff; }
     tr.hunk-focused td { box-shadow: inset 0 2px 0 #2563eb, inset 0 -2px 0 #2563eb; }
-    .diff-empty-state {
-      padding: 48px 20px;
-      text-align: center;
-      color: #64748b;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 13px;
-    }
+    .diff-empty-state { padding: 48px 20px; text-align: center; color: #64748b; font-family: sans-serif; font-size: 13px; }
 
-    /* 上下文弹窗 */
+    /* 通用弹窗（日志上下文 & 用例编辑弹窗） */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
       z-index: 3000;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 16px;
     }
     .modal-overlay.active { display: flex; }
     .modal-box {
@@ -490,34 +457,53 @@
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
+    .modal-box.light {
+      background: #fff;
+      color: var(--text);
+      max-width: 680px;
+      max-height: 92vh;
+    }
     .modal-head {
-      padding: 12px 16px;
+      padding: 14px 18px;
       background: #1e293b;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
     }
-    .modal-close { background: transparent; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; line-height: 1; }
-    .modal-close:hover { color: #fff; }
+    .modal-box.light .modal-head {
+      background: #f8fafc;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-close { background: transparent; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; line-height: 1; padding: 0 4px; }
+    .modal-close:hover { color: #ef4444; }
     .modal-body { overflow: auto; padding: 10px 0; font-family: var(--mono); font-size: 12px; line-height: 1.65; }
+    .modal-box.light .modal-body {
+      padding: 18px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .form-row { margin-bottom: 12px; }
+    .modal-foot {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .modal-hint { font-size: 11px; color: #64748b; }
 
     /* Toast */
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      color: #fff;
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s;
-      z-index: 9999;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #fff; padding: 8px 18px; border-radius: 8px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 9999;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     footer { text-align: center; padding: 16px; font-size: 12px; color: var(--muted); }
@@ -543,7 +529,7 @@
   <nav class="tabs">
     <button class="tab-btn active" data-tab="log">📋 日志分析器</button>
     <button class="tab-btn" data-tab="cmd">⌨️ 命令生成器</button>
-    <button class="tab-btn" data-tab="checklist">✅ CheckList 打卡</button>
+    <button class="tab-btn" data-tab="checklist">✅ CheckList 用例管理</button>
     <button class="tab-btn" data-tab="diff">🔍 配置 Diff 对比</button>
   </nav>
 
@@ -567,7 +553,7 @@
         </div>
 
         <div id="logPasteWrap" style="display:none; margin-bottom:14px;">
-          <textarea id="logPasteInput" spellcheck="false" rows="5" placeholder="粘贴日志内容后点击下方「开始分析」..."></textarea>
+          <textarea id="logPasteInput" class="mono-ta" spellcheck="false" rows="5" placeholder="粘贴日志内容后点击下方「开始分析」..."></textarea>
           <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="analyzePastedLog()">开始分析</button>
         </div>
 
@@ -592,22 +578,10 @@
         </div>
 
         <div class="grid-4" style="margin-bottom:14px;">
-          <div class="stat-card" id="card-all" onclick="setLogMode('all')">
-            <div class="lbl">总行数</div>
-            <div class="num" id="statTotal">0</div>
-          </div>
-          <div class="stat-card err active-stat" id="card-error" onclick="setLogMode('error')">
-            <div class="lbl">严重错误 (精准匹配)</div>
-            <div class="num" id="statErr">0</div>
-          </div>
-          <div class="stat-card warn" id="card-warn" onclick="setLogMode('warn')">
-            <div class="lbl">警告 / 超时</div>
-            <div class="num" id="statWarn">0</div>
-          </div>
-          <div class="stat-card" id="card-issues" onclick="setLogMode('issues')">
-            <div class="lbl">当前匹配行数</div>
-            <div class="num" id="statMatched">0</div>
-          </div>
+          <div class="stat-card" id="card-all" onclick="setLogMode('all')"><div class="lbl">总行数</div><div class="num" id="statTotal">0</div></div>
+          <div class="stat-card err active-stat" id="card-error" onclick="setLogMode('error')"><div class="lbl">严重错误 (精准匹配)</div><div class="num" id="statErr">0</div></div>
+          <div class="stat-card warn" id="card-warn" onclick="setLogMode('warn')"><div class="lbl">警告 / 超时</div><div class="num" id="statWarn">0</div></div>
+          <div class="stat-card" id="card-issues" onclick="setLogMode('issues')"><div class="lbl">当前匹配行数</div><div class="num" id="statMatched">0</div></div>
         </div>
 
         <div class="log-output" id="logOutput">
@@ -648,13 +622,14 @@
       </div>
     </section>
 
-    <!-- ==================== 3. CheckList 打卡 ==================== -->
+    <!-- ==================== 3. 升级版 CheckList 分类用例管理 ==================== -->
     <section class="panel" id="panel-checklist">
       <div class="card">
         <div class="card-title">
-          <span>服务器 SIT 测试 CheckList 打卡</span>
+          <span>服务器 SIT 测试用例管理 & 打卡（按分类文件夹折叠）</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" onclick="addCheckItem()">+ 新增测试项</button>
+            <button class="btn btn-outline btn-sm" onclick="createFolder()">📁 + 新建分类</button>
+            <button class="btn btn-primary btn-sm" onclick="openCaseModal(null, '')">+ 新增测试用例</button>
             <button class="btn btn-outline btn-sm" onclick="exportCheckCSV()">导出 CSV 报告</button>
             <button class="btn btn-outline btn-sm" onclick="exportCheckJSON()">备份 JSON</button>
             <button class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">导入 JSON</button>
@@ -664,17 +639,17 @@
         </div>
 
         <div class="helper-tip">
-          💡 <strong>使用场景：</strong>用于新机型/新固件版本的 SIT 测试进度追踪（自动保存在当前浏览器）。测完逐项勾选 Pass/Fail 并填 Bug 号，完成后点「导出 CSV 报告」即可直接贴进测试邮件或交接文档；换电脑或交给同事时用「备份/导入 JSON」。
+          💡 <strong>使用说明：</strong>点击分类标题栏可<strong>展开 / 折叠</strong>（如 BIOS、BMC 各自成组）。新增或编辑用例支持在「测试步骤」和「预期结果」中直接按 <strong>Enter 回车换行</strong>，方便编写多步用例；所有数据自动保存在当前浏览器，换电脑或交接请用「备份 / 导入 JSON」。
         </div>
 
         <div class="grid-3" style="margin-bottom:14px;">
           <div>
             <label class="field-label">机器 SN / 资产编号（导出报告时带上）</label>
-            <input type="text" id="metaSN" placeholder="如：SN20261225001" oninput="saveMeta()" />
+            <input type="text" id="metaSN" placeholder="如：SN20261228001" oninput="saveMeta()" />
           </div>
           <div>
             <label class="field-label">固件版本 / 测试轮次</label>
-            <input type="text" id="metaVer" placeholder="如：BIOS v1.2 / BMC v2.1" oninput="saveMeta()" />
+            <input type="text" id="metaVer" placeholder="如：BIOS v1.1 / BMC v3.2 / CPLD v4.4" oninput="saveMeta()" />
           </div>
           <div>
             <label class="field-label">测试人</label>
@@ -694,25 +669,30 @@
           </div>
         </div>
 
-        <div style="overflow-x:auto;">
-          <table class="check-table">
-            <thead>
-              <tr>
-                <th style="width:95px;">模块</th>
-                <th>测试项</th>
-                <th style="width:100px;">状态</th>
-                <th style="width:120px;">Bug 编号</th>
-                <th style="width:200px;">备注</th>
-                <th style="width:60px;">操作</th>
-              </tr>
-            </thead>
-            <tbody id="checkTableBody"></tbody>
-          </table>
+        <!-- 筛选与折叠控制栏 -->
+        <div class="check-toolbar">
+          <div class="check-filters">
+            <input type="text" id="checkSearch" placeholder="🔍 搜索标题 / 步骤 / 预期结果 / Bug..." oninput="renderCheckList()" />
+            <select id="checkStatusFilter" onchange="renderCheckList()">
+              <option value="all">全部状态</option>
+              <option value="pending">仅待测</option>
+              <option value="pass">仅 Pass</option>
+              <option value="fail">仅 Fail</option>
+              <option value="block">仅 Block</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="expandAllFolders()">全部展开</button>
+            <button class="btn btn-outline btn-sm" onclick="collapseAllFolders()">全部折叠</button>
+          </div>
         </div>
+
+        <!-- 分类文件夹容器 -->
+        <div id="checkFolderContainer"></div>
       </div>
     </section>
 
-    <!-- ==================== 4. 全新升级版 配置 Diff 对比 ==================== -->
+    <!-- ==================== 4. 配置 Diff 对比 ==================== -->
     <section class="panel" id="panel-diff">
       <div class="card">
         <div class="card-title">
@@ -745,7 +725,6 @@
           </div>
         </div>
 
-        <!-- 专业控制栏 -->
         <div class="diff-toolbar">
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <div class="seg-group">
@@ -765,11 +744,8 @@
           </div>
         </div>
 
-        <!-- 统计与跳转栏 -->
         <div class="diff-stats-bar">
-          <div class="stat-badges" id="diffStats">
-            <span style="color:var(--muted);">等待对比...</span>
-          </div>
+          <div class="stat-badges" id="diffStats"><span style="color:var(--muted);">等待对比...</span></div>
           <div class="hunk-nav">
             <button class="btn btn-outline btn-sm" id="prevHunkBtn" onclick="jumpHunk(-1)" disabled>↑ 上一处</button>
             <span id="hunkIndicator">0 / 0</span>
@@ -777,13 +753,74 @@
           </div>
         </div>
 
-        <!-- 结果展示区 -->
         <div class="diff-viewport" id="diffViewport">
           <div class="diff-empty-state">在上方粘贴文本或拖入左右两个文件后，点击「开始对比」</div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- 新增 / 编辑测试用例弹窗（支持多行回车） -->
+  <div class="modal-overlay" id="caseModal" onclick="if(event.target.id==='caseModal') closeCaseModal()">
+    <div class="modal-box light">
+      <div class="modal-head">
+        <span id="caseModalTitle">新增测试用例</span>
+        <button class="modal-close" onclick="closeCaseModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2 form-row">
+          <div>
+            <label class="field-label">所属分类文件夹（可下拉选或直接输入新建）</label>
+            <input type="text" id="caseModule" list="folderDatalist" placeholder="如：BIOS / BMC / 存储 / 网络" />
+            <datalist id="folderDatalist"></datalist>
+          </div>
+          <div>
+            <label class="field-label">当前测试状态</label>
+            <select id="caseStatus">
+              <option value="pending">待测</option>
+              <option value="pass">Pass（通过）</option>
+              <option value="fail">Fail（失败）</option>
+              <option value="block">Block（阻塞）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">测试用例标题（必填）</label>
+          <input type="text" id="caseTitle" placeholder="如：核对 BIOS 版本与 CPU 参数" />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">测试步骤 / 描述（按 Enter 正常换行）</label>
+          <textarea id="caseSteps" rows="4" placeholder="1. dmidecode -t bios 查看 BIOS 版本&#10;2. dmidecode -t processor 对比 CPU 参数&#10;3. 确认与 Release Note 一致"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">预期结果（按 Enter 正常换行）</label>
+          <textarea id="caseExpected" rows="3" placeholder="1. BIOS 版本号、构建日期一致&#10;2. CPU 型号、核心数、主频识别准确无误"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Bug 编号（选填）</label>
+            <input type="text" id="caseBug" placeholder="如：bug-001" />
+          </div>
+          <div>
+            <label class="field-label">备注（选填，按 Enter 换行）</label>
+            <textarea id="caseNote" rows="2" placeholder="实测现象、环境说明或复现条件..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="modal-hint">文本框内 Enter 换行 · Ctrl+Enter 快速保存 · Esc 取消</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="closeCaseModal()">取消</button>
+          <button class="btn btn-success btn-sm" id="saveAndNextBtn" onclick="saveCaseFromModal(true)">保存并继续添加</button>
+          <button class="btn btn-primary btn-sm" onclick="saveCaseFromModal(false)">保存用例</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 日志上下文弹窗 -->
   <div class="modal-overlay" id="ctxModal" onclick="if(event.target.id==='ctxModal') closeCtxModal()">
@@ -808,7 +845,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
+      return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
@@ -904,11 +941,8 @@
           safe = safe.replace(new RegExp(`(${escK})`, 'ig'), '<mark class="hl-kw">$1</mark>');
         });
       }
-      if (level === 'err') {
-        safe = safe.replace(new RegExp(ERR_RE.source, 'ig'), '<mark class="hl-err">$&</mark>');
-      } else if (level === 'warn') {
-        safe = safe.replace(new RegExp(WARN_RE.source, 'ig'), '<mark class="hl-warn">$&</mark>');
-      }
+      if (level === 'err') safe = safe.replace(new RegExp(ERR_RE.source, 'ig'), '<mark class="hl-err">$&</mark>');
+      else if (level === 'warn') safe = safe.replace(new RegExp(WARN_RE.source, 'ig'), '<mark class="hl-warn">$&</mark>');
       return safe;
     }
 
@@ -976,7 +1010,6 @@
     }
 
     function closeCtxModal() { document.getElementById('ctxModal').classList.remove('active'); }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCtxModal(); });
 
     function exportLogCSV() {
       if (!currentFilteredLogs.length) return showToast('没有可导出的匹配日志');
@@ -1114,27 +1147,172 @@
         .then(() => showToast('命令已复制到剪贴板'));
     }
 
-    // ==================== 3. CheckList 打卡 ====================
-    const CHECK_STORAGE_KEY = 'server_sit_checklist_v2';
+    // ==================== 3. CheckList 分类用例管理 ====================
+    const CHECK_STORAGE_KEY_V3 = 'server_sit_checklist_v3';
+    const CHECK_OLD_KEY_V2 = 'server_sit_checklist_v2';
+    const CHECK_FOLDERS_KEY = 'server_sit_folders_v3';
+    const CHECK_COLLAPSE_KEY = 'server_sit_collapsed_v3';
     const META_STORAGE_KEY = 'server_sit_meta_v1';
+
+    const DEFAULT_FOLDERS = ['BIOS', 'BMC', 'CPU/内存', '存储', '网络', '电源/散热', '稳定性'];
     const DEFAULT_CHECKLIST = [
-      { id: 1, module: 'BIOS/BMC', title: '核对 BIOS / BMC / CPLD 固件版本与发布说明一致', status: 'pending', bug: '', note: '' },
-      { id: 2, module: 'BIOS/BMC', title: 'BMC Web / IPMI / Redfish / SOL 远程管理连接正常', status: 'pending', bug: '', note: '' },
-      { id: 3, module: 'CPU/内存', title: 'dmidecode 核对 CPU 型号核心数、内存容量与频率正确', status: 'pending', bug: '', note: '' },
-      { id: 4, module: 'CPU/内存', title: 'stress-ng 满载压测无宕机、无 MCE / ECC 报错', status: 'pending', bug: '', note: '' },
-      { id: 5, module: '存储', title: '所有硬盘/NVMe 在位识别正常，smartctl 无告警', status: 'pending', bug: '', note: '' },
-      { id: 6, module: '存储', title: 'fio 读写压测性能达标且无掉盘、无 I/O error', status: 'pending', bug: '', note: '' },
-      { id: 7, module: '网络', title: '网口 Link 速率协商正常，iperf3 吞吐达标无丢包', status: 'pending', bug: '', note: '' },
-      { id: 8, module: '电源/散热', title: '双电源冗余拔插测试及风扇调速策略正常', status: 'pending', bug: '', note: '' },
-      { id: 9, module: '稳定性', title: 'OS/BMC AC/DC 重启循环测试后无新增 SEL 异常', status: 'pending', bug: '', note: '' }
+      {
+        id: 1, module: 'BIOS',
+        title: '核对 BIOS 版本与基础固件信息',
+        steps: '1. 进入 OS 执行 dmidecode -t bios\n2. 对比 Release Note 中的 BIOS 版本号及编译日期',
+        expected: 'BIOS Vendor、Version、Release Date 与发布说明完全一致，无乱码或缺失',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 2, module: 'BIOS',
+        title: 'BIOS Setup 关键选项与启动顺序验证',
+        steps: '1. 重启按热键进入 BIOS Setup\n2. 检查 Boot Mode、VT-x/SVM、SR-IOV、超线程等默认策略\n3. 修改配置保存重启并确认生效',
+        expected: '菜单显示正常，参数可正常保存并生效，重启后不恢复异常值',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 3, module: 'BMC',
+        title: 'BMC / CPLD 固件版本核对',
+        steps: '1. 登录 BMC Web 或执行 ipmitool mc info\n2. 核对 BMC、CPLD、VR 等固件版本',
+        expected: '各项固件版本号与发布包一致，无异常告警状态',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 4, module: 'BMC',
+        title: 'BMC Web / IPMI / Redfish / SOL 远程管理',
+        steps: '1. 浏览器登录 BMC Web 管理界面\n2. 测试 ipmitool lanplus 传感器读取与开关机指令\n3. 执行 sol activate 测试串口重定向',
+        expected: 'Web、IPMI、Redfish 接口响应正常，SOL 可稳定进入 OS 控制台并正常 ~. 退出',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 5, module: 'CPU/内存',
+        title: 'dmidecode 核对 CPU 与内存规格',
+        steps: '1. 执行 dmidecode -t processor 查看型号、核心与线程数\n2. 执行 dmidecode -t memory 与 free -h 查看容量、条数与频率',
+        expected: 'CPU 型号/核心数、内存总容量、插槽分布与标称配置完全一致',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 6, module: 'CPU/内存',
+        title: 'stress-ng 满载压测稳定性检查',
+        steps: '1. 运行 stress-ng 对 CPU 与内存持续满载压测\n2. 监控系统温度、dmesg 及 BMC SEL 日志',
+        expected: '压测期间无宕机、重启或 hang 死，无新增 MCE / uncorrectable ECC 报错',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 7, module: '存储',
+        title: '硬盘/NVMe 在位识别与 SMART 健康检查',
+        steps: '1. 执行 lsblk 与 nvme list 核对盘符及容量\n2. 执行 smartctl -a 检查每块盘健康状态',
+        expected: '所有测试盘均正常识别，SMART 状态为 PASSED，无介质错误或高温告警',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 8, module: '存储',
+        title: 'fio 读写压测性能与稳定性',
+        steps: '1. 确认目标为测试盘后运行 fio 随机/顺序读写测试\n2. 观察 IOPS/带宽并检查 dmesg',
+        expected: '性能达到规格基线，过程中无掉盘、无 I/O error 或超时重置',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 9, module: '网络',
+        title: '网口 Link 速率与 iperf3 吞吐测试',
+        steps: '1. ethtool 查看各网口 Link Status 与协商速率\n2. 对端启 iperf3 -s，本端跑并发压测',
+        expected: 'Link 速率符合网卡规格，吞吐稳定无明显丢包或误码增长',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 10, module: '电源/散热',
+        title: '双电源冗余拔插与风扇调速策略',
+        steps: '1. 满载/空闲下观察风扇转速与关键传感器温度\n2. 单路拔插 PSU 验证冗余切换及告警上报',
+        expected: '单电源供电整机不宕机，BMC 正确记录电源告警与恢复事件，温度在安全范围内',
+        status: 'pending', bug: '', note: ''
+      },
+      {
+        id: 11, module: '稳定性',
+        title: 'AC / DC 重启循环测试',
+        steps: '1. 配置多轮 OS Reboot / IPMI Power Cycle / AC 上下电循环\n2. 完成后检查开机时间、设备列表与 SEL 日志',
+        expected: '每轮均可正常进系统，无掉卡/掉盘/丢网口，无新增异常 Critical SEL',
+        status: 'pending', bug: '', note: ''
+      }
     ];
 
     let checklistData = [];
-    try {
-      const saved = localStorage.getItem(CHECK_STORAGE_KEY);
-      checklistData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
-    } catch (_) {
-      checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+    let customFolders = [];
+    let collapsedFolders = new Set();
+    let editingCaseId = null;
+
+    function initCheckData() {
+      // 读取折叠状态
+      try {
+        const cf = JSON.parse(localStorage.getItem(CHECK_COLLAPSE_KEY) || '[]');
+        if (Array.isArray(cf)) collapsedFolders = new Set(cf);
+      } catch (_) {}
+
+      // 读取 v3，若无则自动迁移 v2 保护用户已有测试记录
+      try {
+        const v3 = localStorage.getItem(CHECK_STORAGE_KEY_V3);
+        if (v3) {
+          checklistData = JSON.parse(v3);
+        } else {
+          const v2 = localStorage.getItem(CHECK_OLD_KEY_V2);
+          if (v2) {
+            const oldArr = JSON.parse(v2);
+            if (Array.isArray(oldArr) && oldArr.length > 0) {
+              checklistData = oldArr.map((it, idx) => ({
+                id: it.id || (Date.now() + idx),
+                module: it.module || '未分类',
+                title: it.title || '',
+                steps: it.steps || '',
+                expected: it.expected || '',
+                status: it.status || 'pending',
+                bug: it.bug || '',
+                note: it.note || ''
+              }));
+              localStorage.setItem(CHECK_STORAGE_KEY_V3, JSON.stringify(checklistData));
+            } else {
+              checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+            }
+          } else {
+            checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+          }
+        }
+      } catch (_) {
+        checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+      }
+
+      // 读取文件夹列表
+      try {
+        const fSaved = localStorage.getItem(CHECK_FOLDERS_KEY);
+        if (fSaved) {
+          customFolders = JSON.parse(fSaved);
+        } else {
+          const set = new Set([...DEFAULT_FOLDERS]);
+          checklistData.forEach(i => { if (i.module) set.add(i.module); });
+          customFolders = Array.from(set);
+          localStorage.setItem(CHECK_FOLDERS_KEY, JSON.stringify(customFolders));
+        }
+      } catch (_) {
+        customFolders = [...DEFAULT_FOLDERS];
+      }
+    }
+
+    function saveCheckData() {
+      localStorage.setItem(CHECK_STORAGE_KEY_V3, JSON.stringify(checklistData));
+      localStorage.setItem(CHECK_FOLDERS_KEY, JSON.stringify(customFolders));
+      localStorage.setItem(CHECK_COLLAPSE_KEY, JSON.stringify(Array.from(collapsedFolders)));
+    }
+
+    function getAllFolders() {
+      const seen = new Set();
+      const result = [];
+      customFolders.forEach(f => {
+        const name = String(f || '').trim();
+        if (name && !seen.has(name)) { seen.add(name); result.push(name); }
+      });
+      checklistData.forEach(i => {
+        const name = String(i.module || '未分类').trim() || '未分类';
+        if (!seen.has(name)) { seen.add(name); result.push(name); }
+      });
+      return result;
     }
 
     function loadMeta() {
@@ -1154,68 +1332,329 @@
       }));
     }
 
-    function saveCheckList() { localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checklistData)); }
-
-    function renderCheckList() {
-      const tbody = document.getElementById('checkTableBody');
-      const statusClass = { pending: 'st-pending', pass: 'st-pass', fail: 'st-fail', block: 'st-block' };
-
-      tbody.innerHTML = checklistData.map((item, idx) => `
-        <tr>
-          <td><strong>${escapeHtml(item.module)}</strong></td>
-          <td>${escapeHtml(item.title)}</td>
-          <td>
-            <select class="status-select ${statusClass[item.status] || 'st-pending'}" onchange="updateCheckField(${idx}, 'status', this.value)">
-              <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>待测</option>
-              <option value="pass" ${item.status === 'pass' ? 'selected' : ''}>Pass</option>
-              <option value="fail" ${item.status === 'fail' ? 'selected' : ''}>Fail</option>
-              <option value="block" ${item.status === 'block' ? 'selected' : ''}>Block</option>
-            </select>
-          </td>
-          <td><input type="text" value="${escapeHtml(item.bug)}" placeholder="如 BUG-102" onchange="updateCheckField(${idx}, 'bug', this.value)" /></td>
-          <td><input type="text" value="${escapeHtml(item.note)}" placeholder="备注..." onchange="updateCheckField(${idx}, 'note', this.value)" /></td>
-          <td><button class="btn btn-danger btn-sm" onclick="removeCheckItem(${idx})">删</button></td>
-        </tr>
-      `).join('');
-
-      const total = checklistData.length || 1;
+    function updateGlobalProgress() {
+      const total = checklistData.length;
+      const denom = total || 1;
       const pass = checklistData.filter(i => i.status === 'pass').length;
       const fail = checklistData.filter(i => i.status === 'fail').length;
       const block = checklistData.filter(i => i.status === 'block').length;
       const done = pass + fail + block;
 
-      document.getElementById('progPass').style.width = (pass / total * 100) + '%';
-      document.getElementById('progFail').style.width = (fail / total * 100) + '%';
-      document.getElementById('progBlock').style.width = (block / total * 100) + '%';
-      document.getElementById('checkSummary').textContent = `总计 ${checklistData.length} 项 | 已完成 ${done} (Pass: ${pass}, Fail: ${fail}, Block: ${block})`;
-      document.getElementById('checkRate').textContent = `通过率：${(pass / total * 100).toFixed(1)}%`;
+      document.getElementById('progPass').style.width = (pass / denom * 100) + '%';
+      document.getElementById('progFail').style.width = (fail / denom * 100) + '%';
+      document.getElementById('progBlock').style.width = (block / denom * 100) + '%';
+      document.getElementById('checkSummary').textContent = `总计 ${total} 项 | 已完成 ${done} (Pass: ${pass}, Fail: ${fail}, Block: ${block})`;
+      document.getElementById('checkRate').textContent = `通过率：${total ? (pass / total * 100).toFixed(1) : '0.0'}%`;
     }
 
-    function updateCheckField(idx, field, val) { checklistData[idx][field] = val; saveCheckList(); renderCheckList(); }
+    function renderCheckList() {
+      const folders = getAllFolders();
+      const kw = (document.getElementById('checkSearch').value || '').trim().toLowerCase();
+      const stFilter = document.getElementById('checkStatusFilter').value;
+      const isFiltering = kw.length > 0 || stFilter !== 'all';
 
-    function addCheckItem() {
-      const module = prompt('所属模块（如 BIOS、存储、网络）：', '常规');
-      if (!module) return;
-      const title = prompt('测试项描述：');
-      if (!title) return;
-      checklistData.push({ id: Date.now(), module: module.trim(), title: title.trim(), status: 'pending', bug: '', note: '' });
-      saveCheckList();
+      // 同步弹窗里的分类下拉提示
+      document.getElementById('folderDatalist').innerHTML = folders.map(f => `<option value="${escapeHtml(f)}"></option>`).join('');
+
+      updateGlobalProgress();
+
+      const statusClass = { pending: 'st-pending', pass: 'st-pass', fail: 'st-fail', block: 'st-block' };
+      const container = document.getElementById('checkFolderContainer');
+
+      if (!folders.length) {
+        container.innerHTML = '<div class="folder-empty-tip" style="border:1px dashed var(--border);border-radius:10px;">暂无分类文件夹，点击上方「📁 + 新建分类」开始</div>';
+        return;
+      }
+
+      const cardsHtml = [];
+      folders.forEach((folder, fIdx) => {
+        const allInFolder = checklistData.filter(i => (String(i.module || '未分类').trim() || '未分类') === folder);
+        const filteredInFolder = allInFolder.filter(item => {
+          if (stFilter !== 'all' && item.status !== stFilter) return false;
+          if (kw) {
+            const hay = `${item.module}\n${item.title}\n${item.steps || ''}\n${item.expected || ''}\n${item.bug || ''}\n${item.note || ''}`.toLowerCase();
+            return hay.includes(kw);
+          }
+          return true;
+        });
+
+        // 筛选模式下隐藏没有匹配项的目录
+        if (isFiltering && filteredInFolder.length === 0) return;
+
+        const pCount = allInFolder.filter(i => i.status === 'pass').length;
+        const fCount = allInFolder.filter(i => i.status === 'fail').length;
+        const bCount = allInFolder.filter(i => i.status === 'block').length;
+        const wCount = allInFolder.length - pCount - fCount - bCount;
+        const isCollapsed = !isFiltering && collapsedFolders.has(folder);
+
+        const rowsHtml = filteredInFolder.length === 0
+          ? `<div class="folder-empty-tip">该分类下暂无测试用例，点击右上角「+ 加用例」添加</div>`
+          : `<table class="check-table">
+              <thead>
+                <tr>
+                  <th style="width:31%;">测试用例 / 测试步骤</th>
+                  <th style="width:24%;">预期结果</th>
+                  <th style="width:94px;">状态</th>
+                  <th style="width:23%;">Bug 编号 & 备注（回车换行）</th>
+                  <th style="width:92px;">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredInFolder.map(item => `
+                  <tr>
+                    <td>
+                      <div class="case-title">${escapeHtml(item.title)}</div>
+                      ${item.steps ? `<div class="case-steps">${escapeHtml(item.steps)}</div>` : `<div class="case-empty-hint">（未填写步骤，点右侧「编辑」补充）</div>`}
+                    </td>
+                    <td>
+                      ${item.expected ? `<div class="case-expected">${escapeHtml(item.expected)}</div>` : `<div class="case-empty-hint">（未填写预期结果）</div>`}
+                    </td>
+                    <td>
+                      <select class="status-select ${statusClass[item.status] || 'st-pending'}" onchange="updateCheckStatus(${item.id}, this.value)">
+                        <option value="pending" ${item.status === 'pending' ? 'selected' : ''}>待测</option>
+                        <option value="pass" ${item.status === 'pass' ? 'selected' : ''}>Pass</option>
+                        <option value="fail" ${item.status === 'fail' ? 'selected' : ''}>Fail</option>
+                        <option value="block" ${item.status === 'block' ? 'selected' : ''}>Block</option>
+                      </select>
+                    </td>
+                    <td>
+                      <input type="text" class="inline-bug" value="${escapeHtml(item.bug)}" placeholder="Bug 编号（如 bug-001）" oninput="updateCheckTextSilent(${item.id}, 'bug', this.value)" />
+                      <textarea class="inline-ta" placeholder="实测备注（支持回车换行）..." oninput="updateCheckTextSilent(${item.id}, 'note', this.value)">${escapeHtml(item.note)}</textarea>
+                    </td>
+                    <td>
+                      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-xs" onclick="openCaseModal(${item.id}, '')">编辑</button>
+                        <button class="btn btn-danger btn-xs" onclick="deleteCaseById(${item.id})">删</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>`;
+
+        cardsHtml.push(`
+          <div class="folder-card${isCollapsed ? ' collapsed' : ''}" data-folder-idx="${fIdx}">
+            <div class="folder-header" data-folder="${escapeHtml(folder)}" onclick="toggleFolder(this.dataset.folder, event)">
+              <div class="folder-left">
+                <span class="folder-chevron">▼</span>
+                <span class="folder-name">📁 ${escapeHtml(folder)}</span>
+                <span class="f-pill f-pill-total">${allInFolder.length} 项</span>
+                ${pCount ? `<span class="f-pill f-pill-pass">Pass ${pCount}</span>` : ''}
+                ${fCount ? `<span class="f-pill f-pill-fail">Fail ${fCount}</span>` : ''}
+                ${bCount ? `<span class="f-pill f-pill-block">Block ${bCount}</span>` : ''}
+                ${wCount ? `<span class="f-pill f-pill-pending">待测 ${wCount}</span>` : ''}
+              </div>
+              <div class="folder-actions">
+                <button class="btn btn-outline btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); openCaseModal(null, this.dataset.folder)">+ 加用例</button>
+                <button class="btn btn-outline btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); renameFolder(this.dataset.folder)">改名</button>
+                <button class="btn btn-danger btn-xs" data-folder="${escapeHtml(folder)}" onclick="event.stopPropagation(); deleteFolder(this.dataset.folder)">删目录</button>
+              </div>
+            </div>
+            <div class="folder-body">${rowsHtml}</div>
+          </div>
+        `);
+      });
+
+      container.innerHTML = cardsHtml.length > 0
+        ? cardsHtml.join('')
+        : '<div class="folder-empty-tip" style="border:1px dashed var(--border);border-radius:10px;">没有匹配当前筛选条件的测试用例</div>';
+    }
+
+    function toggleFolder(folderName, event) {
+      if (event && event.target.closest('button')) return;
+      if (collapsedFolders.has(folderName)) collapsedFolders.delete(folderName);
+      else collapsedFolders.add(folderName);
+      saveCheckData();
       renderCheckList();
     }
 
-    function removeCheckItem(idx) {
-      if (!confirm('确定删除该测试项吗？')) return;
-      checklistData.splice(idx, 1);
-      saveCheckList();
+    function expandAllFolders() {
+      collapsedFolders.clear();
+      saveCheckData();
       renderCheckList();
+    }
+
+    function collapseAllFolders() {
+      getAllFolders().forEach(f => collapsedFolders.add(f));
+      saveCheckData();
+      renderCheckList();
+    }
+
+    function createFolder() {
+      const name = prompt('请输入新分类文件夹名称（如：BIOS、BMC、PCIe、NVMe）：');
+      if (!name) return;
+      const trimmed = name.trim();
+      if (!trimmed) return;
+      if (!getAllFolders().includes(trimmed)) {
+        customFolders.push(trimmed);
+      }
+      collapsedFolders.delete(trimmed);
+      saveCheckData();
+      renderCheckList();
+      showToast(`已创建分类：${trimmed}`);
+    }
+
+    function renameFolder(oldName) {
+      const newName = prompt(`将分类「${oldName}」重命名为：`, oldName);
+      if (!newName) return;
+      const trimmed = newName.trim();
+      if (!trimmed || trimmed === oldName) return;
+      customFolders = customFolders.map(f => f === oldName ? trimmed : f);
+      if (!customFolders.includes(trimmed)) customFolders.push(trimmed);
+      checklistData.forEach(i => { if ((i.module || '未分类') === oldName) i.module = trimmed; });
+      if (collapsedFolders.has(oldName)) {
+        collapsedFolders.delete(oldName);
+        collapsedFolders.add(trimmed);
+      }
+      saveCheckData();
+      renderCheckList();
+      showToast(`已重命名为：${trimmed}`);
+    }
+
+    function deleteFolder(folderName) {
+      const count = checklistData.filter(i => (i.module || '未分类') === folderName).length;
+      const msg = count > 0
+        ? `分类「${folderName}」内有 ${count} 条用例，确定连同用例一起删除吗？`
+        : `确定删除空分类「${folderName}」吗？`;
+      if (!confirm(msg)) return;
+      customFolders = customFolders.filter(f => f !== folderName);
+      checklistData = checklistData.filter(i => (i.module || '未分类') !== folderName);
+      collapsedFolders.delete(folderName);
+      saveCheckData();
+      renderCheckList();
+      showToast(`已删除分类：${folderName}`);
+    }
+
+    // 用例新增 / 编辑弹窗
+    function openCaseModal(caseId, defaultFolder) {
+      const modal = document.getElementById('caseModal');
+      const saveNextBtn = document.getElementById('saveAndNextBtn');
+      if (caseId !== null) {
+        const item = checklistData.find(i => i.id === caseId);
+        if (!item) return;
+        editingCaseId = caseId;
+        document.getElementById('caseModalTitle').textContent = '编辑测试用例';
+        document.getElementById('caseModule').value = item.module || '未分类';
+        document.getElementById('caseTitle').value = item.title || '';
+        document.getElementById('caseSteps').value = item.steps || '';
+        document.getElementById('caseExpected').value = item.expected || '';
+        document.getElementById('caseStatus').value = item.status || 'pending';
+        document.getElementById('caseBug').value = item.bug || '';
+        document.getElementById('caseNote').value = item.note || '';
+        saveNextBtn.style.display = 'none';
+      } else {
+        editingCaseId = null;
+        document.getElementById('caseModalTitle').textContent = defaultFolder ? `新增测试用例 → ${defaultFolder}` : '新增测试用例';
+        const fallbackFolder = defaultFolder || getAllFolders()[0] || 'BIOS';
+        document.getElementById('caseModule').value = fallbackFolder;
+        document.getElementById('caseTitle').value = '';
+        document.getElementById('caseSteps').value = '';
+        document.getElementById('caseExpected').value = '';
+        document.getElementById('caseStatus').value = 'pending';
+        document.getElementById('caseBug').value = '';
+        document.getElementById('caseNote').value = '';
+        saveNextBtn.style.display = 'inline-flex';
+      }
+      modal.classList.add('active');
+      setTimeout(() => document.getElementById('caseTitle').focus(), 50);
+    }
+
+    function closeCaseModal() {
+      document.getElementById('caseModal').classList.remove('active');
+      editingCaseId = null;
+    }
+
+    function saveCaseFromModal(keepOpen) {
+      const moduleName = (document.getElementById('caseModule').value || '').trim() || '未分类';
+      const title = (document.getElementById('caseTitle').value || '').trim();
+      if (!title) {
+        showToast('请填写测试用例标题');
+        document.getElementById('caseTitle').focus();
+        return;
+      }
+      const payload = {
+        module: moduleName,
+        title,
+        steps: document.getElementById('caseSteps').value,
+        expected: document.getElementById('caseExpected').value,
+        status: document.getElementById('caseStatus').value,
+        bug: document.getElementById('caseBug').value.trim(),
+        note: document.getElementById('caseNote').value
+      };
+
+      if (!customFolders.includes(moduleName)) customFolders.push(moduleName);
+      collapsedFolders.delete(moduleName); // 新增/修改后自动展开所在目录
+
+      if (editingCaseId !== null) {
+        const idx = checklistData.findIndex(i => i.id === editingCaseId);
+        if (idx !== -1) checklistData[idx] = { ...checklistData[idx], ...payload };
+        showToast('用例已更新');
+      } else {
+        checklistData.push({ id: Date.now() + Math.floor(Math.random() * 1000), ...payload });
+        showToast(`已添加到「${moduleName}」`);
+      }
+
+      saveCheckData();
+      renderCheckList();
+
+      if (keepOpen) {
+        editingCaseId = null;
+        document.getElementById('caseTitle').value = '';
+        document.getElementById('caseSteps').value = '';
+        document.getElementById('caseExpected').value = '';
+        document.getElementById('caseStatus').value = 'pending';
+        document.getElementById('caseBug').value = '';
+        document.getElementById('caseNote').value = '';
+        document.getElementById('caseTitle').focus();
+      } else {
+        closeCaseModal();
+      }
+    }
+
+    // 弹窗内支持 Ctrl+Enter / Cmd+Enter 快速保存（普通 Enter 保持正常换行）
+    document.getElementById('caseModal').addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        saveCaseFromModal(false);
+      }
+    });
+
+    function updateCheckStatus(id, val) {
+      const item = checklistData.find(i => i.id === id);
+      if (!item) return;
+      item.status = val;
+      saveCheckData();
+      renderCheckList();
+    }
+
+    // 行内文本实时保存不重绘 DOM，避免输入失焦
+    function updateCheckTextSilent(id, field, val) {
+      const item = checklistData.find(i => i.id === id);
+      if (!item) return;
+      item[field] = val;
+      saveCheckData();
+    }
+
+    function deleteCaseById(id) {
+      if (!confirm('确定删除这条测试用例吗？')) return;
+      checklistData = checklistData.filter(i => i.id !== id);
+      saveCheckData();
+      renderCheckList();
+      showToast('已删除');
     }
 
     function resetCheckList() {
-      if (!confirm('确定重置为默认 SIT 模板吗？（当前记录会被覆盖）')) return;
+      if (!confirm('确定重置为默认 SIT 分类模板（BIOS / BMC / CPU 等）吗？当前记录会被覆盖，建议先备份 JSON。')) return;
       checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
-      saveCheckList();
+      customFolders = [...DEFAULT_FOLDERS];
+      collapsedFolders.clear();
+      saveCheckData();
       renderCheckList();
       showToast('已重置为默认模板');
+    }
+
+    function csvCell(v) {
+      return `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
     }
 
     function exportCheckCSV() {
@@ -1223,12 +1662,20 @@
       const ver = document.getElementById('metaVer').value.trim() || '-';
       const tester = document.getElementById('metaTester').value.trim() || '-';
       const rows = [
-        `机器SN,"${sn.replace(/"/g, '""')}",固件版本,"${ver.replace(/"/g, '""')}",测试人,"${tester.replace(/"/g, '""')}"`,
+        `机器SN,${csvCell(sn)},固件版本,${csvCell(ver)},测试人,${csvCell(tester)}`,
         '',
-        '模块,测试项,状态,Bug编号,备注'
+        '分类文件夹,测试用例,测试步骤,预期结果,状态,Bug编号,备注'
       ];
       checklistData.forEach(i => {
-        rows.push(`"${i.module.replace(/"/g, '""')}","${i.title.replace(/"/g, '""')}",${i.status},"${i.bug.replace(/"/g, '""')}","${i.note.replace(/"/g, '""')}"`);
+        rows.push([
+          csvCell(i.module || '未分类'),
+          csvCell(i.title),
+          csvCell(i.steps),
+          csvCell(i.expected),
+          i.status,
+          csvCell(i.bug),
+          csvCell(i.note)
+        ].join(','));
       });
       downloadText(`sit_report_${sn === '-' ? 'export' : sn}.csv`, rows.join('\n'));
       showToast('CSV 报告已导出');
@@ -1236,11 +1683,13 @@
 
     function exportCheckJSON() {
       downloadText('sit_checklist_backup.json', JSON.stringify({
+        version: 3,
         meta: {
           sn: document.getElementById('metaSN').value.trim(),
           ver: document.getElementById('metaVer').value.trim(),
           tester: document.getElementById('metaTester').value.trim()
         },
+        folders: getAllFolders(),
         items: checklistData
       }, null, 2), 'application/json');
       showToast('JSON 备份已下载');
@@ -1252,17 +1701,31 @@
       reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed)) checklistData = parsed;
-          else if (parsed && Array.isArray(parsed.items)) {
-            checklistData = parsed.items;
-            if (parsed.meta) {
-              document.getElementById('metaSN').value = parsed.meta.sn || '';
-              document.getElementById('metaVer').value = parsed.meta.ver || '';
-              document.getElementById('metaTester').value = parsed.meta.tester || '';
-              saveMeta();
-            }
-          } else throw new Error('格式不正确');
-          saveCheckList();
+          const rawItems = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+          if (!rawItems) throw new Error('JSON 格式不正确');
+          checklistData = rawItems.map((it, idx) => ({
+            id: it.id || (Date.now() + idx),
+            module: it.module || '未分类',
+            title: it.title || '',
+            steps: it.steps || '',
+            expected: it.expected || '',
+            status: it.status || 'pending',
+            bug: it.bug || '',
+            note: it.note || ''
+          }));
+          if (parsed && Array.isArray(parsed.folders)) {
+            customFolders = parsed.folders;
+          } else {
+            customFolders = Array.from(new Set(checklistData.map(i => i.module)));
+          }
+          if (parsed && parsed.meta) {
+            document.getElementById('metaSN').value = parsed.meta.sn || '';
+            document.getElementById('metaVer').value = parsed.meta.ver || '';
+            document.getElementById('metaTester').value = parsed.meta.tester || '';
+            saveMeta();
+          }
+          collapsedFolders.clear();
+          saveCheckData();
           renderCheckList();
           showToast('备份已导入');
         } catch (err) { alert('导入失败：' + err.message); }
@@ -1270,7 +1733,15 @@
       reader.readAsText(file);
     }
 
-    // ==================== 4. 全新升级版 Diff 对比引擎 ====================
+    // 全局 Esc 关闭弹窗
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeCtxModal();
+        closeCaseModal();
+      }
+    });
+
+    // ==================== 4. 配置 Diff 对比引擎 ====================
     let diffViewMode = 'split';
     let diffAlignedRows = [];
     let diffRawOps = [];
@@ -1316,9 +1787,7 @@
     function swapDiffInputs() {
       const l = document.getElementById('diffLeft');
       const r = document.getElementById('diffRight');
-      const tmp = l.value;
-      l.value = r.value;
-      r.value = tmp;
+      const tmp = l.value; l.value = r.value; r.value = tmp;
       updateDiffLineCounts();
       if (l.value || r.value) runDiff();
     }
@@ -1330,13 +1799,11 @@
       rerenderDiff();
     }
 
-    // 识别服务器常见输出（dmidecode / lspci / INI）的区块头
     function buildSectionMap(rawLines) {
       const map = new Array(rawLines.length).fill('');
       let cur = '';
       for (let i = 0; i < rawLines.length; i++) {
-        const line = rawLines[i];
-        const t = line.trim();
+        const t = rawLines[i].trim();
         const dmiMatch = t.match(/^Handle\s+(0x[0-9a-fA-F]+)(?:,\s*DMI type\s*(\d+))?/i);
         if (dmiMatch) {
           let title = '';
@@ -1362,7 +1829,6 @@
       return r;
     }
 
-    // 高效 Myers O(ND) diff 算法，几千行 dmidecode 毫秒级精确对齐
     function myersCore(a, b, origA, origB) {
       const n = a.length, m = b.length;
       if (n === 0 && m === 0) return [];
@@ -1395,11 +1861,8 @@
         trace.push(v.slice(offset - d, offset + d + 1));
         for (let k = -d; k <= d; k += 2) {
           let x;
-          if (k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])) {
-            x = v[offset + k + 1];
-          } else {
-            x = v[offset + k - 1] + 1;
-          }
+          if (k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])) x = v[offset + k + 1];
+          else x = v[offset + k - 1] + 1;
           let y = x - k;
           while (x < n && y < m && ai[x] === bi[y]) { x++; y++; }
           v[offset + k] = x;
@@ -1426,10 +1889,7 @@
       let x = n, y = m;
       for (let d = trace.length - 1; d >= 0; d--) {
         if (d === 0) {
-          while (x > 0 && y > 0) {
-            x--; y--;
-            ops.push({ type: 'same', left: origA[x], right: origB[y] });
-          }
+          while (x > 0 && y > 0) { x--; y--; ops.push({ type: 'same', left: origA[x], right: origB[y] }); }
           break;
         }
         const prevV = trace[d];
@@ -1439,19 +1899,10 @@
         else prevK = k - 1;
         const prevX = prevV[prevK + d];
         const prevY = prevX - prevK;
-        while (x > prevX && y > prevY) {
-          x--; y--;
-          ops.push({ type: 'same', left: origA[x], right: origB[y] });
-        }
-        if (x === prevX) {
-          y--;
-          ops.push({ type: 'add', left: null, right: origB[y] });
-        } else {
-          x--;
-          ops.push({ type: 'del', left: origA[x], right: null });
-        }
-        x = prevX;
-        y = prevY;
+        while (x > prevX && y > prevY) { x--; y--; ops.push({ type: 'same', left: origA[x], right: origB[y] }); }
+        if (x === prevX) { y--; ops.push({ type: 'add', left: null, right: origB[y] }); }
+        else { x--; ops.push({ type: 'del', left: origA[x], right: null }); }
+        x = prevX; y = prevY;
       }
       ops.reverse();
       return ops;
@@ -1467,46 +1918,29 @@
 
       const out = [];
       for (let i = 0; i < start; i++) out.push({ type: 'same', left: origA[i], right: origB[i] });
-      const midOps = myersCore(
-        normA.slice(start, endA + 1),
-        normB.slice(start, endB + 1),
-        origA.slice(start, endA + 1),
-        origB.slice(start, endB + 1)
-      );
+      const midOps = myersCore(normA.slice(start, endA + 1), normB.slice(start, endB + 1), origA.slice(start, endA + 1), origB.slice(start, endB + 1));
       for (const op of midOps) out.push(op);
       const tailLen = n - 1 - endA;
-      for (let t = 0; t < tailLen; t++) {
-        out.push({ type: 'same', left: origA[endA + 1 + t], right: origB[endB + 1 + t] });
-      }
+      for (let t = 0; t < tailLen; t++) out.push({ type: 'same', left: origA[endA + 1 + t], right: origB[endB + 1 + t] });
       return out;
     }
 
-    // 行内字符级精确高亮
     function inlineCharDiff(a, b, ignoreCase) {
       if (a === b) return { leftHtml: escapeHtml(a), rightHtml: escapeHtml(b) };
       const eq = (c1, c2) => ignoreCase ? c1.toLowerCase() === c2.toLowerCase() : c1 === c2;
-
       let p = 0;
       const minLen = Math.min(a.length, b.length);
       while (p < minLen && eq(a[p], b[p])) p++;
-
       let s = 0;
       while (s < a.length - p && s < b.length - p && eq(a[a.length - 1 - s], b[b.length - 1 - s])) s++;
 
       const preA = a.slice(0, p), midA = a.slice(p, a.length - s), sufA = a.slice(a.length - s);
       const preB = b.slice(0, p), midB = b.slice(p, b.length - s), sufB = b.slice(b.length - s);
 
-      if (!midA || !midB) {
+      if (!midA || !midB || midA.length * midB.length > 25000) {
         return {
           leftHtml: escapeHtml(preA) + (midA ? `<span class="cd-del">${escapeHtml(midA)}</span>` : '') + escapeHtml(sufA),
           rightHtml: escapeHtml(preB) + (midB ? `<span class="cd-add">${escapeHtml(midB)}</span>` : '') + escapeHtml(sufB)
-        };
-      }
-
-      if (midA.length * midB.length > 25000) {
-        return {
-          leftHtml: escapeHtml(preA) + `<span class="cd-del">${escapeHtml(midA)}</span>` + escapeHtml(sufA),
-          rightHtml: escapeHtml(preB) + `<span class="cd-add">${escapeHtml(midB)}</span>` + escapeHtml(sufB)
         };
       }
 
@@ -1519,9 +1953,7 @@
         }
       }
 
-      let i = 0, j = 0;
-      let bufL = '', modeL = null;
-      let bufR = '', modeR = null;
+      let i = 0, j = 0, bufL = '', modeL = null, bufR = '', modeR = null;
       const lParts = [], rParts = [];
       const flushL = (newMode, ch) => {
         if (newMode !== modeL) {
@@ -1543,13 +1975,9 @@
       }
       while (i < n) { flushL('d', midA[i]); i++; }
       while (j < m) { flushR('a', midB[j]); j++; }
-      flushL(null, '');
-      flushR(null, '');
+      flushL(null, ''); flushR(null, '');
 
-      return {
-        leftHtml: escapeHtml(preA) + lParts.join('') + escapeHtml(sufA),
-        rightHtml: escapeHtml(preB) + rParts.join('') + escapeHtml(sufB)
-      };
+      return { leftHtml: escapeHtml(preA) + lParts.join('') + escapeHtml(sufA), rightHtml: escapeHtml(preB) + rParts.join('') + escapeHtml(sufB) };
     }
 
     function runDiff() {
@@ -1558,10 +1986,7 @@
       updateDiffLineCounts();
 
       if (!leftText && !rightText) {
-        diffAlignedRows = [];
-        diffRawOps = [];
-        diffHunkCount = 0;
-        currentHunkIdx = -1;
+        diffAlignedRows = []; diffRawOps = []; diffHunkCount = 0; currentHunkIdx = -1;
         document.getElementById('diffStats').innerHTML = '<span style="color:var(--muted);">等待对比...</span>';
         document.getElementById('diffViewport').innerHTML = '<div class="diff-empty-state">在上方粘贴文本或拖入左右两个文件后，点击「开始对比」</div>';
         updateHunkNavUI();
@@ -1574,18 +1999,15 @@
         ignoreCase: document.getElementById('diffIgnoreCase').checked
       };
 
-      const rawLeft = leftText.split(/\r?\n/);
-      const rawRight = rightText.split(/\r?\n/);
-      const secLeft = buildSectionMap(rawLeft);
-      const secRight = buildSectionMap(rawRight);
+      const rawLeft = leftText.split(/\r?\n/), rawRight = rightText.split(/\r?\n/);
+      const secLeft = buildSectionMap(rawLeft), secRight = buildSectionMap(rawRight);
+      const origA = [], normA = [], origB = [], normB = [];
 
-      const origA = [], normA = [];
       rawLeft.forEach((line, idx) => {
         if (opts.ignoreBlank && line.trim() === '') return;
         origA.push({ text: line, ln: idx + 1, section: secLeft[idx] });
         normA.push(normalizeLine(line, opts));
       });
-      const origB = [], normB = [];
       rawRight.forEach((line, idx) => {
         if (opts.ignoreBlank && line.trim() === '') return;
         origB.push({ text: line, ln: idx + 1, section: secRight[idx] });
@@ -1596,11 +2018,8 @@
       diffRawOps = ops;
       expandedGaps = new Set();
 
-      // 把连续的 del + add 配对为 mod（修改），并生成字符级高亮 HTML
       const rows = [];
-      let hunkId = 0;
-      let modCount = 0, addCount = 0, delCount = 0;
-      let i = 0;
+      let hunkId = 0, modCount = 0, addCount = 0, delCount = 0, i = 0;
       while (i < ops.length) {
         if (ops[i].type === 'same') {
           rows.push({
@@ -1614,8 +2033,7 @@
         } else {
           const dels = [], adds = [];
           while (i < ops.length && ops[i].type !== 'same') {
-            if (ops[i].type === 'del') dels.push(ops[i].left);
-            else adds.push(ops[i].right);
+            if (ops[i].type === 'del') dels.push(ops[i].left); else adds.push(ops[i].right);
             i++;
           }
           const pairLen = Math.min(dels.length, adds.length);
@@ -1626,41 +2044,23 @@
               left: { ln: dels[k].ln, text: dels[k].text, html: hl.leftHtml },
               right: { ln: adds[k].ln, text: adds[k].text, html: hl.rightHtml },
               section: dels[k].section || adds[k].section,
-              hunkId,
-              isHunkStart: k === 0
+              hunkId, isHunkStart: k === 0
             });
             modCount++;
           }
           for (let k = pairLen; k < dels.length; k++) {
-            rows.push({
-              kind: 'del',
-              left: { ln: dels[k].ln, text: dels[k].text, html: escapeHtml(dels[k].text) },
-              right: null,
-              section: dels[k].section,
-              hunkId,
-              isHunkStart: pairLen === 0 && k === 0
-            });
+            rows.push({ kind: 'del', left: { ln: dels[k].ln, text: dels[k].text, html: escapeHtml(dels[k].text) }, right: null, section: dels[k].section, hunkId, isHunkStart: pairLen === 0 && k === 0 });
             delCount++;
           }
           for (let k = pairLen; k < adds.length; k++) {
-            rows.push({
-              kind: 'add',
-              left: null,
-              right: { ln: adds[k].ln, text: adds[k].text, html: escapeHtml(adds[k].text) },
-              section: adds[k].section,
-              hunkId,
-              isHunkStart: pairLen === 0 && dels.length === 0 && k === 0
-            });
+            rows.push({ kind: 'add', left: null, right: { ln: adds[k].ln, text: adds[k].text, html: escapeHtml(adds[k].text) }, section: adds[k].section, hunkId, isHunkStart: pairLen === 0 && dels.length === 0 && k === 0 });
             addCount++;
           }
           hunkId++;
         }
       }
 
-      diffAlignedRows = rows;
-      diffHunkCount = hunkId;
-      currentHunkIdx = diffHunkCount > 0 ? 0 : -1;
-
+      diffAlignedRows = rows; diffHunkCount = hunkId; currentHunkIdx = diffHunkCount > 0 ? 0 : -1;
       const statsEl = document.getElementById('diffStats');
       if (diffHunkCount === 0) {
         statsEl.innerHTML = `<span class="dbadge" style="background:#dcfce7;color:#15803d;">✓ 两侧内容完全一致</span>`;
@@ -1677,114 +2077,60 @@
       rerenderDiff();
     }
 
-    function expandGap(gapStart) {
-      expandedGaps.add(gapStart);
-      rerenderDiff();
-    }
+    function expandGap(gapStart) { expandedGaps.add(gapStart); rerenderDiff(); }
 
     function buildTableHTML(rows, viewMode, filterMode, forExport = false) {
-      const colSpan = viewMode === 'split' ? 4 : 3;
       const colGroup = viewMode === 'split'
         ? `<colgroup><col class="col-ln"><col class="col-code"><col class="col-ln"><col class="col-code"></colgroup>`
         : `<colgroup><col class="col-ln"><col class="col-ln"><col class="col-tag"><col class="col-ucode"></colgroup>`;
-      const realSpan = viewMode === 'split' ? 4 : 4;
-
       const visible = new Array(rows.length).fill(false);
-      if (filterMode === 'all') {
-        visible.fill(true);
-      } else if (filterMode === 'changed') {
-        rows.forEach((r, idx) => { if (r.kind !== 'same') visible[idx] = true; });
-      } else {
-        const ctx = 3;
+      if (filterMode === 'all') visible.fill(true);
+      else if (filterMode === 'changed') rows.forEach((r, idx) => { if (r.kind !== 'same') visible[idx] = true; });
+      else {
         rows.forEach((r, idx) => {
-          if (r.kind !== 'same') {
-            for (let k = Math.max(0, idx - ctx); k <= Math.min(rows.length - 1, idx + ctx); k++) visible[k] = true;
-          }
+          if (r.kind !== 'same') for (let k = Math.max(0, idx - 3); k <= Math.min(rows.length - 1, idx + 3); k++) visible[k] = true;
         });
       }
 
       const bodyParts = [];
-      let i = 0;
-      let lastSectionShown = '';
+      let i = 0, lastSectionShown = '';
       while (i < rows.length) {
         if (!visible[i] && !expandedGaps.has(i)) {
           const gapStart = i;
           while (i < rows.length && !visible[i] && !expandedGaps.has(i)) i++;
-          const gapEnd = i;
-          const hiddenCount = gapEnd - gapStart;
-          const nextRow = rows[gapEnd];
+          const gapEnd = i, hiddenCount = gapEnd - gapStart, nextRow = rows[gapEnd];
           const secName = nextRow ? nextRow.section : '';
           lastSectionShown = secName;
-          const lnInfo = nextRow
-            ? `第 ${nextRow.left ? nextRow.left.ln : (nextRow.right ? nextRow.right.ln : '?')} 行`
-            : '文件末尾';
-          bodyParts.push(`
-            <tr class="d-hunk-row">
-              <td colspan="${realSpan}">
-                <div class="hunk-row-inner">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span style="font-family:var(--mono);font-weight:600;">@@ ${lnInfo} @@</span>
-                    ${secName ? `<span class="hunk-section-pill">${escapeHtml(secName)}</span>` : ''}
-                  </div>
-                  ${forExport ? `<span style="font-size:11px;opacity:0.8;">已折叠 ${hiddenCount} 行相同内容</span>` : `<button class="expand-gap-btn" onclick="expandGap(${gapStart})">↕ 展开省略的 ${hiddenCount} 行</button>`}
-                </div>
-              </td>
-            </tr>
-          `);
+          const lnInfo = nextRow ? `第 ${nextRow.left ? nextRow.left.ln : (nextRow.right ? nextRow.right.ln : '?')} 行` : '文件末尾';
+          bodyParts.push(`<tr class="d-hunk-row"><td colspan="4"><div class="hunk-row-inner"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-family:var(--mono);font-weight:600;">@@ ${lnInfo} @@</span>${secName ? `<span class="hunk-section-pill">${escapeHtml(secName)}</span>` : ''}</div>${forExport ? `<span style="font-size:11px;opacity:0.8;">已折叠 ${hiddenCount} 行相同内容</span>` : `<button class="expand-gap-btn" onclick="expandGap(${gapStart})">↕ 展开省略的 ${hiddenCount} 行</button>`}</div></td></tr>`);
           continue;
         }
-
         const r = rows[i];
-        // 在“仅显示差异行”模式下，若跳到新的差异块则补一个区块标题
         if (filterMode === 'changed' && r.isHunkStart && (r.section !== lastSectionShown || i > 0)) {
           lastSectionShown = r.section;
           const lNum = r.left ? r.left.ln : (r.right ? r.right.ln : '?');
-          bodyParts.push(`
-            <tr class="d-hunk-row">
-              <td colspan="${realSpan}">
-                <div class="hunk-row-inner">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span style="font-family:var(--mono);font-weight:600;">@@ 第 ${lNum} 行 @@</span>
-                    ${r.section ? `<span class="hunk-section-pill">${escapeHtml(r.section)}</span>` : ''}
-                  </div>
-                </div>
-              </td>
-            </tr>
-          `);
+          bodyParts.push(`<tr class="d-hunk-row"><td colspan="4"><div class="hunk-row-inner"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-family:var(--mono);font-weight:600;">@@ 第 ${lNum} 行 @@</span>${r.section ? `<span class="hunk-section-pill">${escapeHtml(r.section)}</span>` : ''}</div></div></td></tr>`);
         }
-
         const hAttr = r.isHunkStart ? ` data-hunk="${r.hunkId}"` : '';
         const hCls = (r.hunkId !== -1 && r.hunkId === currentHunkIdx && !forExport) ? ' class="hunk-focused"' : '';
 
         if (viewMode === 'split') {
           let lLnCls = 'd-ln', lCodeCls = 'd-code-same', lLn = r.left ? r.left.ln : '', lHtml = r.left ? r.left.html : '';
           let rLnCls = 'd-ln d-ln-sep', rCodeCls = 'd-code-same', rLn = r.right ? r.right.ln : '', rHtml = r.right ? r.right.html : '';
-          if (r.kind === 'mod') {
-            lLnCls += ' d-ln-mod-l'; lCodeCls = 'd-code-del';
-            rLnCls += ' d-ln-mod-r'; rCodeCls = 'd-code-add';
-          } else if (r.kind === 'del') {
-            lLnCls += ' d-ln-del'; lCodeCls = 'd-code-del';
-            rCodeCls = 'd-code-empty'; rLn = ''; rHtml = '';
-          } else if (r.kind === 'add') {
-            lCodeCls = 'd-code-empty'; lLn = ''; lHtml = '';
-            rLnCls += ' d-ln-add'; rCodeCls = 'd-code-add';
-          }
+          if (r.kind === 'mod') { lLnCls += ' d-ln-mod-l'; lCodeCls = 'd-code-del'; rLnCls += ' d-ln-mod-r'; rCodeCls = 'd-code-add'; }
+          else if (r.kind === 'del') { lLnCls += ' d-ln-del'; lCodeCls = 'd-code-del'; rCodeCls = 'd-code-empty'; rLn = ''; rHtml = ''; }
+          else if (r.kind === 'add') { lCodeCls = 'd-code-empty'; lLn = ''; lHtml = ''; rLnCls += ' d-ln-add'; rCodeCls = 'd-code-add'; }
           bodyParts.push(`<tr${hAttr}${hCls}><td class="${lLnCls}">${lLn}</td><td class="${lCodeCls}">${lHtml}</td><td class="${rLnCls}">${rLn}</td><td class="${rCodeCls}">${rHtml}</td></tr>`);
         } else {
-          if (r.kind === 'same') {
-            bodyParts.push(`<tr><td class="d-ln">${r.left.ln}</td><td class="d-ln">${r.right.ln}</td><td class="d-tag d-tag-same"> </td><td class="d-code-same">${r.left.html}</td></tr>`);
-          } else if (r.kind === 'mod') {
+          if (r.kind === 'same') bodyParts.push(`<tr><td class="d-ln">${r.left.ln}</td><td class="d-ln">${r.right.ln}</td><td class="d-tag d-tag-same"> </td><td class="d-code-same">${r.left.html}</td></tr>`);
+          else if (r.kind === 'mod') {
             bodyParts.push(`<tr${hAttr}${hCls}><td class="d-ln d-ln-del">${r.left.ln}</td><td class="d-ln d-ln-del"></td><td class="d-tag d-tag-del">-</td><td class="d-code-del">${r.left.html}</td></tr>`);
             bodyParts.push(`<tr${hCls}><td class="d-ln d-ln-add"></td><td class="d-ln d-ln-add">${r.right.ln}</td><td class="d-tag d-tag-add">+</td><td class="d-code-add">${r.right.html}</td></tr>`);
-          } else if (r.kind === 'del') {
-            bodyParts.push(`<tr${hAttr}${hCls}><td class="d-ln d-ln-del">${r.left.ln}</td><td class="d-ln d-ln-del"></td><td class="d-tag d-tag-del">-</td><td class="d-code-del">${r.left.html}</td></tr>`);
-          } else if (r.kind === 'add') {
-            bodyParts.push(`<tr${hAttr}${hCls}><td class="d-ln d-ln-add"></td><td class="d-ln d-ln-add">${r.right.ln}</td><td class="d-tag d-tag-add">+</td><td class="d-code-add">${r.right.html}</td></tr>`);
-          }
+          } else if (r.kind === 'del') bodyParts.push(`<tr${hAttr}${hCls}><td class="d-ln d-ln-del">${r.left.ln}</td><td class="d-ln d-ln-del"></td><td class="d-tag d-tag-del">-</td><td class="d-code-del">${r.left.html}</td></tr>`);
+          else if (r.kind === 'add') bodyParts.push(`<tr${hAttr}${hCls}><td class="d-ln d-ln-add"></td><td class="d-ln d-ln-add">${r.right.ln}</td><td class="d-tag d-tag-add">+</td><td class="d-code-add">${r.right.html}</td></tr>`);
         }
         i++;
       }
-
       return `<table class="diff-table">${colGroup}<tbody>${bodyParts.join('')}</tbody></table>`;
     }
 
@@ -1834,13 +2180,11 @@
         .wrap{max-width:1320px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;}
         .head{padding:14px 18px;background:#0f172a;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;}
         .stats{padding:10px 18px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;}
-        .dbadge{padding:2px 8px;border-radius:999px;font-weight:600;}
-        .dbadge-hunk{background:#e0f2fe;color:#0369a1;}.dbadge-mod{background:#fef3c7;color:#b45309;}.dbadge-add{background:#dcfce7;color:#15803d;}.dbadge-del{background:#fee2e2;color:#b91c1c;}
+        .dbadge{padding:2px 8px;border-radius:999px;font-weight:600;}.dbadge-hunk{background:#e0f2fe;color:#0369a1;}.dbadge-mod{background:#fef3c7;color:#b45309;}.dbadge-add{background:#dcfce7;color:#15803d;}.dbadge-del{background:#fee2e2;color:#b91c1c;}
         table.diff-table{width:100%;border-collapse:collapse;table-layout:fixed;font-family:ui-monospace,Menlo,Monaco,Consolas,monospace;font-size:12px;line-height:1.6;}
         table.diff-table td{padding:1px 8px;vertical-align:top;white-space:pre-wrap;word-break:break-all;}
         col.col-ln{width:48px;}col.col-tag{width:22px;}col.col-code{width:calc(50% - 48px);}
-        .d-ln{color:#64748b;text-align:right;background:#f8fafc;border-right:1px solid #e2e8f0;}
-        .d-ln-sep{border-left:1px solid #cbd5e1;}.d-ln-del,.d-ln-mod-l{background:#ffd7d5;color:#82071e;}.d-ln-add,.d-ln-mod-r{background:#ccffd8;color:#116329;}
+        .d-ln{color:#64748b;text-align:right;background:#f8fafc;border-right:1px solid #e2e8f0;}.d-ln-sep{border-left:1px solid #cbd5e1;}.d-ln-del,.d-ln-mod-l{background:#ffd7d5;color:#82071e;}.d-ln-add,.d-ln-mod-r{background:#ccffd8;color:#116329;}
         .d-code-same{background:#fff;}.d-code-del{background:#ffebe9;color:#5c161d;}.d-code-add{background:#e6ffec;color:#114b22;}.d-code-empty{background:#f1f5f9;}
         .d-tag{text-align:center;font-weight:700;}.d-tag-del{background:#ffebe9;color:#cf222e;}.d-tag-add{background:#e6ffec;color:#1a7f37;}
         .cd-del{background:#ff818266;border-radius:3px;font-weight:600;}.cd-add{background:#4ac26b66;border-radius:3px;font-weight:600;}
@@ -1864,6 +2208,7 @@
     // 初始化
     renderCmdForm();
     loadMeta();
+    initCheckData();
     renderCheckList();
     updateDiffLineCounts();
   </script>
